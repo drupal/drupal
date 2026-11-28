@@ -45,7 +45,7 @@ class ContainerTest extends TestCase {
   /**
    * The container class to be tested.
    *
-   * @var bool
+   * @var class-string<Container>
    */
   protected $containerClass;
 
@@ -61,7 +61,7 @@ class ContainerTest extends TestCase {
    */
   protected function setUp(): void {
     $this->machineFormat = TRUE;
-    $this->containerClass = '\Drupal\Component\DependencyInjection\Container';
+    $this->containerClass = Container::class;
     $this->containerDefinition = $this->getMockContainerDefinition();
     $this->container = new $this->containerClass($this->containerDefinition);
   }
@@ -486,7 +486,7 @@ class ContainerTest extends TestCase {
     // Setup a configurator.
     $configurator = $this->prophesize('\Drupal\Tests\Component\DependencyInjection\MockConfiguratorInterface');
     $configurator->configureService(Argument::type('object'))
-      ->shouldBeCalled(1)
+      ->shouldBeCalled()
       ->will(function ($args) use ($container): void {
         $args[0]->setContainer($container);
       });
@@ -683,6 +683,7 @@ class ContainerTest extends TestCase {
     $this->assertTrue($this->container->initialized('late.service'), 'Late service is initialized after it was retrieved once.');
 
     // Reset the container. All initialized services will be reset.
+    $this->assertInstanceOf(Container::class, $this->container);
     $this->container->reset();
 
     $this->assertFalse($this->container->initialized('late.service'), 'Late service is not initialized.');

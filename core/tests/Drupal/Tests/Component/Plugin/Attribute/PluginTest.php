@@ -22,6 +22,7 @@ class PluginTest extends TestCase {
    */
   public function testGet(): void {
     $plugin = new PluginStub(id: 'example', deriver: DerivedPluginStub::class);
+    // @phpstan-ignore argument.type
     $plugin->setClass('foo');
     $this->assertEquals([
       'id' => 'example',
@@ -54,6 +55,7 @@ class PluginTest extends TestCase {
    */
   public function testSetClass(): void {
     $plugin = new Plugin(id: 'test');
+    // @phpstan-ignore argument.type
     $plugin->setClass('example');
     $this->assertEquals('example', $plugin->getClass());
   }

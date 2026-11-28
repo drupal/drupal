@@ -11,9 +11,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
+use Prophecy\Prophecy\ObjectProphecy;
 use Prophecy\Prophet;
 use Symfony\Component\DependencyInjection\Argument\IteratorArgument;
 use Symfony\Component\DependencyInjection\Argument\ServiceClosureArgument;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
@@ -35,44 +37,38 @@ class OptimizedPhpArrayDumperTest extends TestCase {
   /**
    * The container builder instance.
    *
-   * @var \Symfony\Component\DependencyInjection\ContainerBuilder
+   * @var ObjectProphecy<\Symfony\Component\DependencyInjection\ContainerBuilder>
    */
-  protected $containerBuilder;
+  protected ObjectProphecy $containerBuilder;
 
   /**
    * The definition for the container to build in tests.
-   *
-   * @var array
    */
-  protected $containerDefinition;
+  protected array $containerDefinition;
 
   /**
    * Whether the dumper uses the machine-optimized format or not.
-   *
-   * @var bool
    */
-  protected $machineFormat = TRUE;
+  protected bool $machineFormat = TRUE;
 
   /**
    * Stores the dumper class to use.
    *
-   * @var string
+   * @var class-string
    */
-  protected $dumperClass = '\Drupal\Component\DependencyInjection\Dumper\OptimizedPhpArrayDumper';
+  protected $dumperClass = OptimizedPhpArrayDumper::class;
 
   /**
    * The dumper instance.
-   *
-   * @var \Symfony\Component\DependencyInjection\Dumper\DumperInterface
    */
-  protected $dumper;
+  protected OptimizedPhpArrayDumper $dumper;
 
   /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     // Setup a mock container builder.
-    $this->containerBuilder = $this->prophesize('\Symfony\Component\DependencyInjection\ContainerBuilder');
+    $this->containerBuilder = $this->prophesize(ContainerBuilder::class);
     $this->containerBuilder->getAliases()->willReturn([]);
     $this->containerBuilder->getParameterBag()->willReturn(new ParameterBag());
     $this->containerBuilder->getDefinitions()->willReturn([]);
