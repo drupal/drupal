@@ -65,7 +65,9 @@ class AttributeBridgeDecoratorTest extends TestCase {
 
     $decorator = new AttributeBridgeDecorator($discovery, TestAttribute::class);
 
+    // @phpstan-ignore method.notFound
     $this->assertTrue($decorator->otherMethod('foo'));
+    // @phpstan-ignore method.notFound
     $this->assertFalse($decorator->otherMethod('bar'));
   }
 

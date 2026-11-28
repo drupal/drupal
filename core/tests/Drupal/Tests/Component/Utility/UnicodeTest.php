@@ -274,7 +274,7 @@ EOF;
    *   The data to be converted.
    * @param string $encoding
    *   The encoding the data is in.
-   * @param string|bool $expected
+   * @param string $expected
    *   The expected result.
    */
   #[DataProvider('providerTestConvertToUtf8')]
