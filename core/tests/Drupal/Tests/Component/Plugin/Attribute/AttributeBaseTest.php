@@ -40,8 +40,8 @@ class AttributeBaseTest extends TestCase {
    */
   public function testSetClass(): void {
     $plugin = new AttributeBaseStub(id: '1');
-    $plugin->setClass(\stdClass::class);
-    $this->assertEquals(\stdClass::class, $plugin->getClass());
+    $plugin->setClass('example');
+    $this->assertEquals('example', $plugin->getClass());
   }
 
 }

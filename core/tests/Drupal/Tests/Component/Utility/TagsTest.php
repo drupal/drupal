@@ -20,7 +20,7 @@ class TagsTest extends TestCase {
   /**
    * A list of valid tags.
    *
-   * @var array<string, string>
+   * @var string[][]
    */
   protected $validTags = [
     'Drupal' => 'Drupal',

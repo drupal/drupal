@@ -11,11 +11,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
-use Prophecy\Prophecy\ObjectProphecy;
 use Prophecy\Prophet;
 use Symfony\Component\DependencyInjection\Argument\IteratorArgument;
 use Symfony\Component\DependencyInjection\Argument\ServiceClosureArgument;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
@@ -37,38 +35,44 @@ class OptimizedPhpArrayDumperTest extends TestCase {
   /**
    * The container builder instance.
    *
-   * @var ObjectProphecy<\Symfony\Component\DependencyInjection\ContainerBuilder>
+   * @var \Symfony\Component\DependencyInjection\ContainerBuilder
    */
-  protected ObjectProphecy $containerBuilder;
+  protected $containerBuilder;
 
   /**
    * The definition for the container to build in tests.
+   *
+   * @var array
    */
-  protected array $containerDefinition;
+  protected $containerDefinition;
 
   /**
    * Whether the dumper uses the machine-optimized format or not.
+   *
+   * @var bool
    */
-  protected bool $machineFormat = TRUE;
+  protected $machineFormat = TRUE;
 
   /**
    * Stores the dumper class to use.
    *
-   * @var class-string
+   * @var string
    */
-  protected $dumperClass = OptimizedPhpArrayDumper::class;
+  protected $dumperClass = '\Drupal\Component\DependencyInjection\Dumper\OptimizedPhpArrayDumper';
 
   /**
    * The dumper instance.
+   *
+   * @var \Symfony\Component\DependencyInjection\Dumper\DumperInterface
    */
-  protected OptimizedPhpArrayDumper $dumper;
+  protected $dumper;
 
   /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     // Setup a mock container builder.
-    $this->containerBuilder = $this->prophesize(ContainerBuilder::class);
+    $this->containerBuilder = $this->prophesize('\Symfony\Component\DependencyInjection\ContainerBuilder');
     $this->containerBuilder->getAliases()->willReturn([]);
     $this->containerBuilder->getParameterBag()->willReturn(new ParameterBag());
     $this->containerBuilder->getDefinitions()->willReturn([]);

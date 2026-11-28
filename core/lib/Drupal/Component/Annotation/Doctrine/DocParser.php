@@ -263,7 +263,7 @@ final class DocParser
     /**
      * Sets the default namespaces.
      *
-     * @param string $namespace
+     * @param array $namespace
      *
      * @throws \RuntimeException
      */

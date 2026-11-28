@@ -22,9 +22,9 @@ class NumberTest extends TestCase {
   /**
    * Tests Number::validStep() without offset.
    *
-   * @param float|int $value
+   * @param numeric $value
    *   The value argument for Number::validStep().
-   * @param float|int $step
+   * @param numeric $step
    *   The step argument for Number::validStep().
    * @param bool $expected
    *   Expected return value from Number::validStep().
@@ -38,11 +38,11 @@ class NumberTest extends TestCase {
   /**
    * Tests Number::validStep() with offset.
    *
-   * @param float|int $value
+   * @param numeric $value
    *   The value argument for Number::validStep().
-   * @param float|int $step
+   * @param numeric $step
    *   The step argument for Number::validStep().
-   * @param float|int $offset
+   * @param numeric $offset
    *   The offset argument for Number::validStep().
    * @param bool $expected
    *   Expected return value from Number::validStep().

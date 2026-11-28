@@ -65,9 +65,9 @@ class DateTimePlusTest extends TestCase {
   /**
    * Tests date diffs.
    *
-   * @param DateTimePlus $input1
+   * @param mixed $input1
    *   A DateTimePlus object.
-   * @param DateTimePlus|\DateTime|bool $input2
+   * @param mixed $input2
    *   Date argument for DateTimePlus::diff method.
    * @param bool $absolute
    *   Absolute flag for DateTimePlus::diff method.
@@ -83,9 +83,9 @@ class DateTimePlusTest extends TestCase {
   /**
    * Tests date diff exception caused by invalid input.
    *
-   * @param DateTimePlus $input1
+   * @param mixed $input1
    *   A DateTimePlus object.
-   * @param ?string $input2
+   * @param mixed $input2
    *   Date argument for DateTimePlus::diff method.
    * @param bool $absolute
    *   Absolute flag for DateTimePlus::diff method.
@@ -94,14 +94,13 @@ class DateTimePlusTest extends TestCase {
   public function testInvalidDateDiff(DateTimePlus $input1, ?string $input2, bool $absolute): void {
     $this->expectException(\BadMethodCallException::class);
     $this->expectExceptionMessageIs('Method Drupal\Component\Datetime\DateTimePlus::diff expects parameter 1 to be a \DateTime or \Drupal\Component\Datetime\DateTimePlus object');
-    // @phpstan-ignore argument.type
     $input1->diff($input2, $absolute);
   }
 
   /**
    * Tests creating dates from invalid array input.
    *
-   * @param array $input
+   * @param mixed $input
    *   Input argument for DateTimePlus.
    * @param string $timezone
    *   Timezone argument for DateTimePlus.
@@ -201,7 +200,7 @@ class DateTimePlusTest extends TestCase {
     $this->assertEquals($initial['expected_date'], $value, sprintf("Test new DateTimePlus(%s, %s): should be %s, found %s.", $input, $initial['timezone'], $initial['expected_date'], $value));
 
     // Check timezone name.
-    $value = $date->getTimezone()->getName();
+    $value = $date->getTimeZone()->getName();
     $this->assertEquals($initial['expected_timezone'], $value, sprintf("The current timezone is %s: should be %s.", $value, $initial['expected_timezone']));
 
     // Check offset.
@@ -216,7 +215,7 @@ class DateTimePlusTest extends TestCase {
     $this->assertEquals($transform['expected_date'], $value, sprintf("Test \$date->setTimezone(new \\DateTimeZone(%s)): should be %s, found %s.", $transform['timezone'], $transform['expected_date'], $value));
 
     // Check transformed timezone.
-    $value = $date->getTimezone()->getName();
+    $value = $date->getTimeZone()->getName();
     $this->assertEquals($transform['expected_timezone'], $value, sprintf("The current timezone should be %s, found %s.", $transform['expected_timezone'], $value));
 
     // Check transformed offset.
@@ -248,7 +247,7 @@ class DateTimePlusTest extends TestCase {
   /**
    * Tests invalid date handling.
    *
-   * @param string $input
+   * @param mixed $input
    *   Input argument for DateTimePlus.
    * @param string $timezone
    *   Timezone argument for DateTimePlus.
@@ -270,9 +269,9 @@ class DateTimePlusTest extends TestCase {
    *
    * When specified or not.
    *
-   * @param string|DateTimePlus $input
+   * @param mixed $input
    *   Input argument for DateTimePlus.
-   * @param string|\DateTimeZone|null $timezone
+   * @param mixed $timezone
    *   Timezone argument for DateTimePlus.
    * @param string $expected_timezone
    *   Expected timezone returned from DateTimePlus::getTimezone::getName().
@@ -1088,7 +1087,6 @@ class DateTimePlusTest extends TestCase {
     $this->expectException(\BadMethodCallException::class);
     $this->expectExceptionMessageIs('Call to undefined method Drupal\Component\Datetime\DateTimePlus::nonexistent()');
     $date = new DateTimePlus('now', 'Australia/Sydney');
-    // @phpstan-ignore method.notFound
     $date->setTimezone(new \DateTimeZone('America/New_York'))->nonexistent();
   }
 
