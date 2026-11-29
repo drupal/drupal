@@ -234,7 +234,7 @@ class MappingTest extends KernelTestBase {
         'langcode',
         // Keys defined locally, in `type:
         // config_schema_deprecated_test.settings`.
-        // @see core/modules/config/tests/config_schema_deprecated_test/config/schema/config_schema_deprecated_test.schema.yml
+        // @see core/modules/config/tests/modules/config_schema_deprecated_test/config/schema/config_schema_deprecated_test.schema.yml
         'complex_structure_deprecated',
       ],
       ['_core', 'langcode', 'complex_structure_deprecated'],
@@ -246,7 +246,7 @@ class MappingTest extends KernelTestBase {
       [
         // Keys defined locally, in `type:
         // config_schema_deprecated_test.settings`.
-        // @see core/modules/config/tests/config_schema_deprecated_test/config/schema/config_schema_deprecated_test.schema.yml
+        // @see core/modules/config/tests/modules/config_schema_deprecated_test/config/schema/config_schema_deprecated_test.schema.yml
         'type',
         'products',
       ],
@@ -446,7 +446,7 @@ class MappingTest extends KernelTestBase {
       ],
     ];
     // Same, but what if `type: condition.plugin.*` would have existed?
-    // @see core/modules/config/tests/config_schema_add_fallback_type_test/config/schema/config_schema_add_fallback_type_test.schema.yml
+    // @see core/modules/config/tests/modules/config_schema_add_fallback_type_test/config/schema/config_schema_add_fallback_type_test.schema.yml
     yield 'Dynamic type with [childkey]: block.block.positively_powered___alternate_reality_with_fallback_type___:visibility' => [
       'block.block.positively_powered___alternate_reality_with_fallback_type___',
       'visibility.I_CAN_CHOOSE_THIS',

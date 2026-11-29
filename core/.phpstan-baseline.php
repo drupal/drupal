@@ -17527,175 +17527,175 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setEnforcedDependencies\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_install_dependency_test/src/Hook/ConfigInstallDependencyTestHooks.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_install_dependency_test/src/Hook/ConfigInstallDependencyTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_override_integration_test\\\\Cache\\\\ConfigOverrideIntegrationTestCacheContext\\:\\:getLabel\\(\\) should return string but returns Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_override_integration_test/src/Cache/ConfigOverrideIntegrationTestCacheContext.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_override_integration_test/src/Cache/ConfigOverrideIntegrationTestCacheContext.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_override_test\\\\Cache\\\\PirateDayCacheContext\\:\\:getLabel\\(\\) should return string but returns Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_override_test/src/Cache/PirateDayCacheContext.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_override_test/src/Cache/PirateDayCacheContext.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigActionErrorEntity\\\\DuplicatePluralizedMethodName\\:\\:testMethod\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedMethodName.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedMethodName.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigActionErrorEntity\\\\DuplicatePluralizedOtherMethodName\\:\\:testMethod\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedOtherMethodName.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedOtherMethodName.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigActionErrorEntity\\\\DuplicatePluralizedOtherMethodName\\:\\:testMethod2\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedOtherMethodName.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigActionErrorEntity/DuplicatePluralizedOtherMethodName.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestController\\:\\:editTitle\\(\\) should return string but returns Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestController.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:get\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestForm.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Form\\\\FormInterface\\:\\:getEntity\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestForm.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestForm\\:\\:form\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestForm.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestForm\\:\\:updateSize\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestForm.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestStorage\\:\\:importCreate\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestStorage.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestStorage.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestStorage\\:\\:importDelete\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestStorage.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestStorage.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\ConfigTestStorage\\:\\:importUpdate\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/ConfigTestStorage.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/ConfigTestStorage.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\Entity\\\\ConfigTest\\:\\:sort\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/Entity/ConfigTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/Entity/ConfigTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param for parameter \\$value with type mixed is not subtype of native type string\\.$#',
 	'identifier' => 'parameter.phpDocType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/Entity/ConfigTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/Entity/ConfigTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\Hook\\\\ConfigTestHooksHooks\\:\\:updateIsSyncingStore\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/Hook/ConfigTestHooksHooks.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/Hook/ConfigTestHooksHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_test\\\\SchemaListenerController\\:\\:test\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/src/SchemaListenerController.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/src/SchemaListenerController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestJsonBasicAuthTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestJsonBasicAuthTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestJsonCookieTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestJsonCookieTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestJsonCookieTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestJsonCookieTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\config_test\\\\ConfigTestInterface\\:\\:getFields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlAnonTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlAnonTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlBasicAuthTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlBasicAuthTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\config_test\\\\ConfigTestInterface\\:\\:getFields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlBasicAuthTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlBasicAuthTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\config_test\\\\ConfigTestInterface\\:\\:getFields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Functional/Rest/ConfigTestXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\Core\\\\Config\\\\ConfigEntityValidationTestBase\\:\\:\\$entity \\(Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Kernel/ConfigTestValidationTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Kernel/ConfigTestValidationTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$typed_config in PHPDoc tag @var does not exist\\.$#',
 	'identifier' => 'varTag.variableNotFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/config/tests/config_test/tests/src/Kernel/ConfigValidationTest.php',
+	'path' => __DIR__ . '/modules/config/tests/modules/config_test/tests/src/Kernel/ConfigValidationTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:set\\(\\)\\.$#',
@@ -23593,37 +23593,37 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot call method getDirectoryPath\\(\\) on Drupal\\\\Core\\\\StreamWrapper\\\\StreamWrapperInterface\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/Hook/FileTestHooks.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/Hook/FileTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file_test\\\\StreamWrapper\\\\DummyExternalReadOnlyWrapper\\:\\:dirname\\(\\) should return string but returns false\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file_test\\\\StreamWrapper\\\\DummyExternalReadOnlyWrapper\\:\\:realpath\\(\\) should return string but returns false\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file_test\\\\StreamWrapper\\\\DummyExternalReadOnlyWrapper\\:\\:stream_close\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file_test\\\\StreamWrapper\\\\DummyExternalReadOnlyWrapper\\:\\:stream_tell\\(\\) should return int but returns false\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/StreamWrapper/DummyExternalReadOnlyWrapper.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file_test\\\\StreamWrapper\\\\DummyRemoteStreamWrapper\\:\\:realpath\\(\\) should return string but returns false\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/file_test/src/StreamWrapper/DummyRemoteStreamWrapper.php',
+	'path' => __DIR__ . '/modules/file/tests/modules/file_test/src/StreamWrapper/DummyRemoteStreamWrapper.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method GuzzleHttp\\\\ClientInterface\\:\\:head\\(\\)\\.$#',
@@ -24463,7 +24463,7 @@ $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\filter_test\\\\Form\\\\FilterTestFormatForm\\:\\:submitForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/filter/tests/filter_test/src/Form/FilterTestFormatForm.php',
+	'path' => __DIR__ . '/modules/filter/tests/modules/filter_test/src/Form/FilterTestFormatForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\filter\\\\FilterPluginCollection\\|Drupal\\\\filter\\\\Plugin\\\\FilterInterface\\:\\:\\$weight\\.$#',
@@ -27705,37 +27705,37 @@ $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\language_elements_test\\\\Form\\\\LanguageConfigurationElement\\:\\:submitForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_elements_test/src/Form/LanguageConfigurationElement.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_elements_test/src/Form/LanguageConfigurationElement.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\language_test\\\\Controller\\\\LanguageTestController\\:\\:create\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_test/src/Controller/LanguageTestController.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_test/src/Controller/LanguageTestController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\language_test\\\\Controller\\\\LanguageTestController\\:\\:testEntity\\(\\) should return string but returns array\\<string, Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_test/src/Controller/LanguageTestController.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_test/src/Controller/LanguageTestController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\language_test\\\\Controller\\\\LanguageTestController\\:\\:typeLinkActiveClass\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_test/src/Controller/LanguageTestController.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_test/src/Controller/LanguageTestController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Language\\\\LanguageManagerInterface\\:\\:getDefinedLanguageTypes\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_test/src/Hook/LanguageTestHooks.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_test/src/Hook/LanguageTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Language\\\\LanguageManagerInterface\\:\\:getNegotiatedLanguageMethod\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/language_test/src/Hook/LanguageTestHooks.php',
+	'path' => __DIR__ . '/modules/language/tests/modules/language_test/src/Hook/LanguageTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Language\\\\LanguageManagerInterface\\:\\:getLanguageConfigOverride\\(\\)\\.$#',
@@ -32427,19 +32427,19 @@ $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\menu_link_content_dynamic_route\\\\Routes\\:\\:dynamic\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_link_content/tests/menu_link_content_dynamic_route/src/Routes.php',
+	'path' => __DIR__ . '/modules/menu_link_content/tests/modules/menu_link_content_dynamic_route/src/Routes.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\menu_operations_link_test\\\\Hook\\\\MenuOperationsLinkTestHooks\\:\\:entityOperation\\(\\) implements hook_entity_operation but is missing the CacheableMetadata parameter added in Drupal 11\\.3\\. Update the signature to include \\\\Drupal\\\\Core\\\\Cache\\\\CacheableMetadata \\$cacheability as the second parameter\\.$#',
 	'identifier' => 'drupal.hookEntityOperationMissingCacheabilityParameter',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_link_content/tests/menu_operations_link_test/src/Hook/MenuOperationsLinkTestHooks.php',
+	'path' => __DIR__ . '/modules/menu_link_content/tests/modules/menu_operations_link_test/src/Hook/MenuOperationsLinkTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\menu_operations_link_test\\\\Hook\\\\MenuOperationsLinkTestHooks\\:\\:entityOperationAlter\\(\\) implements hook_entity_operation_alter but is missing the CacheableMetadata parameter added in Drupal 11\\.3\\. Update the signature to include \\\\Drupal\\\\Core\\\\Cache\\\\CacheableMetadata \\$cacheability as the third parameter\\.$#',
 	'identifier' => 'drupal.hookEntityOperationAlterMissingCacheabilityParameter',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_link_content/tests/menu_operations_link_test/src/Hook/MenuOperationsLinkTestHooks.php',
+	'path' => __DIR__ . '/modules/menu_link_content/tests/modules/menu_operations_link_test/src/Hook/MenuOperationsLinkTestHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\menu_link_content\\\\Functional\\\\MenuLinkContentFormTest\\:\\:\\$adminUser \\(Drupal\\\\user\\\\Entity\\\\User\\) does not accept Drupal\\\\user\\\\UserInterface\\.$#',
