@@ -55,7 +55,7 @@ class UnversionedAssetTest extends BrowserTestBase {
     $session = $this->getSession();
     $page = $session->getPage();
 
-    $style_elements = $page->findAll('xpath', '//link[@href and @rel="stylesheet"]');
+    $style_elements = $page->findAll('xpath', '//link[@href and @rel="stylesheet" and @media="print"]');
     $this->assertNotEmpty($style_elements);
     $href = NULL;
     foreach ($style_elements as $element) {
@@ -80,7 +80,7 @@ class UnversionedAssetTest extends BrowserTestBase {
     $this->drupalGet('<front>');
     $session = $this->getSession();
     $page = $session->getPage();
-    $style_elements = $page->findAll('xpath', '//link[@href and @rel="stylesheet"]');
+    $style_elements = $page->findAll('xpath', '//link[@href and @rel="stylesheet" and @media="print"]');
     $this->assertNotEmpty($style_elements);
     foreach ($style_elements as $element) {
       $new_href = $element->getAttribute('href');

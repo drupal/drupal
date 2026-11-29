@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Drupal\Tests\system\Kernel\Theme;
 
 use Drupal\Component\Render\MarkupInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Template\Attribute;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * Tests low-level theme functions.
@@ -152,6 +155,24 @@ class ThemeTest extends KernelTestBase {
     $registry = $this->container->get('theme.registry')->get();
     $templates = drupal_find_theme_templates($registry, '.html.twig', $this->getThemePath('test_theme'));
     $this->assertEquals('node--1', $templates['node__1']['template'], 'Template node--1.html.twig was found in test_theme.');
+  }
+
+  /**
+   * Tests that removing a placeholder leaves an empty region wrapper.
+   */
+  #[TestWith(['core/modules/system/templates/region.html.twig'], 'System')]
+  #[TestWith(['core/profiles/demo_umami/themes/umami/templates/classy/layout/region.html.twig'], 'Umami')]
+  #[TestWith(['core/themes/default_admin/templates/layout/region.html.twig'], 'Default Admin layout')]
+  #[TestWith(['core/themes/default_admin/templates/regions/region.html.twig'], 'Default Admin region')]
+  #[TestWith(['core/themes/default_admin/templates/regions/region--breadcrumb.html.twig'], 'Default Admin breadcrumb')]
+  public function testEmptyRegionTemplate(string $template): void {
+    $placeholder = '<drupal-render-placeholder></drupal-render-placeholder>';
+    $html = $this->container->get('twig')->render($template, [
+      'attributes' => new Attribute(['data-filter-empty-container' => TRUE]),
+      'content' => Markup::create($placeholder),
+      'region' => 'sidebar_first',
+    ]);
+    $this->assertStringContainsString('>' . $placeholder . '</div>', $html);
   }
 
   /**
