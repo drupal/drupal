@@ -1,5 +1,16 @@
 parameters:
   path_alias.skip_procedural_hook_scan: true
+  path_alias.moved_classes:
+    'Drupal\Core\Path\Plugin\Validation\Constraint\UniquePathAliasConstraint':
+      class: 'Drupal\path_alias\Plugin\Validation\Constraint\UniquePathAliasConstraint'
+      deprecation_version: drupal:12.1.0
+      removed_version: drupal:13.0.0
+      change_record: https://www.drupal.org/node/3636549
+    'Drupal\Core\Path\Plugin\Validation\Constraint\UniquePathAliasConstraintValidator':
+      class: 'Drupal\path_alias\Plugin\Validation\Constraint\UniquePathAliasConstraintValidator'
+      deprecation_version: drupal:12.1.0
+      removed_version: drupal:13.0.0
+      change_record: https://www.drupal.org/node/3636549
 
 services:
   _defaults:
