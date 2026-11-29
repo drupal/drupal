@@ -14848,12 +14848,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/announcements_feed/src/AnnounceFetcher.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/announcements_feed/tests/src/Kernel/AnnounceTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\DrupalKernelInterface\\:\\:terminate\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -16546,6 +16540,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ckeditor5/tests/src/Kernel/CKEditor5PluginManagerTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinitions\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ckeditor5/tests/src/Kernel/CKEditor5PluginManagerTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getParameterBag\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ckeditor5/tests/src/Kernel/CKEditor5PluginManagerTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$baseDir of static method org\\\\bovigo\\\\vfs\\\\vfsStream\\:\\:create\\(\\) expects org\\\\bovigo\\\\vfs\\\\vfsStreamDirectory\\|null, org\\\\bovigo\\\\vfs\\\\vfsStreamContent given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -18032,12 +18038,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/config/tests/src/Functional/ConfigSingleImportExportTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/config/tests/src/Kernel/ConfigOtherModuleTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\config_translation\\\\ConfigEntityMapper\\:\\:populateFromRouteMatch\\(\\) has no return type specified\\.$#',
@@ -19716,12 +19716,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/WorkspacesContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/WorkspacesContentModerationStateTest.php',
 ];
@@ -25060,22 +25054,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/ExperimentalHelpTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/ExperimentalHelpTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/ExperimentalHelpTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpBlockTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
@@ -25096,12 +25078,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpEmptyPageTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpPageOrderTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -25116,12 +25092,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$message of method Drupal\\\\Tests\\\\WebAssert\\:\\:linkExists\\(\\) expects string, Drupal\\\\Component\\\\Render\\\\FormattableMarkup given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTest.php',
 ];
@@ -25150,12 +25120,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTopicTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTopicTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -25164,12 +25128,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc type array of property Drupal\\\\Tests\\\\help\\\\Kernel\\\\NoHelpTest\\:\\:\\$modules is not covariant with PHPDoc type array\\<string\\> of overridden property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$modules\\.$#',
 	'identifier' => 'property.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/NoHelpTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/NoHelpTest.php',
 ];
@@ -27591,6 +27549,12 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$field_text\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
+	'path' => __DIR__ . '/modules/jsonapi/tests/src/Kernel/Serializer/SerializerTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:setAlias\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/jsonapi/tests/src/Kernel/Serializer/SerializerTest.php',
 ];
 $ignoreErrors[] = [
@@ -36936,46 +36900,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/GitExcluderTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/GitExcluderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/NodeModulesExcluderTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to protected property Drupal\\\\package_manager\\\\PathExcluder\\\\SiteConfigurationExcluder\\:\\:\\$sitePath\\.$#',
 	'identifier' => 'property.protected',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/SiteConfigurationExcluderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/SiteConfigurationExcluderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/SiteFilesExcluderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/TestSiteExcluderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PathExcluder/VendorHardeningExcluderTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:commitChanges\\(\\) invoked with 0 parameters, 1 required\\.$#',
@@ -37036,12 +36964,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/StageCommitExceptionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/StageOwnershipTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:commitChanges\\(\\) invoked with 0 parameters, 1 required\\.$#',
@@ -43118,6 +43040,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/src/FunctionalJavascript/ThemeSettingsFormTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinition\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/system/tests/src/Kernel/Block/SystemMenuBlockTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Interface Drupal\\\\Core\\\\Block\\\\BlockManagerInterface referenced with incorrect case\\: Drupal\\\\Core\\\\block\\\\BlockManagerInterface\\.$#',
 	'identifier' => 'interface.nameCase',
 	'count' => 1,
@@ -43238,8 +43166,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/src/Kernel/PhpStorage/PhpStorageFactoryTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:setAlias\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Kernel/SecurityAdvisories/SecurityAdvisoriesFetcherTest.php',
 ];
@@ -55795,6 +55723,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/ViewStorageTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinition\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/views/tests/src/Kernel/ViewsDataTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
@@ -58411,12 +58345,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/EntityReferenceSupportedNewEntitiesConstraintValidatorTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/EntityReferenceSupportedNewEntitiesConstraintValidatorTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\workspaces\\\\Kernel\\\\EntityReferenceSupportedNewEntitiesConstraintValidatorTest\\:\\:\\$entityTypeManager \\(Drupal\\\\Core\\\\Entity\\\\EntityTypeManager\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -58429,20 +58357,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/EntityWorkspaceConflictConstraintValidatorTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/EntityWorkspaceConflictConstraintValidatorTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceCRUDTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceCRUDTest.php',
 ];
@@ -58477,32 +58393,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceContentTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceContentTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityDeleteTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityDeleteTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityOperationsTest.php',
 ];
@@ -58531,20 +58429,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityRepositoryTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceEntityRepositoryTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceFormPersistenceTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceFormPersistenceTest.php',
 ];
@@ -58575,12 +58461,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
 ];
@@ -58633,12 +58513,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$body \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -58663,20 +58537,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceMergerTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceMergerTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspacePublisherTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspacePublisherTest.php',
 ];
@@ -58729,12 +58591,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceTrackerTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceTrackerTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\views\\\\ResultRow\\:\\:\\$entity_test_revpub_name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -58753,20 +58609,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceViewsIntegrationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceViewsIntegrationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspacesFileItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspacesFileItemTest.php',
 ];
@@ -59937,6 +59781,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/ApcuBackendTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinition\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/DatabaseBackendTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$data on false\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 6,
@@ -60081,12 +59931,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityValidationTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityValidationTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'event_name\' does not exist on array\\{\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
@@ -60107,12 +59951,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getDependencies\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigInstallTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigInstallTest.php',
 ];
@@ -60499,6 +60337,12 @@ $ignoreErrors[] = [
 	'identifier' => 'varTag.nativeType',
 	'count' => 4,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/DefaultContent/AdminAccountSwitcherTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinition\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/DependencyInjection/ServicesDefaultsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\DrupalKernelInterface\\:\\:terminate\\(\\)\\.$#',
@@ -61079,12 +60923,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\KernelTests\\\\Core\\\\Entity\\\\EntityKernelTestBase\\:\\:createUser\\(\\) should return Drupal\\\\user\\\\Entity\\\\User but returns Drupal\\\\user\\\\UserInterface\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityKernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityKernelTestBase.php',
 ];
@@ -61989,7 +61827,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/KeyValueStore/DatabaseStorageTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerBuilder\\:\\:get\\(\\) expects string, bool given\\.$#',
+	'message' => '#^Parameter \\#1 \\$id of method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:get\\(\\) expects string, bool given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/KeyValueStore/StorageTestBase.php',
@@ -62181,6 +62019,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Routing/RouteProviderTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:getDefinition\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/ServiceProvider/ServiceProviderTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\:\\:register\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/ServiceProvider/ServiceProviderTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot call method mail\\(\\) on object\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 3,
@@ -62229,12 +62079,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/Icon/IconPackManagerKernelTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/ImageTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Extension\\\\Extension\\:\\:\\$origin\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -62245,12 +62089,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/StableLibraryOverrideTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/TwigEnvironmentTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
@@ -62430,18 +62268,6 @@ $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
 	'identifier' => 'return.phpDocType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Symfony\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
 ];
 $ignoreErrors[] = [
@@ -65639,12 +65465,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/themes/default_admin/src/Hook/PreprocessHooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$container \\(Drupal\\\\Core\\\\DependencyInjection\\\\ContainerBuilder\\|null\\) does not accept Drupal\\\\Component\\\\DependencyInjection\\\\ContainerInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/themes/default_admin/tests/src/Kernel/ViewsViewFieldStatusTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\views\\\\ResultRow\\:\\:\\$_entity \\(Drupal\\\\Core\\\\Entity\\\\EntityInterface\\) does not accept null\\.$#',
