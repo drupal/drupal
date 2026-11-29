@@ -282,7 +282,9 @@ class FileThemeHooks {
 
       // Arrange the row with the rest of the rendered columns.
       if ($element['#display_field']) {
-        unset($widget['display']['#title']);
+        // Keep the checkbox's label for assistive technology. The column
+        // header already shows "Display", so the label is only hidden visually.
+        $widget['display']['#title_display'] = 'invisible';
         $row[] = [
           'data' => $widget['display'],
           'class' => ['checkbox'],
