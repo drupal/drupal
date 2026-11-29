@@ -25,7 +25,8 @@ class AnnotatedClassDiscoveryTest extends TestCase {
   /**
    * All the Drupal documentation standards tags.
    *
-   * @var string[]
+   * @return list<list{string}>
+   *   The Drupal documentation standards tags.
    */
   public static function provideBadAnnotations(): array {
     return [

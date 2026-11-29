@@ -71,7 +71,7 @@ class VariableTest extends TestCase {
   /**
    * Tests generating a human-readable name for a callable.
    *
-   * @param callable $callable
+   * @param string|\Closure|\stdClass|bool|array $callable
    *   A callable.
    * @param string $expected_name
    *   The expected human-readable name of the callable.
@@ -162,7 +162,7 @@ class VariableTest extends TestCase {
    *
    * @param string $expected
    *   The expected exported variable.
-   * @param mixed $variable
+   * @param bool|string|\stdClass|StubVariableTestClass|array $variable
    *   The variable to be exported.
    */
   #[DataProvider('providerTestExport')]
