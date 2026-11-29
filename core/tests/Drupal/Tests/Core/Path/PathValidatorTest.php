@@ -6,7 +6,11 @@ namespace Drupal\Tests\Core\Path;
 
 use Drupal\Core\ParamConverter\ParamNotConvertedException;
 use Drupal\Core\Path\PathValidator;
+use Drupal\Core\PathProcessor\InboundPathProcessorInterface;
+use Drupal\Core\Routing\AccessAwareRouterInterface;
+use Drupal\Core\Routing\RequestContext;
 use Drupal\Core\Routing\RouteObjectInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -280,6 +284,52 @@ class PathValidatorTest extends UnitTestCase {
       ->willReturnArgument(0);
 
     $this->assertFalse($this->pathValidator->isValid('test-path'));
+  }
+
+  /**
+   * Tests that an uncaught exception does not prevent context restoration.
+   *
+   * @see ::getPathAttributes
+   */
+  public function testRouterContextRestoredOnUnhandledException(): void {
+    $router = $this->createMock(AccessAwareRouterInterface::class);
+    $account = $this->createMock(AccountInterface::class);
+    $path_processor = $this->createMock(InboundPathProcessorInterface::class);
+    $path_validator = new PathValidator($router, $this->accessUnawareRouter, $account, $path_processor);
+
+    $initial_context = new RequestContext();
+    $account->expects($this->once())
+      ->method('hasPermission')
+      ->with('link to any page')
+      ->willReturn(FALSE);
+    $router->expects($this->once())
+      ->method('getContext')
+      ->willReturn($initial_context);
+    // The first call sets the temporary context and the second call, made
+    // after the exception, must restore the initial context.
+    $set_context_calls = 0;
+    $router->expects($this->exactly(2))
+      ->method('setContext')
+      ->willReturnCallback(function (RequestContext $context) use ($initial_context, &$set_context_calls): void {
+        $set_context_calls++;
+        if ($set_context_calls === 2) {
+          $this->assertSame($initial_context, $context);
+        }
+        else {
+          $this->assertNotSame($initial_context, $context);
+        }
+      });
+    $router->expects($this->once())
+      ->method('match')
+      ->with('/test-path')
+      ->willThrowException(new \RuntimeException('Unhandled'));
+    $path_processor->expects($this->once())
+      ->method('processInbound')
+      ->willReturnArgument(0);
+
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Unhandled');
+    $path_validator->isValid('test-path');
   }
 
   /**
