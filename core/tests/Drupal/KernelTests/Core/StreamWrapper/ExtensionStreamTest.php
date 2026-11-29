@@ -257,7 +257,7 @@ class ExtensionStreamTest extends KernelTestBase {
   #[TestWith(['/./file_module_test.info.yml', TRUE, TRUE])]
   #[TestWith(['file_module_test.does_not_exist.yml', FALSE, FALSE])]
   #[TestWith(['src/../file_module_test.does_not_exist.yml', FALSE, FALSE])]
-  #[TestWith(['src/../../../file.info.yml', FALSE, TRUE])]
+  #[TestWith(['src/../../../../file.info.yml', FALSE, TRUE])]
   public function testPathTraversal(string $path, bool $stream_wrapper_exists, bool $file_exists): void {
     $stream_assert = $stream_wrapper_exists ? 'assertFileExists' : 'assertFileDoesNotExist';
     $file_assert = $file_exists ? 'assertFileExists' : 'assertFileDoesNotExist';

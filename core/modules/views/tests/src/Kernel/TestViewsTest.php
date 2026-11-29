@@ -113,7 +113,7 @@ class TestViewsTest extends KernelTestBase {
     // @see core/modules/views/tests/modules/views_test_config/test_views/views.view.test_feed_icon.yml
     $this->installConfig('user');
     // `node.type.article` is a config dependency.
-    // @see core/modules/options/tests/options_test_views/test_views/views.view.test_options_list_argument_numeric.yml
+    // @see core/modules/options/tests/modules/options_test_views/test_views/views.view.test_options_list_argument_numeric.yml
     NodeType::create(['type' => 'article', 'name' => 'Article'])->save();
     // `node.type.page` is a config dependency.
     // @see core/modules/views/tests/modules/views_test_config/test_views/views.view.test_argument_default_node.yml
