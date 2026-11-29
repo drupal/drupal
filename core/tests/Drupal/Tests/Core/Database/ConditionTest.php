@@ -129,6 +129,7 @@ class ConditionTest extends UnitTestCase {
     $data[] = ['name > :db_condition_placeholder_0', 'name', 'value', '>'];
     $data[] = ['name <= :db_condition_placeholder_0', 'name', 'value', '<='];
     $data[] = ['name < :db_condition_placeholder_0', 'name', 'value', '<'];
+    // @todo Fix the following in https://www.drupal.org/i/3641423
     // $data[] = ['GREATEST (1, 2, 3)', '', [1, 2, 3], 'GREATEST'];
     $data[] = [
       'name IN (:db_condition_placeholder_0, :db_condition_placeholder_1, :db_condition_placeholder_2)',
@@ -142,10 +143,12 @@ class ConditionTest extends UnitTestCase {
       ['1', '2', '3'],
       'NOT IN',
     ];
+    // @todo Fix the following in https://www.drupal.org/i/3641423
     // $data[] = ['INTERVAL (1, 2, 3)', '', [1, 2, 3], 'INTERVAL'];
     $data[] = ['name IS NULL', 'name', NULL, 'IS NULL'];
     $data[] = ['name IS NOT NULL', 'name', NULL, 'IS NOT NULL'];
     $data[] = ['name IS :db_condition_placeholder_0', 'name', 'TRUE', 'IS'];
+    // @todo Fix the following in https://www.drupal.org/i/3641423
     // $data[] = ['LEAST (1, 2, 3)', '', [1, 2, 3], 'LEAST'];
     $data[] = [
       "name LIKE :db_condition_placeholder_0 ESCAPE '\\\\'",
@@ -175,6 +178,7 @@ class ConditionTest extends UnitTestCase {
       'NOT BETWEEN',
       [':db_condition_placeholder_0' => 1, ':db_condition_placeholder_1' => 2],
     ];
+    // @todo Fix the following in https://www.drupal.org/i/3641423
     // $data[] = ['STRCMP (name, :db_condition_placeholder_0)', '', ['test-string'], 'STRCMP', [':db_condition_placeholder_0' => 'test-string']];
     // $data[] = ['EXISTS', '', NULL, 'EXISTS'];
     // $data[] = ['name NOT EXISTS', 'name', NULL, 'NOT EXISTS'];
