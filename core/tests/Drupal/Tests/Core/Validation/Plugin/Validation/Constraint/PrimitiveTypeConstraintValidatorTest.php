@@ -66,6 +66,8 @@ class PrimitiveTypeConstraintValidatorTest extends UnitTestCase {
     $data[] = [new IntegerData(DataDefinition::create('integer')), 'test', FALSE];
     $data[] = [new StringData(DataDefinition::create('string')), 'test', TRUE];
     $data[] = [new StringData(DataDefinition::create('string')), new TranslatableMarkup('test'), TRUE];
+    // @todo Find out why an integer is a valid string in
+    //   https://www.drupal.org/i/3641419
     // It is odd that 1 is a valid string.
     // $data[] = [$this->createMock('Drupal\Core\TypedData\Type\StringInterface'), 1, FALSE];
     $data[] = [new StringData(DataDefinition::create('string')), [], FALSE];

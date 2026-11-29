@@ -1543,7 +1543,9 @@ class Sql extends QueryPluginBase {
 
       // Add additional arguments as a fake condition.
       // XXX: this doesn't work, because PDO mandates that all bound arguments
-      // are used on the query. TODO: Find a better way to do this.
+      // are used on the query.
+      // @todo Find a better way to do this in
+      //   https://www.drupal.org/project/drupal/issues/3641164
       if (!empty($additional_arguments)) {
         // $query->where('1 = 1', $additional_arguments);
         // $count_query->where('1 = 1', $additional_arguments);
