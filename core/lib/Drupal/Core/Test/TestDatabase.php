@@ -14,17 +14,13 @@ class TestDatabase {
    *
    * A random number used to ensure that test fixtures are unique to each test
    * method.
-   *
-   * @var int
    */
-  protected $lockId;
+  protected int $lockId;
 
   /**
    * The test database prefix.
-   *
-   * @var string
    */
-  protected $databasePrefix;
+  protected string $databasePrefix;
 
   /**
    * TestDatabase constructor.
@@ -39,7 +35,7 @@ class TestDatabase {
    * @throws \InvalidArgumentException
    *   Thrown when $db_prefix does not match the regular expression.
    */
-  public function __construct($db_prefix = NULL, bool $create_lock = FALSE) {
+  public function __construct(?string $db_prefix = NULL, bool $create_lock = FALSE) {
     if ($db_prefix === NULL) {
       $this->lockId = $this->getTestLock($create_lock);
       $this->databasePrefix = 'test' . $this->lockId;
@@ -53,7 +49,7 @@ class TestDatabase {
       if (!isset($matches[1])) {
         throw new \InvalidArgumentException("Invalid database prefix: $db_prefix");
       }
-      $this->lockId = $matches[1];
+      $this->lockId = (int) $matches[1];
     }
   }
 

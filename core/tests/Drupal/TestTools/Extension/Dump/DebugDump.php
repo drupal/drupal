@@ -154,7 +154,7 @@ final class DebugDump implements Extension {
   /**
    * Returns information about the caller of dump().
    *
-   * @return array{test: \PHPUnit\Framework\Event\Code\TestMethod, file: string|null, line: int|null}
+   * @return array{'test': \PHPUnit\Event\Code\TestMethod, 'file': string|null, 'line': int|null}
    *   Caller information.
    */
   private static function getCaller(): array {
@@ -177,7 +177,7 @@ final class DebugDump implements Extension {
   /**
    * Retrieves dumps from storage.
    *
-   * @return array{string, array{file: string|null, line: int|null, dump: string[]}}
+   * @return array<string, list<array{file: string|null, line: int|null, dump: string[]}>>
    *   Caller information.
    */
   public static function getDumps(): array {

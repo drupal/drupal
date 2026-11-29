@@ -75,7 +75,7 @@ class PerformanceTestRecorder implements EventSubscriberInterface {
   /**
    * Records a router rebuild.
    */
-  public function onRouteBuilderFinish() {
+  public function onRouteBuilderFinish(): void {
     $this->record('event', RoutingEvents::FINISHED);
   }
 

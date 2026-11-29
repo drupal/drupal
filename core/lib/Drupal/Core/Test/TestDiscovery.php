@@ -17,7 +17,7 @@ class TestDiscovery {
   /**
    * Cached map of all test namespaces to respective directories.
    *
-   * @var array<string,string>
+   * @var array<string, list<string>>
    */
   protected array $testNamespaces;
 
@@ -30,7 +30,7 @@ class TestDiscovery {
   /**
    * Registers test namespaces of all extensions and core test classes.
    *
-   * @return array<string,string>
+   * @return array<string, list<string>>
    *   An associative array whose keys are PSR-4 namespace prefixes and whose
    *   values are directory names.
    */

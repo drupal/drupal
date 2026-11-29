@@ -23,6 +23,7 @@ class TestRunnerKernel extends DrupalKernel {
   /**
    * {@inheritdoc}
    */
+  // @phpstan-ignore constructor.unusedParameter
   public function __construct($environment, $class_loader, $allow_dumping = FALSE, $app_root = NULL) {
     // Force $allow_dumping to FALSE, because the test runner kernel should
     // always have to rebuild its container, and potentially avoid isolation
