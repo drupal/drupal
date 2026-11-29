@@ -5,6 +5,7 @@ namespace Drupal\Core\Test\EventSubscriber;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Database\Schema;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Entity\Sql\DefaultTableMapping;
 use Drupal\Core\Entity\Sql\SqlEntityStorageInterface;
 use Drupal\Core\Field\FieldStorageDefinitionEvent;
 use Drupal\Core\Field\FieldStorageDefinitionEvents;
@@ -57,14 +58,17 @@ final class FieldStorageCreateCheckSubscriber implements EventSubscriberInterfac
    *   The event name.
    */
   public function onFieldStorageDefinitionCreateEvent(FieldStorageDefinitionEvent $event, $event_name): void {
-    $entity_type_id = $event->getFieldStorageDefinition()->getTargetEntityTypeId();
+    $field_storage_definition = $event->getFieldStorageDefinition();
+    $entity_type_id = $field_storage_definition->getTargetEntityTypeId();
     if ($entity_type_id) {
       $storage = $this->entityTypeManager->getStorage($entity_type_id);
       if ($storage instanceof SqlEntityStorageInterface) {
-        $base_table = $storage->getTableMapping()->getBaseTable();
+        $table_mapping = $storage->getTableMapping();
+        assert($table_mapping instanceof DefaultTableMapping);
+        $base_table = $table_mapping->getBaseTable();
         if (!$this->schema->tableExists($base_table)) {
           throw new \LogicException(sprintf('Creating the "%s" field storage definition without the entity schema "%s" being installed is not allowed.',
-            $event->getFieldStorageDefinition()->id(),
+            $entity_type_id . '.' . $field_storage_definition->getName(),
             $entity_type_id,
           ));
         }

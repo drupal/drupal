@@ -18,7 +18,7 @@ use PHPUnit\Event\Tracer\Tracer;
 class PhpUnitTestDiscoveryTracer implements Tracer {
 
   public function __construct(
-    private readonly PHPUnitTestDiscovery $testDiscovery,
+    private readonly PhpUnitTestDiscovery $testDiscovery,
   ) {
   }
 

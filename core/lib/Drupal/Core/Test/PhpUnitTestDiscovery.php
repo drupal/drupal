@@ -8,16 +8,25 @@ use Drupal\Core\Test\Exception\MissingGroupException;
 use PHPUnit\Event\EventFacadeIsSealedException;
 use PHPUnit\Event\Facade as EventFacade;
 use PHPUnit\Framework\DataProviderTestSuite;
-use PHPUnit\Framework\Test;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\TestSuite;
+use PHPUnit\Metadata\CoversClass;
 use PHPUnit\TextUI\Configuration\Builder;
 use PHPUnit\TextUI\Configuration\TestSuiteBuilder;
 
 /**
  * Discovers available tests using the PHPUnit API.
  *
- * @phpstan-type TestClassInfo array{name: class-string, description: string, group: string|int, groups: list<string|int>, type: string, file: string, tests_count: positive-int}
+ * @phpstan-type TestClassInfo array{
+ *   'name': class-string,
+ *   'description': string,
+ *   'group': string|int,
+ *   'groups': list<string|int>,
+ *   'type': string,
+ *   'file': string,
+ *   'tests_count': positive-int,
+ *   'weight'?: positive-int,
+ * }
  * @phpstan-type TestClassInfoList array<class-string,TestClassInfo>
  * @phpstan-type GroupedTestClassInfoList array<string|int,TestClassInfoList>
  *
@@ -212,7 +221,9 @@ class PhpUnitTestDiscovery {
   private function getTestList(TestSuite $phpUnitTestSuite, ?string $extension, array $testGroups): array {
     $list = [];
     foreach ($phpUnitTestSuite->tests() as $testSuite) {
+      assert($testSuite instanceof TestSuite);
       foreach ($testSuite->tests() as $testClass) {
+        assert($testClass instanceof TestSuite);
         if ($testClass->isEmpty()) {
           continue;
         }
@@ -284,6 +295,7 @@ class PhpUnitTestDiscovery {
     // Multiple test classes were found.
     $list = [];
     foreach ($phpUnitTestSuite->tests() as $testClass) {
+      assert($testClass instanceof TestSuite);
       if ($testClass->isEmpty()) {
         continue;
       }
@@ -316,7 +328,7 @@ class PhpUnitTestDiscovery {
   /**
    * Returns the test class information.
    *
-   * @param \PHPUnit\Framework\Test $testClass
+   * @param \PHPUnit\Framework\TestSuite $testClass
    *   The test class.
    * @param string $testSuite
    *   The test suite of this test class.
@@ -325,7 +337,7 @@ class PhpUnitTestDiscovery {
    * @return TestClassInfo
    *   The test class information.
    */
-  private function getTestClassInfo(Test $testClass, string $testSuite): array {
+  private function getTestClassInfo(TestSuite $testClass, string $testSuite): array {
     $reflection = new \ReflectionClass($testClass->name());
 
     // In PHPUnit 11+, we need to coalesce the groups from individual tests
@@ -335,6 +347,7 @@ class PhpUnitTestDiscovery {
     foreach ($testClass as $test) {
       if ($test instanceof DataProviderTestSuite) {
         foreach ($test as $testWithData) {
+          assert($testWithData instanceof TestCase);
           if ($testWithData->valueObjectForEvents()->metadata()->isGroup()->isEmpty()) {
             throw new MissingGroupException(sprintf('Missing group metadata in test %s', $testWithData->valueObjectForEvents()->id()));
           }
@@ -342,6 +355,7 @@ class PhpUnitTestDiscovery {
         }
       }
       else {
+        assert($test instanceof TestCase);
         if ($test->valueObjectForEvents()->metadata()->isGroup()->isEmpty()) {
           throw new MissingGroupException(sprintf('Missing group metadata in test %s', $test->valueObjectForEvents()->id()));
         }
@@ -358,7 +372,9 @@ class PhpUnitTestDiscovery {
       $test = $test->tests()[0];
     }
     if (($metadata = $test->valueObjectForEvents()->metadata()->isCoversClass()) && $metadata->isNotEmpty()) {
-      $description = sprintf('Tests %s.', $metadata->asArray()[0]->className());
+      $firstCoverClass = $metadata->asArray()[0];
+      assert($firstCoverClass instanceof CoversClass);
+      $description = sprintf('Tests %s.', $firstCoverClass->className());
     }
     else {
       $description = self::parseTestClassSummary($reflection->getDocComment() ?: '');
@@ -373,6 +389,7 @@ class PhpUnitTestDiscovery {
       }
       else {
         // It's a data provider test suite, count 1 per data set provided.
+        assert($testCase instanceof TestSuite);
         $count += count($testCase->tests());
       }
     }

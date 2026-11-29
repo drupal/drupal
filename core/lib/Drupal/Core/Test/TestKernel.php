@@ -2,6 +2,7 @@
 
 namespace Drupal\Core\Test;
 
+use Composer\Autoload\ClassLoader;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Component\DependencyInjection\ReverseContainer;
 use Drupal\Core\DrupalKernel;
@@ -32,7 +33,7 @@ class TestKernel extends DrupalKernel {
    */
   public static function setContainerWithKernel() {
     $container = new ContainerBuilder();
-    $kernel = new DrupalKernel('test', NULL);
+    $kernel = new DrupalKernel('test', new ClassLoader());
     // Objects of the same type will have access to each others private and
     // protected members even though they are not the same instances. This is
     // because the implementation specific details are already known when

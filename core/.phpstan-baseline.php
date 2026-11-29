@@ -13658,112 +13658,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Template/TwigTransTokenParser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\Sql\\\\TableMappingInterface\\:\\:getBaseTable\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/EventSubscriber/FieldStorageCreateCheckSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Field\\\\FieldStorageDefinitionInterface\\:\\:id\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/EventSubscriber/FieldStorageCreateCheckSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\Test\\\\HttpClientMiddleware\\\\TestHttpClientMiddleware\\:\\:__invoke\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/HttpClientMiddleware/TestHttpClientMiddleware.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Avoid calling Symfony\\\\Component\\\\Yaml\\\\Yaml\\:\\:parse\\(\\) directly\\. Use \\\\Drupal\\\\Component\\\\Serialization\\\\Yaml\\:\\:decode\\(\\) instead, which handles exceptions consistently and applies the correct parse flags\\.$#',
 	'identifier' => 'drupal.symfonyYamlParse',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Test/PerformanceTestRecorder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\Test\\\\PerformanceTestRecorder\\:\\:onRouteBuilderFinish\\(\\) has no return type specified\\.$#',
-	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PerformanceTestRecorder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type PHPUnit\\\\Framework\\\\Test supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\Test\\:\\:groups\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\Test\\:\\:isEmpty\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\Test\\:\\:name\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\Test\\:\\:tests\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\Test\\:\\:valueObjectForEvents\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method PHPUnit\\\\Metadata\\\\Metadata\\:\\:className\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Drupal\\\\Core\\\\Test\\\\PhpUnitTestDiscovery referenced with incorrect case\\: Drupal\\\\Core\\\\Test\\\\PHPUnitTestDiscovery\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/PhpUnitTestDiscoveryTracer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Test\\\\TestDatabase\\:\\:\\$lockId \\(int\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/TestDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\Test\\\\TestDiscovery\\:\\:registerTestNamespaces\\(\\) should return array\\<string, string\\> but returns array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/TestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Test\\\\TestDiscovery\\:\\:\\$testNamespaces \\(array\\<string, string\\>\\) does not accept array\\<string, list\\<string\\>\\|string\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 6,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/TestDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$classLoader of class Drupal\\\\Core\\\\DrupalKernel constructor expects Composer\\\\Autoload\\\\ClassLoader, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/TestKernel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Constructor of class Drupal\\\\Core\\\\Test\\\\TestRunnerKernel has an unused parameter \\$allow_dumping\\.$#',
-	'identifier' => 'constructor.unusedParameter',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Test/TestRunnerKernel.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Theme\\\\AjaxBasePageNegotiator\\:\\:determineActiveTheme\\(\\) should return string\\|null but return statement is missing\\.$#',
@@ -61591,54 +61489,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/TestSite/TestSetupInterface.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type string supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method id\\(\\) on an unknown class PHPUnit\\\\Framework\\\\Event\\\\Code\\\\TestMethod\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\TestTools\\\\Extension\\\\Dump\\\\DebugDump\\:\\:getCaller\\(\\) has invalid return type PHPUnit\\\\Framework\\\\Event\\\\Code\\\\TestMethod\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\TestTools\\\\Extension\\\\Dump\\\\DebugDump\\:\\:getCaller\\(\\) should return array\\{test\\: PHPUnit\\\\Framework\\\\Event\\\\Code\\\\TestMethod, file\\: string\\|null, line\\: int\\|null\\} but returns array\\{file\\: string\\|null, line\\: int\\|null, test\\: PHPUnit\\\\Event\\\\Code\\\\TestMethod\\}\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\TestTools\\\\Extension\\\\Dump\\\\DebugDump\\:\\:getDumps\\(\\) should return array\\{string, array\\{file\\: string\\|null, line\\: int\\|null, dump\\: array\\<string\\>\\}\\} but returns array\\{\\}\\.$#',
-	'identifier' => 'return.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\TestTools\\\\Extension\\\\Dump\\\\DebugDump\\:\\:getDumps\\(\\) should return array\\{string, array\\{file\\: string\\|null, line\\: int\\|null, dump\\: array\\<string\\>\\}\\} but returns non\\-empty\\-array\\<string, non\\-empty\\-list\\<array\\{file\\: string\\|null, line\\: int\\|null, dump\\: array\\<string\\>\\}\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Extension/Dump/DebugDump.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/Random.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'weight\' does not exist on array\\{name\\: class\\-string, description\\: string, group\\: int\\|string, groups\\: list\\<int\\|string\\>, type\\: string, file\\: string, tests_count\\: int\\<1, max\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/TestTools/TestRunner/WorkAllocator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',

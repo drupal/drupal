@@ -14,7 +14,7 @@ class TestHttpClientMiddleware {
   /**
    * HTTP middleware that replaces the user agent for test requests.
    */
-  public function __invoke() {
+  public function __invoke(): \Closure {
     // If the database prefix is being used to run the tests in a copied
     // database, then set the User-Agent header to the database prefix so that
     // any calls to other Drupal pages will run the test-prefixed database. The
