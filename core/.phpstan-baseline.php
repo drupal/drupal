@@ -15646,18 +15646,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block_content/tests/src/Functional/BlockContentTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\block_content\\\\Functional\\\\BlockContentTranslationTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/block_content/tests/src/Functional/BlockContentTranslationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/block_content/tests/src/Functional/BlockContentTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -19078,18 +19066,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationContentTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_moderation\\\\Functional\\\\ModerationContentTranslationTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationContentTranslationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationContentTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -19102,32 +19078,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationFormTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_moderation\\\\Functional\\\\ModerationFormTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationFormTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationFormTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationLocaleTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_moderation\\\\Functional\\\\ModerationLocaleTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationLocaleTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationLocaleTest.php',
 ];
@@ -20122,18 +20074,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationContextualLinksTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationContextualLinksTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationContextualLinksTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationContextualLinksTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -20142,18 +20082,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationLanguageChangeTest\\:\\:createImageField\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationLanguageChangeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationLanguageChangeTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationLanguageChangeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationLanguageChangeTest.php',
 ];
@@ -20184,18 +20112,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationOperationsTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationOperationsTest.php',
 ];
@@ -20466,18 +20382,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationUntranslatableFieldsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationUntranslatableFieldsTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationUntranslatableFieldsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationUntranslatableFieldsTest.php',
 ];
@@ -21724,12 +21628,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Functional/EntityReference/EntityReferenceFieldTranslatedReferenceViewTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\field\\\\Functional\\\\EntityReference\\\\EntityReferenceFieldTranslatedReferenceViewTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/EntityReference/EntityReferenceFieldTranslatedReferenceViewTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\field\\\\Functional\\\\EntityReference\\\\EntityReferenceFieldTranslatedReferenceViewTest\\:\\:createNotTranslatedReferencedEntity\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -21744,12 +21642,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\field\\\\Functional\\\\EntityReference\\\\EntityReferenceFieldTranslatedReferenceViewTest\\:\\:createReferrerEntity\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/EntityReference/EntityReferenceFieldTranslatedReferenceViewTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/src/Functional/EntityReference/EntityReferenceFieldTranslatedReferenceViewTest.php',
 ];
@@ -24160,18 +24052,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/file/tests/src/Functional/FileOnTranslatedEntityTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\file\\\\Functional\\\\FileOnTranslatedEntityTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/src/Functional/FileOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/src/Functional/FileOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -24204,18 +24084,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/src/Functional/PrivateFileOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\file\\\\Functional\\\\PrivateFileOnTranslatedEntityTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/src/Functional/PrivateFileOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/file/tests/src/Functional/PrivateFileOnTranslatedEntityTest.php',
 ];
@@ -25674,18 +25542,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/tests/src/Functional/ImageOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\image\\\\Functional\\\\ImageOnTranslatedEntityTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/tests/src/Functional/ImageOnTranslatedEntityTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/image/tests/src/Functional/ImageOnTranslatedEntityTest.php',
 ];
@@ -28298,18 +28154,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/src/Functional/LanguageSelectorTranslatableTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\language\\\\Functional\\\\LanguageSelectorTranslatableTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/language/tests/src/Functional/LanguageSelectorTranslatableTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/language/tests/src/Functional/LanguageSelectorTranslatableTest.php',
 ];
@@ -33180,20 +33024,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiContentTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\menu_ui\\\\Functional\\\\MenuUiContentTranslationTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiContentTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\menu_ui\\\\Functional\\\\MenuUiContentTranslationTest\\:\\:getContentEntityByTitle\\(\\) should return Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|false\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiContentTranslationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiContentTranslationTest.php',
 ];
@@ -33206,18 +33038,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiNodeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\menu_ui\\\\Functional\\\\MenuUiNodeTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiNodeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/menu_ui/tests/src/Functional/MenuUiNodeTest.php',
 ];
@@ -36234,20 +36054,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\node\\\\Functional\\\\NodeTranslationUITest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\node\\\\Functional\\\\NodeTranslationUITest\\:\\:getNewEntityValues\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
 ];
@@ -37188,32 +36996,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathContentModerationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\path\\\\Functional\\\\PathContentModerationTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathContentModerationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathContentModerationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathLanguageTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\path\\\\Functional\\\\PathLanguageTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathLanguageTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathLanguageTest.php',
 ];
@@ -37226,18 +37010,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathWithNodeAccessGrantsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\path\\\\Functional\\\\PathWithNodeAccessGrantsTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathWithNodeAccessGrantsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/path/tests/src/Functional/PathWithNodeAccessGrantsTest.php',
 ];
@@ -54841,18 +54613,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Functional/Plugin/DisplayFeedTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\views\\\\Functional\\\\Plugin\\\\DisplayFeedTranslationTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Functional/Plugin/DisplayFeedTranslationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Functional/Plugin/DisplayFeedTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$node of method Drupal\\\\Tests\\\\views\\\\Functional\\\\Plugin\\\\DisplayFeedTranslationTest\\:\\:checkFeedResults\\(\\) expects Drupal\\\\node\\\\Entity\\\\Node, Drupal\\\\node\\\\NodeInterface given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -57835,12 +57595,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/PathWorkspacesTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\workspaces\\\\Functional\\\\PathWorkspacesTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/PathWorkspacesTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\workspaces\\\\Functional\\\\PathWorkspacesTest\\:\\:createNodeThroughUi\\(\\) should return Drupal\\\\node\\\\NodeInterface but returns Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -57867,12 +57621,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\workspaces\\\\Functional\\\\PathWorkspacesTest\\:\\:switchToWorkspace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/PathWorkspacesTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/PathWorkspacesTest.php',
 ];
@@ -59115,18 +58863,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/EntityUuidIdTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\FunctionalTests\\\\Entity\\\\EntityUuidIdTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/EntityUuidIdTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/EntityUuidIdTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$message on string\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
@@ -59639,18 +59375,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Routing/RouteCachingLanguageTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\FunctionalTests\\\\Routing\\\\RouteCachingLanguageTest\\:\\:createLanguageFromLangcode\\(\\) has invalid return type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Routing/RouteCachingLanguageTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\ConfigurableLanguageInterface is not subtype of native type Drupal\\\\language\\\\ConfigurableLanguageInterface\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Routing/RouteCachingLanguageTest.php',
 ];
