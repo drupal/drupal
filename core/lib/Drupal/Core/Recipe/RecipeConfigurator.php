@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Core\Recipe;
 
+use Drupal\Core\Extension\ModuleExtensionList;
+
 /**
  * @internal
  *   This API is experimental.
@@ -58,6 +60,10 @@ final class RecipeConfigurator {
     // mix of directory separators.
     if (str_contains($name, '/')) {
       $path = \Drupal::root() . "/$name/recipe.yml";
+    }
+    elseif (str_starts_with($name, '@')) {
+      [$module, $name] = explode(':', ltrim($name, '@'), 2);
+      $path = \Drupal::service(ModuleExtensionList::class)->getPath($module) . "/recipes/$name/recipe.yml";
     }
     else {
       $path = $include_path . "/$name/recipe.yml";

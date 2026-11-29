@@ -28,7 +28,12 @@ class RecipeConfiguratorTest extends KernelTestBase {
    */
   public function testRecipeConfigurator(): void {
     $recipe_configurator = new RecipeConfigurator(
-      ['install_two_modules', 'install_node_with_config', 'recipe_include'],
+      [
+        'install_two_modules',
+        'install_node_with_config',
+        'recipe_include',
+        '@recipe_is_applying_test:module_shipped_recipe',
+      ],
       'core/tests/fixtures/recipes'
     );
     // Private method "listAllRecipes".
@@ -43,6 +48,7 @@ class RecipeConfiguratorTest extends KernelTestBase {
       'Install two modules',
       'Install node with config',
       'Recipe include',
+      'Module-shipped',
     ];
     $expected_recipe_extensions = [
       'system',

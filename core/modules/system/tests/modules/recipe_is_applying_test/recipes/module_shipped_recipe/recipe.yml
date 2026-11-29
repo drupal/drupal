@@ -1,0 +1,2 @@
+name: Module-shipped
+description: A recipe that makes no changes, used to verify that Drupal can discover recipes included in modules and that other recipes can include them.
