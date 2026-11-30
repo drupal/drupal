@@ -11,8 +11,10 @@ use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Utility\UnroutedUrlAssemblerInterface;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface as ComponentEventDispatcherInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
@@ -85,8 +87,16 @@ class GotoAction extends ConfigurableActionBase implements ContainerFactoryPlugi
       $url = $this->unroutedUrlAssembler->assemble($uri, $options);
     }
     $response = new RedirectResponse($url);
-    $listener = function ($event) use ($response) {
+    $listener = function (ResponseEvent $event, string $event_name, ComponentEventDispatcherInterface $dispatcher) use ($response, &$listener): void {
+      // Only redirect the main request. Error pages are rendered in
+      // subrequests, which also dispatch the response event.
+      if (!$event->isMainRequest()) {
+        return;
+      }
       $event->setResponse($response);
+      // Remove the listener so it does not redirect later requests handled by
+      // the same event dispatcher.
+      $dispatcher->removeListener($event_name, $listener);
     };
     // Add the listener to the event dispatcher.
     $this->dispatcher->addListener(KernelEvents::RESPONSE, $listener);
