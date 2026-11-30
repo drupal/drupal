@@ -40,11 +40,17 @@ class WorkspacesAliasRepository extends AliasRepository {
 
     $active_workspace = $this->workspaceManager->getActiveWorkspace();
 
-    $query = $this->connection->select('path_alias', 'original_base_table');
-    $wa_join = $query->leftJoin('workspace_association', NULL, "[%alias].[target_entity_type_id] = 'path_alias' AND [%alias].[target_entity_id] = [original_base_table].[id] AND [%alias].[workspace] = :active_workspace_id", [
+    // Select from the revision table so the alias and path conditions added by
+    // the callers can use its indexes.
+    $query = $this->connection->select('path_alias_revision', 'base_table');
+    $wa_join = $query->leftJoin('workspace_association', NULL, "[%alias].[target_entity_type_id] = 'path_alias' AND [%alias].[target_entity_id] = [base_table].[id] AND [%alias].[workspace] = :active_workspace_id", [
       ':active_workspace_id' => $active_workspace->id(),
     ]);
-    $query->innerJoin('path_alias_revision', 'base_table', "[%alias].[revision_id] = COALESCE([$wa_join].[target_entity_revision_id], [original_base_table].[revision_id])");
+    $query->innerJoin('path_alias', 'original_base_table', '[%alias].[id] = [base_table].[id]');
+
+    // Use the revision tracked in the active workspace. Default revisions are
+    // used for untracked aliases.
+    $query->where("[$wa_join].[target_entity_revision_id] = [base_table].[revision_id] OR ([$wa_join].[target_entity_id] IS NULL AND [original_base_table].[revision_id] = [base_table].[revision_id])");
     $query->condition('base_table.status', 1);
 
     return $query;
