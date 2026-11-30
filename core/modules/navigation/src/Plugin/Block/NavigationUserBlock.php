@@ -73,9 +73,11 @@ final class NavigationUserBlock extends BlockBase {
       'route_parameters' => [],
       'title' => $account->getDisplayName(),
       'description' => '',
+      'parent' => '',
       'options' => [],
       'provider' => 'navigation',
       'enabled' => '1',
+      'metadata' => [],
     ];
     // Create a parent link that serves as a wrapper.
     // If the menu is removed for any reason, this item shows a link to the
