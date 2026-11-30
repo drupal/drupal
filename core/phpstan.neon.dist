@@ -95,6 +95,7 @@ parameters:
 rules:
   # The rules below are Drupal custom ones.
   - Drupal\PHPStan\Rules\ComponentTestDoesNotExtendCoreTest
+  - Drupal\PHPStan\Rules\ExceptionMessageFormattableMarkup
   - Drupal\PHPStan\Rules\TestClassClassMetadata
   - Drupal\PHPStan\Rules\TestClassMethodMetadata
   # ----------------------------------------------------------
