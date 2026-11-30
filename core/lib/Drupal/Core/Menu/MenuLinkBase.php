@@ -50,7 +50,7 @@ abstract class MenuLinkBase extends PluginBase implements MenuLinkInterface {
    * {@inheritdoc}
    */
   public function getParent() {
-    return $this->pluginDefinition['parent'];
+    return $this->pluginDefinition['parent'] ?? '';
   }
 
   /**
@@ -92,14 +92,14 @@ abstract class MenuLinkBase extends PluginBase implements MenuLinkInterface {
    * {@inheritdoc}
    */
   public function getOptions() {
-    return $this->pluginDefinition['options'] ?: [];
+    return $this->pluginDefinition['options'] ?? [];
   }
 
   /**
    * {@inheritdoc}
    */
   public function getMetaData() {
-    return $this->pluginDefinition['metadata'] ?: [];
+    return $this->pluginDefinition['metadata'] ?? [];
   }
 
   /**
