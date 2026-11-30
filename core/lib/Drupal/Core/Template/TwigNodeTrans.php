@@ -25,7 +25,7 @@ use Twig\Node\PrintNode;
  * severely modified to work properly with the complexities of the Drupal
  * translation system.
  *
- * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
+ * @see https://github.com/twigphp/Twig-extensions/blob/master/doc/i18n.rst
  * @see https://github.com/fabpot/Twig-extensions
  */
 #[YieldReady]

@@ -19,7 +19,7 @@ use Twig\TokenParser\AbstractTokenParser;
  * code into an Abstract Syntax Tree (AST).  The AST will later be compiled
  * into PHP code usable for runtime execution of the template.
  *
- * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
+ * @see https://github.com/twigphp/Twig-extensions/blob/master/doc/i18n.rst
  * @see https://github.com/fabpot/Twig-extensions
  */
 class TwigTransTokenParser extends AbstractTokenParser {
