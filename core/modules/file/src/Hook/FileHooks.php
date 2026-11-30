@@ -2,6 +2,7 @@
 
 namespace Drupal\file\Hook;
 
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
@@ -14,6 +15,10 @@ use Drupal\file\Entity\File;
 class FileHooks {
 
   use StringTranslationTrait;
+
+  public function __construct(
+    protected readonly ModuleHandlerInterface $moduleHandler,
+  ) {}
 
   /**
    * Implements hook_help().
@@ -28,7 +33,7 @@ class FileHooks {
           ':field' => Url::fromRoute('help.page', [
             'name' => 'field',
           ])->toString(),
-          ':field_ui' => \Drupal::moduleHandler()->moduleExists('field_ui') ? Url::fromRoute('help.page', [
+          ':field_ui' => $this->moduleHandler->moduleExists('field_ui') ? Url::fromRoute('help.page', [
             'name' => 'field_ui',
           ])->toString() : '#',
           ':file_documentation' => 'https://www.drupal.org/documentation/modules/file',
@@ -37,7 +42,7 @@ class FileHooks {
         $output .= '<dl>';
         $output .= '<dt>' . $this->t('Managing and displaying file fields') . '</dt>';
         $output .= '<dd>' . $this->t('The <em>settings</em> and the <em>display</em> of the file field can be configured separately. See the <a href=":field_ui">Field UI help</a> for more information on how to manage fields and their display.', [
-          ':field_ui' => \Drupal::moduleHandler()->moduleExists('field_ui') ? Url::fromRoute('help.page', [
+          ':field_ui' => $this->moduleHandler->moduleExists('field_ui') ? Url::fromRoute('help.page', [
             'name' => 'field_ui',
           ])->toString() : '#',
         ]) . '</dd>';

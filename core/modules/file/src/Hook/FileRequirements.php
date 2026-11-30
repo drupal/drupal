@@ -4,6 +4,7 @@ namespace Drupal\file\Hook;
 
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
  * Requirements for the File module.
@@ -12,13 +13,17 @@ class FileRequirements {
 
   use StringTranslationTrait;
 
+  public function __construct(
+    protected readonly RequestStack $requestStack,
+  ) {}
+
   /**
    * Implements hook_runtime_requirements().
    */
   #[Hook('runtime_requirements')]
   public function runtime(): array {
     $requirements = [];
-    $server_software = \Drupal::request()->server->get('SERVER_SOFTWARE', '');
+    $server_software = $this->requestStack->getCurrentRequest()->server->get('SERVER_SOFTWARE', '');
 
     // Get the web server identity.
     $is_nginx = preg_match("/Nginx/i", $server_software);

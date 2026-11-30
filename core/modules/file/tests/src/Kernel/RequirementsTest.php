@@ -76,9 +76,7 @@ class RequirementsTest extends KernelTestBase {
     if (is_string($software)) {
       $request->server->set('SERVER_SOFTWARE', $software);
     }
-    $requestStack = new RequestStack();
-    $requestStack->push($request);
-    $this->container->set('request_stack', $requestStack);
+    $this->container->get(RequestStack::class)->push($request);
   }
 
 }
