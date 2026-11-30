@@ -13,10 +13,13 @@ use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\File\Exception\FileException;
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\file\FileAccessControlHandler;
 use Drupal\file\FileInterface;
 use Drupal\file\FileStorage;
 use Drupal\file\FileStorageSchema;
+use Drupal\file\FileUsage\FileUsageInterface;
 use Drupal\file\FileViewsData;
 use Drupal\user\EntityOwnerTrait;
 
@@ -97,8 +100,7 @@ class File extends ContentEntityBase implements FileInterface {
    * {@inheritdoc}
    */
   public function createFileUrl($relative = TRUE) {
-    /** @var \Drupal\Core\File\FileUrlGeneratorInterface $file_url_generator */
-    $file_url_generator = \Drupal::service('file_url_generator');
+    $file_url_generator = \Drupal::service(FileUrlGeneratorInterface::class);
     return $relative ? $file_url_generator->generateString($this->getFileUri()) : $file_url_generator->generateAbsoluteString($this->getFileUri());
   }
 
@@ -206,17 +208,17 @@ class File extends ContentEntityBase implements FileInterface {
 
     foreach ($entities as $entity) {
       // Delete all remaining references to this file.
-      $file_usage = \Drupal::service('file.usage')->listUsage($entity);
+      $file_usage = \Drupal::service(FileUsageInterface::class)->listUsage($entity);
       if (!empty($file_usage)) {
         foreach ($file_usage as $module => $usage) {
-          \Drupal::service('file.usage')->delete($entity, $module);
+          \Drupal::service(FileUsageInterface::class)->delete($entity, $module);
         }
       }
       // Delete the actual file. Failures due to invalid files and files that
       // were already deleted are logged to watchdog but ignored, the
       // corresponding file entity will be deleted.
       try {
-        \Drupal::service('file_system')->delete($entity->getFileUri());
+        \Drupal::service(FileSystemInterface::class)->delete($entity->getFileUri());
       }
       catch (FileException) {
         // Ignore and continue.

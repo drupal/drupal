@@ -30,7 +30,7 @@ class FileExtensionSecureConstraintValidator extends BaseFileConstraintValidator
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container) {
-    return new static($container->get('config.factory'));
+    return new static($container->get(ConfigFactoryInterface::class));
   }
 
   /**

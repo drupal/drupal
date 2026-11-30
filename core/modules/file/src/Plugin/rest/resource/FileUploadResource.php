@@ -11,10 +11,12 @@ use Drupal\Core\File\Exception\FileExistsException;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Lock\LockAcquiringException;
+use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\file\Entity\File;
 use Drupal\file\Upload\ContentDispositionFilenameParser;
 use Drupal\file\Upload\FileUploadHandler;
+use Drupal\file\Upload\FileUploadHandlerInterface;
 use Drupal\file\Upload\FileUploadLocationTrait;
 use Drupal\file\Upload\InputStreamFileWriterInterface;
 use Drupal\file\Upload\InputStreamUploadedFile;
@@ -92,13 +94,13 @@ class FileUploadResource extends ResourceBase {
       $plugin_id,
       $plugin_definition,
       $container->getParameter('serializer.formats'),
-      $container->get('logger.factory')->get('rest'),
-      $container->get('file_system'),
-      $container->get('entity_type.manager'),
-      $container->get('entity_field.manager'),
-      $container->get('file.validator'),
-      $container->get('file.input_stream_file_writer'),
-      $container->get('file.upload_handler'),
+      $container->get(LoggerChannelFactoryInterface::class)->get('rest'),
+      $container->get(FileSystemInterface::class),
+      $container->get(EntityTypeManagerInterface::class),
+      $container->get(EntityFieldManagerInterface::class),
+      $container->get(FileValidatorInterface::class),
+      $container->get(InputStreamFileWriterInterface::class),
+      $container->get(FileUploadHandlerInterface::class),
     );
   }
 

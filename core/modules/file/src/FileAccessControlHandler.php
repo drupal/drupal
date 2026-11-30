@@ -10,6 +10,8 @@ use Drupal\Core\Entity\RevisionableInterface;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StreamWrapper\StreamWrapperManagerInterface;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 /**
  * Provides a File access control handler.
@@ -22,7 +24,7 @@ class FileAccessControlHandler extends EntityAccessControlHandler {
   protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account) {
     /** @var \Drupal\file\FileInterface $entity */
     if ($operation == 'download' || $operation == 'view') {
-      if (\Drupal::service('stream_wrapper_manager')->getScheme($entity->getFileUri()) === 'public') {
+      if (\Drupal::service(StreamWrapperManagerInterface::class)->getScheme($entity->getFileUri()) === 'public') {
         if ($operation === 'download') {
           return AccessResult::allowed();
         }
@@ -63,7 +65,7 @@ class FileAccessControlHandler extends EntityAccessControlHandler {
           // FormFileUploader::saveFormUploadedFiles().
           // @todo Implement \Drupal\Core\Entity\EntityHandlerInterface so that
           //   services can be more properly injected.
-          $allowed_fids = \Drupal::service('session')->get('anonymous_allowed_file_ids', []);
+          $allowed_fids = \Drupal::service(SessionInterface::class)->get('anonymous_allowed_file_ids', []);
           if (!empty($allowed_fids[$entity->id()])) {
             return AccessResult::allowed()->addCacheContexts(['session', 'user']);
           }

@@ -2,6 +2,7 @@
 
 namespace Drupal\file;
 
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\TypedData\TypedData;
 
 /**
@@ -27,8 +28,7 @@ class ComputedFileUrl extends TypedData {
     assert($this->getParent()->getEntity() instanceof FileInterface);
 
     $uri = $this->getParent()->getEntity()->getFileUri();
-    /** @var \Drupal\Core\File\FileUrlGeneratorInterface $file_url_generator */
-    $file_url_generator = \Drupal::service('file_url_generator');
+    $file_url_generator = \Drupal::service(FileUrlGeneratorInterface::class);
     $this->url = $file_url_generator->generateString($uri);
 
     return $this->url;

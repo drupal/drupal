@@ -42,7 +42,7 @@ abstract class FileUsageBase implements FileUsageInterface {
     }
     // If there are no more remaining usages of this file, mark it as temporary,
     // which result in a delete through system_cron().
-    $usage = \Drupal::service('file.usage')->listUsage($file);
+    $usage = \Drupal::service(FileUsageInterface::class)->listUsage($file);
     if (empty($usage)) {
       $file->setTemporary();
       $file->save();

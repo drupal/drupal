@@ -29,7 +29,7 @@ class FileIsImageConstraintValidator extends BaseFileConstraintValidator impleme
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container) {
-    return new static($container->get('image.factory'));
+    return new static($container->get(ImageFactory::class));
   }
 
   /**

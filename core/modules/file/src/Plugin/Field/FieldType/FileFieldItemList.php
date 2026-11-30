@@ -4,6 +4,7 @@ namespace Drupal\file\Plugin\Field\FieldType;
 
 use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\file\FileUsage\FileUsageInterface;
 
 /**
  * Represents a configurable entity file field.
@@ -24,7 +25,7 @@ class FileFieldItemList extends EntityReferenceFieldItemList {
     if (!$update) {
       // Add a new usage for newly uploaded files.
       foreach ($this->referencedEntities() as $file) {
-        \Drupal::service('file.usage')->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
+        \Drupal::service(FileUsageInterface::class)->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
       }
     }
     else {
@@ -41,7 +42,7 @@ class FileFieldItemList extends EntityReferenceFieldItemList {
       // deletion of previous file usages are necessary.
       if ($entity->getRevisionId() != $entity->getOriginal()?->getRevisionId()) {
         foreach ($files as $file) {
-          \Drupal::service('file.usage')->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
+          \Drupal::service(FileUsageInterface::class)->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
         }
         return;
       }
@@ -61,13 +62,13 @@ class FileFieldItemList extends EntityReferenceFieldItemList {
       $removed_ids = array_filter(array_diff($original_ids, $ids));
       $removed_files = \Drupal::entityTypeManager()->getStorage('file')->loadMultiple($removed_ids);
       foreach ($removed_files as $file) {
-        \Drupal::service('file.usage')->delete($file, 'file', $entity->getEntityTypeId(), $entity->id());
+        \Drupal::service(FileUsageInterface::class)->delete($file, 'file', $entity->getEntityTypeId(), $entity->id());
       }
 
       // Add new usage entries for newly added files.
       foreach ($files as $file) {
         if (!in_array($file->id(), $original_ids)) {
-          \Drupal::service('file.usage')->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
+          \Drupal::service(FileUsageInterface::class)->add($file, 'file', $entity->getEntityTypeId(), $entity->id());
         }
       }
     }
@@ -84,7 +85,7 @@ class FileFieldItemList extends EntityReferenceFieldItemList {
     // default translation is deleted remove all file usages within this entity.
     $count = $entity->isDefaultTranslation() ? 0 : 1;
     foreach ($this->referencedEntities() as $file) {
-      \Drupal::service('file.usage')->delete($file, 'file', $entity->getEntityTypeId(), $entity->id(), $count);
+      \Drupal::service(FileUsageInterface::class)->delete($file, 'file', $entity->getEntityTypeId(), $entity->id(), $count);
     }
   }
 
@@ -97,7 +98,7 @@ class FileFieldItemList extends EntityReferenceFieldItemList {
 
     // Decrement the file usage by 1.
     foreach ($this->referencedEntities() as $file) {
-      \Drupal::service('file.usage')->delete($file, 'file', $entity->getEntityTypeId(), $entity->id());
+      \Drupal::service(FileUsageInterface::class)->delete($file, 'file', $entity->getEntityTypeId(), $entity->id());
     }
   }
 

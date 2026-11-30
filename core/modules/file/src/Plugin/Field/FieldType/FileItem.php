@@ -14,9 +14,11 @@ use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StreamWrapper\StreamWrapperInterface;
+use Drupal\Core\StreamWrapper\StreamWrapperManagerInterface;
 use Drupal\Core\StringTranslation\ByteSizeMarkup;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\DataDefinition;
+use Drupal\file\FileRepositoryInterface;
 use Drupal\file\Validation\FileValidatorSettingsTrait;
 
 /**
@@ -163,7 +165,7 @@ class FileItem extends EntityReferenceItem {
       ],
     ];
 
-    $scheme_options = \Drupal::service('stream_wrapper_manager')->getNames(StreamWrapperInterface::WRITE_VISIBLE);
+    $scheme_options = \Drupal::service(StreamWrapperManagerInterface::class)->getNames(StreamWrapperInterface::WRITE_VISIBLE);
     $element['uri_scheme'] = [
       '#type' => 'radios',
       '#title' => $this->t('Upload destination'),
@@ -363,7 +365,7 @@ class FileItem extends EntityReferenceItem {
 
     // Prepare destination.
     $dirname = static::doGetUploadLocation($settings);
-    \Drupal::service('file_system')->prepareDirectory($dirname, FileSystemInterface::CREATE_DIRECTORY);
+    \Drupal::service(FileSystemInterface::class)->prepareDirectory($dirname, FileSystemInterface::CREATE_DIRECTORY);
 
     // Ensure directory ends with a slash.
     $dirname .= str_ends_with($dirname, '/') ? '' : '/';
@@ -378,8 +380,7 @@ class FileItem extends EntityReferenceItem {
     // Generate a file entity.
     $destination = $dirname . $random->name(10, TRUE) . '.' . $extension;
     $data = $random->paragraphs(3);
-    /** @var \Drupal\file\FileRepositoryInterface $file_repository */
-    $file_repository = \Drupal::service('file.repository');
+    $file_repository = \Drupal::service(FileRepositoryInterface::class);
     $file = $file_repository->writeData($data, $destination, FileExists::Error);
     $values = [
       'target_id' => $file->id(),

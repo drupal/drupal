@@ -37,8 +37,8 @@ class FileImageDimensionsConstraintValidator extends BaseFileConstraintValidator
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('image.factory'),
-      $container->get('messenger'),
+      $container->get(ImageFactory::class),
+      $container->get(MessengerInterface::class),
     );
   }
 

@@ -33,8 +33,8 @@ class FileSizeLimitConstraintValidator extends BaseFileConstraintValidator imple
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('current_user'),
-      $container->get('entity_type.manager')
+      $container->get(AccountInterface::class),
+      $container->get(EntityTypeManagerInterface::class)
     );
   }
 

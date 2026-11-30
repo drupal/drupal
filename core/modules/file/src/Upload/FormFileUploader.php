@@ -14,6 +14,7 @@ use Drupal\Core\File\Exception\InvalidStreamWrapperException;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\UploadedFilesExtractor;
 use Drupal\Core\Lock\LockAcquiringException;
+use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireServiceClosure;
@@ -125,7 +126,7 @@ class FormFileUploader {
           // @todo Add support for render arrays in
           // \Drupal\Core\Messenger\MessengerInterface::addMessage()?
           // @see https://www.drupal.org/node/2505497.
-          \Drupal::messenger()->addError(\Drupal::service('renderer')->renderInIsolation($message));
+          \Drupal::messenger()->addError(\Drupal::service(RendererInterface::class)->renderInIsolation($message));
           $files[$i] = FALSE;
           continue;
         }

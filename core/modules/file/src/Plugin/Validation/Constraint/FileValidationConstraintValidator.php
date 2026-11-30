@@ -28,7 +28,7 @@ class FileValidationConstraintValidator extends ConstraintValidator implements C
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): self {
-    return new static($container->get('file.validator'));
+    return new static($container->get(FileValidatorInterface::class));
   }
 
   /**

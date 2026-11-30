@@ -5,6 +5,7 @@ namespace Drupal\file\Plugin\Field\FieldFormatter;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
@@ -44,9 +45,9 @@ class FileVideoFormatter extends FileMediaFormatterBase {
       $configuration['label'],
       $configuration['view_mode'],
       $configuration['third_party_settings'],
-      $container->get('current_user'),
-      $container->get('entity_type.manager')->getStorage('image_style'),
-      $container->get('entity_field.manager')
+      $container->get(AccountInterface::class),
+      $container->get(EntityTypeManagerInterface::class)->getStorage('image_style'),
+      $container->get(EntityFieldManagerInterface::class)
     );
   }
 
