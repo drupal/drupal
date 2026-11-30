@@ -8,6 +8,7 @@ use Drupal\Core\Entity\EntityStorageException;
 use Drupal\Core\Form\FormState;
 use Drupal\Core\Session\AnonymousUserSession;
 use Drupal\entity_test\Entity\EntityTestMulRevPub;
+use Drupal\entity_test\Entity\EntityTestRevPub;
 use Drupal\form_test\Form\FormTestAlterForm;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
@@ -617,6 +618,51 @@ class WorkspaceIntegrationTest extends KernelTestBase {
 
     $query = $this->entityTypeManager->getStorage('node')->getQuery()->accessCheck(FALSE);
     $query->sort('nid', 'DESC');
+    $query->pager(10);
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // Repeat the checks for an entity type that has no data table. The
+    // workspace entity query re-adds the ID and revision ID columns as SQL
+    // expressions, and sorting on the ID key of such an entity type resolves it
+    // against the base table, which adds another column to the SELECT.
+    $this->switchToLive();
+    $storage = $this->entityTypeManager->getStorage('entity_test_revpub');
+    EntityTestRevPub::create(['name' => 'live - 1'])->save();
+    $entity = EntityTestRevPub::create(['name' => 'live - 2']);
+    $entity->save();
+
+    $this->switchToWorkspace('stage');
+    $entity->set('name', 'stage - 2');
+    $entity->save();
+
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id');
+    $query->pager(1);
+    $result = $query->execute();
+
+    $this->assertSame([1 => '1'], $result);
+
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id', 'DESC');
+    $query->pager(10);
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // A workspace query is never a simple query, so the same sort without a
+    // pager goes through the grouped code path as well.
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('id', 'DESC');
+    $result = $query->execute();
+
+    $this->assertSame([3 => '2', 1 => '1'], $result);
+
+    // Sorting on a field which is not an entity key is aggregated rather than
+    // selected, so it can not displace the key columns either.
+    $query = $storage->getQuery()->accessCheck(FALSE);
+    $query->sort('name', 'DESC');
     $query->pager(10);
     $result = $query->execute();
 

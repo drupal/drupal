@@ -42,4 +42,20 @@ class Query extends BaseQuery {
     return $this;
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  protected function finish() {
+    // A sort on the ID or revision key makes
+    // \Drupal\Core\Entity\Query\Sql\Query::addSort() add 'base_table.<key>' to
+    // $this->sqlFields. Plain fields are selected before expressions, so
+    // fetchAllKeyed() in ::result() would key the result by that column
+    // instead of the revision ID expression. Drop the extra fields.
+    if ($this->sqlQuery->getMetaData('active_workspace_id')) {
+      $this->sqlFields = [];
+    }
+
+    return parent::finish();
+  }
+
 }
