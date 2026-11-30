@@ -49,8 +49,7 @@
 
 .color-success,
 tr.color-success,
-.color-checked,
-.drupal-upgrade-status-summary-form tr.no-known-error {
+.color-checked {
   border-inline-start: var(--admin-radius-xs) solid var(--admin-color-success);
   background-color: transparent;
 
@@ -62,9 +61,7 @@ tr.color-success,
 }
 
 .color-warning,
-tr.color-warning,
-.upgrade-status-next-step-remove tr,
-.drupal-upgrade-status-summary-form tr.known-warnings {
+tr.color-warning {
   border-inline-start: var(--admin-radius-xs) solid var(--admin-color-warning);
   background-color: transparent;
 
@@ -80,8 +77,7 @@ tr.color-warning,
 }
 
 .color-error,
-tr.color-error,
-.drupal-upgrade-status-summary-form tr.known-errors {
+tr.color-error {
   border-inline-start: var(--admin-radius-xs) solid var(--admin-color-error);
   background-color: transparent;
 
