@@ -9,6 +9,8 @@ use Drupal\console_test\Command\ConsoleExampleCommand;
 use Drupal\console_test\Command\ConsoleExampleConfigureCommand;
 use Drupal\console_test\Command\ConsoleExamplePrivateCommand;
 use Drupal\Core\DependencyInjection\Compiler\ConsoleCompilerPass;
+use Drupal\Core\DrupalKernel;
+use Drupal\Core\Update\UpdateKernel;
 use Drupal\KernelTests\DrupalApplicationTesterTrait;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -58,6 +60,32 @@ class ConsoleTest extends KernelTestBase {
     $code = $tester->run(['command' => 'example:command-private']);
     $this->assertEquals(Command::SUCCESS, $code, $tester->getDisplay());
     $this->assertStringContainsString('Done with private command.', $tester->getDisplay());
+  }
+
+  /**
+   * Tests selecting the kernel class with the 'kernel.class' context value.
+   */
+  public function testKernelClass(): void {
+    $tester = $this->applicationTester();
+    $code = $tester->run(['command' => 'example:command']);
+    $this->assertEquals(Command::SUCCESS, $code, $tester->getDisplay());
+    $this->assertSame(DrupalKernel::class, \Drupal::service('kernel')::class);
+
+    $tester = $this->applicationTester(['kernel.class' => UpdateKernel::class]);
+    $code = $tester->run(['command' => 'example:command']);
+    $this->assertEquals(Command::SUCCESS, $code, $tester->getDisplay());
+    $this->assertStringContainsString('[OK] Done', $tester->getDisplay());
+    $this->assertSame(UpdateKernel::class, \Drupal::service('kernel')::class);
+    // The update kernel registers its own service provider.
+    $this->assertTrue(\Drupal::hasService('update.cache_factory'));
+
+    // A class that is not a Drupal kernel is reported to the user.
+    $tester = $this->applicationTester(['kernel.class' => \stdClass::class]);
+    $code = $tester->run(['command' => 'example:command']);
+    $this->assertNotEquals(Command::SUCCESS, $code);
+    // The console wraps the rendered exception message.
+    $display = preg_replace('/\s+/', ' ', $tester->getDisplay());
+    $this->assertStringContainsString('The "kernel.class" context value must be the name of a class that extends ' . DrupalKernel::class . ', "stdClass" given.', $display);
   }
 
   /**

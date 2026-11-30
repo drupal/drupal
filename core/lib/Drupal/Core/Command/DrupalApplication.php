@@ -30,6 +30,23 @@ class DrupalApplication extends Application {
    */
   protected bool $booted = FALSE;
 
+  /**
+   * Constructs a DrupalApplication object.
+   *
+   * @param \Composer\Autoload\ClassLoader $classloader
+   *   The class loader.
+   * @param array $context
+   *   The runtime context, usually the environment variables. The following
+   *   keys are used when bootstrapping Drupal:
+   *   - kernel.class: (optional) The kernel class to boot. It must extend
+   *     \Drupal\Core\DrupalKernel. Defaults to \Drupal\Core\DrupalKernel.
+   *   - kernel.environment: (optional) The kernel environment. Defaults to
+   *     'prod'.
+   *   - kernel.allow_dumping: (optional) FALSE to stop the container from
+   *     being written to or read from disk. Defaults to TRUE.
+   *   - DRUPAL_URI: (optional) The base URL, used when the --url option is not
+   *     given. Defaults to 'http://localhost'.
+   */
   public function __construct(
     protected ClassLoader $classloader,
     protected array $context,
@@ -89,13 +106,19 @@ class DrupalApplication extends Application {
     if ($this->booted) {
       return TRUE;
     }
+    // Validate outside of the try block below, so that a wrong kernel class is
+    // reported instead of being treated as a site that cannot be bootstrapped.
+    $kernel_class = $this->context['kernel.class'] ?? DrupalKernel::class;
+    if (!is_string($kernel_class) || !is_a($kernel_class, DrupalKernel::class, TRUE)) {
+      throw new \InvalidArgumentException(sprintf('The "kernel.class" context value must be the name of a class that extends %s, %s given.', DrupalKernel::class, is_string($kernel_class) ? '"' . $kernel_class . '"' : get_debug_type($kernel_class)));
+    }
     try {
       $request = Request::create($this->getUri());
 
       // Discovery can get out of whack if cleared caches and try to run this
       // command without a web request priming discovery.
       chdir(\DRUPAL_ROOT);
-      $kernel = new DrupalKernel($this->context['kernel.environment'] ?? 'prod', $this->classloader, $this->context['kernel.allow_dumping'] ?? TRUE);
+      $kernel = new $kernel_class($this->context['kernel.environment'] ?? 'prod', $this->classloader, $this->context['kernel.allow_dumping'] ?? TRUE);
       // We tried calling `DrupalKernel::bootEnvironment()` right here to setup
       // some common environment and PHP initialization steps. However, that
       // method also calls `set_error_handler('_drupal_error_handler')` which
