@@ -9,6 +9,8 @@ use Drupal\views\Entity\View;
 use Drupal\views\Views;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use PHPUnit\Framework\Attributes\TestWith;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Tests exposed form actions for block displays with custom link targets.
@@ -72,8 +74,23 @@ class ExposedFormLinkDisplayTest extends ViewsKernelTestBase {
 
   /**
    * Tests that exposed form action uses the custom link display path.
+   *
+   * @param string $base_path
+   *   The path where Drupal is installed. An empty string means the web root.
    */
-  public function testExposedFormActionUsesCustomLinkDisplay(): void {
+  #[TestWith([''])]
+  #[TestWith(['/subdir'])]
+  public function testExposedFormActionUsesCustomLinkDisplay(string $base_path): void {
+    // Pretend that Drupal is installed at the given base path, so we can check
+    // that the base path is added to the form action.
+    $request = Request::create($base_path . '/', server: [
+      'SCRIPT_NAME' => $base_path . '/index.php',
+      'SCRIPT_FILENAME' => $this->root . '/index.php',
+    ]);
+    $request->setSession($this->container->get('session'));
+    $this->container->get('request_stack')->push($request);
+    $this->container->get('router.request_context')->fromRequest($request);
+
     $view = Views::getView('test_exposed_block_link_display');
     $view->setDisplay('block_1');
     $view->initHandlers();
@@ -81,7 +98,7 @@ class ExposedFormLinkDisplayTest extends ViewsKernelTestBase {
     $form = $view->display_handler->getPlugin('exposed_form')->renderExposedForm(TRUE);
 
     $this->assertNotEmpty($form, 'The exposed form was built for the block display.');
-    $this->assertSame('/custom-link', $form['#action']);
+    $this->assertSame($base_path . '/custom-link', $form['#action']);
 
     $page_path = $view->displayHandlers->get('page_1')->getPath();
     $this->assertNotSame($page_path, $form['#action']);
