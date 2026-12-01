@@ -1294,6 +1294,28 @@ class WorkspaceIntegrationTest extends KernelTestBase {
   }
 
   /**
+   * Tests the active workspace when there is no current request.
+   */
+  public function testActiveWorkspaceWithoutRequest(): void {
+    $this->initializeWorkspacesModule();
+
+    // Get a workspace manager that has not negotiated a workspace yet, and
+    // remove the current request, like code that runs before
+    // DrupalKernel::preHandle().
+    $this->container->set('workspaces.manager', NULL);
+    $workspace_manager = $this->container->get('workspaces.manager');
+    $request_stack = $this->container->get('request_stack');
+    $request = $request_stack->pop();
+
+    $this->assertFalse($workspace_manager->hasActiveWorkspace());
+
+    // The workspace is negotiated once a request is available.
+    $request_stack->push($request);
+    $this->container->get('session')->set('active_workspace_id', 'stage');
+    $this->assertSame('stage', $workspace_manager->getActiveWorkspace()?->id());
+  }
+
+  /**
    * Tests that cron runs outside of workspace context.
    */
   public function testCronRunsOutsideWorkspace(): void {
