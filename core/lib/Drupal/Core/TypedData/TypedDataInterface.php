@@ -16,7 +16,7 @@ interface TypedDataInterface {
    *
    * @param \Drupal\Core\TypedData\DataDefinitionInterface $definition
    *   The data definition.
-   * @param string|null $name
+   * @param string|int|null $name
    *   (optional) The name of the created property, or NULL if it is the root
    *   of a typed data tree. Defaults to NULL.
    * @param \Drupal\Core\TypedData\TraversableTypedDataInterface $parent
@@ -151,7 +151,7 @@ interface TypedDataInterface {
    *
    * This method is supposed to be called by the factory only.
    *
-   * @param string|null $name
+   * @param string|int|null $name
    *   (optional) The name of the property or the delta of the list item,
    *   or NULL if it is the root of a typed data tree. Defaults to NULL.
    * @param \Drupal\Core\TypedData\TraversableTypedDataInterface|null $parent

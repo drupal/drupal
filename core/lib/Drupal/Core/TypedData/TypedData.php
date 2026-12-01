@@ -29,7 +29,7 @@ abstract class TypedData implements TypedDataInterface, PluginInspectionInterfac
   /**
    * The property name.
    *
-   * @var string
+   * @var string|int|null
    */
   protected $name;
 
@@ -52,7 +52,7 @@ abstract class TypedData implements TypedDataInterface, PluginInspectionInterfac
    *
    * @param \Drupal\Core\TypedData\DataDefinitionInterface $definition
    *   The data definition.
-   * @param string $name
+   * @param string|int|null $name
    *   (optional) The name of the created property, or NULL if it is the root
    *   of a typed data tree. Defaults to NULL.
    * @param \Drupal\Core\TypedData\TypedDataInterface $parent
