@@ -61,6 +61,10 @@ class ElementTest extends BrowserTestBase {
   protected function testOptions(): void {
     $this->drupalGet('form-test/checkboxes-radios');
 
+    // Verify that the core/drupal.fieldgroup library is attached.
+    $this->assertSession()->elementExists('css', 'fieldset.fieldgroup');
+    $this->assertSession()->responseContains('misc/components/fieldgroup.module.css');
+
     // Verify that all options appear in their defined order.
     foreach (['checkbox', 'radio'] as $type) {
       $elements = $this->xpath('//input[@type=:type]', [':type' => $type]);

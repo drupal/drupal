@@ -29,6 +29,7 @@ trait CompositeFormElementTrait {
       // @see #type 'fieldgroup'
       $element['#attributes']['id'] = $element['#id'] . '--wrapper';
       $element['#theme_wrappers'][] = 'fieldset';
+      $element['#attached']['library'][] = 'core/drupal.fieldgroup';
       $element['#attributes']['class'][] = 'fieldgroup';
       $element['#attributes']['class'][] = 'form-composite';
     }
