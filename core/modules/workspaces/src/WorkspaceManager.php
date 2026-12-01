@@ -44,6 +44,12 @@ class WorkspaceManager implements WorkspaceManagerInterface {
     if (!isset($this->activeWorkspace)) {
       $request = $this->requestStack->getCurrentRequest();
 
+      // Early middlewares can trigger alias lookups before a request is on the
+      // stack. No workspace can be negotiated yet, so don't cache the result.
+      if (!$request) {
+        return NULL;
+      }
+
       foreach ($this->negotiators as $negotiator) {
         if ($negotiator->applies($request)) {
           if ($workspace_id = $negotiator->getActiveWorkspaceId($request)) {
