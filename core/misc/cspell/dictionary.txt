@@ -110,13 +110,11 @@ delayable
 deletedline
 delsp
 demi
-denormalizable
 denormalizer
 denormalizers
 derivedfrom
 desaturate
 desaturated
-desaturates
 desaturating
 destructable
 deviantart

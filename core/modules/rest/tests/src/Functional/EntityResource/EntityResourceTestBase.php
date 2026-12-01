@@ -1301,7 +1301,8 @@ abstract class EntityResourceTestBase extends ResourceTestBase {
    */
   protected function assertNormalizationEdgeCases($method, Url $url, array $request_options) {
     // \Drupal\serialization\Normalizer\EntityNormalizer::denormalize(): entity
-    // types with bundles MUST send their bundle field to be denormalizable.
+    // types with bundles MUST send their bundle field so it can be
+    // denormalized.
     $entity_type = $this->entity->getEntityType();
     if ($entity_type->hasKey('bundle')) {
       $bundle_field_name = $this->entity->getEntityType()->getKey('bundle');

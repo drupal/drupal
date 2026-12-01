@@ -8,7 +8,7 @@ use Drupal\image\Attribute\ImageEffect;
 use Drupal\image\ImageEffectBase;
 
 /**
- * Desaturates (grayscale) an image resource.
+ * Converts an image resource to grayscale.
  */
 #[ImageEffect(
   id: "image_desaturate",
