@@ -33,6 +33,7 @@ use Drupal\jsonapi\JsonApiResource\ResourceObject;
 use Drupal\jsonapi\JsonApiResource\ResourceObjectData;
 use Drupal\jsonapi\ResourceResponse;
 use Drupal\jsonapi\ResourceType\ResourceType;
+use Drupal\jsonapi\Routing\Routes;
 use Symfony\Component\HttpFoundation\File\Exception\AccessDeniedException;
 use Symfony\Component\HttpFoundation\File\Exception\CannotWriteFileException;
 use Symfony\Component\HttpFoundation\File\Exception\NoFileException;
@@ -134,13 +135,23 @@ class FileUpload {
     $result = $this->handleFileUploadForResource($request, $resource_type, $file_field_name);
     $file = $result->getFile();
 
+    // Contributed modules, such as File Entity, can add bundles to files. The
+    // file field can then reference several file resource types, so use the
+    // one that matches the bundle of the uploaded file.
+    $relatable_resource_types = $resource_type->getRelatableResourceTypesByField($resource_type->getPublicName($file_field_name));
+    $file_resource_type = reset($relatable_resource_types);
+    foreach ($relatable_resource_types as $relatable_resource_type) {
+      if ($relatable_resource_type->getBundle() === $file->bundle()) {
+        $file_resource_type = $relatable_resource_type;
+        break;
+      }
+    }
+
     // @todo Remove line below in favor of commented line in https://www.drupal.org/project/drupal/issues/2878463.
-    $self_link = new Link(new CacheableMetadata(), Url::fromRoute('jsonapi.file--file.individual', ['entity' => $file->uuid()]), 'self');
+    $self_link = new Link(new CacheableMetadata(), Url::fromRoute(Routes::getRouteName($file_resource_type, 'individual'), ['entity' => $file->uuid()]), 'self');
     /* $self_link = new Link(new CacheableMetadata(), $this->entity->toUrl('jsonapi'), ['self']); */
     $links = new LinkCollection(['self' => $self_link]);
 
-    $relatable_resource_types = $resource_type->getRelatableResourceTypesByField($resource_type->getPublicName($file_field_name));
-    $file_resource_type = reset($relatable_resource_types);
     $resource_object = ResourceObject::createFromEntity($file_resource_type, $file);
     return new ResourceResponse(new JsonApiDocumentTopLevel(new ResourceObjectData([$resource_object], 1), new NullIncludedData(), $links), 201, []);
   }

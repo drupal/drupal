@@ -248,6 +248,33 @@ class FileUploadTest extends ResourceTestBase {
   }
 
   /**
+   * Tests file upload when the file resource type has been renamed.
+   */
+  public function testPostFileUploadRenamedFileResourceType(): void {
+    \Drupal::service('module_installer')->install(['jsonapi_test_resource_type_building']);
+    \Drupal::state()->set('jsonapi_test_resource_type_builder.renamed_resource_types', [
+      'file--file' => 'files',
+    ]);
+    $this->rebuildAll();
+
+    $this->config('jsonapi.settings')->set('read_only', FALSE)->save();
+    $this->setUpAuthorization('POST');
+
+    $uri = Url::fromUri('base:' . static::$postUri);
+    $response = $this->fileRequest($uri, $this->testFileData);
+    $this->assertSame(201, $response->getStatusCode());
+    $expected = $this->getExpectedDocument();
+    $expected['data']['type'] = 'files';
+    // The renamed resource type also has a new path.
+    array_walk_recursive($expected, function (&$value, $key): void {
+      if ($key === 'href') {
+        $value = str_replace('/jsonapi/file/file/', '/jsonapi/files/', $value);
+      }
+    });
+    $this->assertResponseData($expected, $response);
+  }
+
+  /**
    * Tests using the 'file upload and "use" file in single request" POST route.
    */
   public function testPostFileUploadAndUseInSingleRequest(): void {
