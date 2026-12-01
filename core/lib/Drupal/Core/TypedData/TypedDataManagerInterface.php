@@ -45,7 +45,7 @@ interface TypedDataManagerInterface extends PluginManagerInterface, CachedDiscov
    * @param mixed $value
    *   (optional) The data value. If set, it has to match one of the supported
    *   data type format as documented for the data type classes.
-   * @param string $name
+   * @param string|int $name
    *   (optional) If a property or list item is to be created, the name of the
    *   property or the delta of the list item.
    * @param mixed $parent
@@ -145,7 +145,7 @@ interface TypedDataManagerInterface extends PluginManagerInterface, CachedDiscov
    * @param \Drupal\Core\TypedData\TypedDataInterface $object
    *   The parent typed data object, implementing the TypedDataInterface and
    *   either the ListInterface or the ComplexDataInterface.
-   * @param string $property_name
+   * @param string|int $property_name
    *   The name of the property to instantiate, or the delta of a list item.
    * @param mixed $value
    *   (optional) The data value. If set, it has to match one of the supported

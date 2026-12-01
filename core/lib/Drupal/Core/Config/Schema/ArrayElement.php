@@ -153,7 +153,7 @@ abstract class ArrayElement extends Element implements \IteratorAggregate, Typed
    * @param mixed $value
    *   (optional) The data value. If set, it has to match one of the supported
    *   data type format as documented for the data type classes.
-   * @param string $key
+   * @param int|string $key
    *   The key of the contained element.
    *
    * @return \Drupal\Core\TypedData\TypedDataInterface
@@ -171,7 +171,7 @@ abstract class ArrayElement extends Element implements \IteratorAggregate, Typed
    *   created.
    * @param mixed $value
    *   The value of the configuration element.
-   * @param string $key
+   * @param int|string $key
    *   The key of the contained element.
    *
    * @return \Drupal\Core\TypedData\DataDefinitionInterface
