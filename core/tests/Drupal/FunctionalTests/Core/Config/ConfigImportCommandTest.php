@@ -31,6 +31,7 @@ use Symfony\Component\Console\Tester\CommandTester;
  * @see \Drupal\Tests\config\Functional\ConfigImportUITest
  */
 #[Group('config')]
+#[Group('#slow')]
 #[RunTestsInSeparateProcesses]
 #[CoversClass(ConfigImportCommand::class)]
 class ConfigImportCommandTest extends BrowserTestBase {
