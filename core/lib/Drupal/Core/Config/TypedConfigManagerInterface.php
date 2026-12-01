@@ -36,7 +36,7 @@ interface TypedConfigManagerInterface extends TypedDataManagerInterface {
    *   created.
    * @param mixed $value
    *   Optional value of the configuration element.
-   * @param string $name
+   * @param int|string $name
    *   Optional name of the configuration element.
    * @param object $parent
    *   Optional parent element.
