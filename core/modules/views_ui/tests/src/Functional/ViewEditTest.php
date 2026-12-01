@@ -35,6 +35,11 @@ class ViewEditTest extends UITestBase {
   public function testDeleteLink(): void {
     $this->drupalGet('admin/structure/views/view/test_view');
     $this->assertSession()->linkExists('Delete view', 0, 'Ensure that the view delete link appears');
+    // The delete confirmation opens in a dialog, so that cancelling keeps the
+    // user on the view.
+    $link = $this->assertSession()->elementExists('named', ['link', 'Delete view']);
+    $this->assertStringContainsString('use-ajax', (string) $link->getAttribute('class'));
+    $this->assertSame('modal', $link->getAttribute('data-dialog-type'));
 
     $view = $this->container->get('entity_type.manager')->getStorage('view')->load('test_view');
     $this->assertInstanceOf(View::class, $view);
