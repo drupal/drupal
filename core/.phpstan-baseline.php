@@ -56779,7 +56779,7 @@ $ignoreErrors[] = [
 in drupal\\:11\\.4\\.0 and is removed from drupal\\:13\\.0\\.0\\. Access
   \\$this\\-\\>root directly\\.$#',
 	'identifier' => 'method.deprecated',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/BuildTests/Composer/Template/ComposerProjectTemplatesTest.php',
 ];
 $ignoreErrors[] = [
