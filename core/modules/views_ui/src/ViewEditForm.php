@@ -2,6 +2,7 @@
 
 namespace Drupal\views_ui;
 
+use Drupal\Component\Serialization\Json;
 use Drupal\Component\Utility\Html;
 use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Core\Ajax\AjaxResponse;
@@ -803,11 +804,21 @@ class ViewEditForm extends ViewFormBase {
       ],
     ];
 
+    // Open the delete confirmation in a dialog, like other delete operations,
+    // so that cancelling keeps the user on the view.
+    $delete_link = [
+      'title' => $this->t('Delete view'),
+      'url' => $view->toUrl('delete-form'),
+      'attributes' => [
+        'class' => ['use-ajax'],
+        'data-dialog-type' => 'modal',
+        'data-dialog-options' => Json::encode([
+          'width' => 880,
+        ]),
+      ],
+    ];
     if ($view->access('delete')) {
-      $element['extra_actions']['#links']['delete'] = [
-        'title' => $this->t('Delete view'),
-        'url' => $view->toUrl('delete-form'),
-      ];
+      $element['extra_actions']['#links']['delete'] = $delete_link;
     }
 
     // Let other modules add additional links here.
@@ -822,10 +833,7 @@ class ViewEditForm extends ViewFormBase {
         ];
       }
       else {
-        $element['extra_actions']['#links']['delete'] = [
-          'title' => $this->t('Delete view'),
-          'url' => $view->toUrl('delete-form'),
-        ];
+        $element['extra_actions']['#links']['delete'] = $delete_link;
       }
     }
 
