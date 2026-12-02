@@ -69,7 +69,7 @@ trait JsonSchemaTestTrait {
     if (!$accept_no_schema_type) {
       $this->assertFalse(empty(array_filter(
         array_keys($defined_schema),
-        fn($key) => in_array($key, ['type', 'allOf', 'oneOf', 'anyOf', 'not', '$ref']),
+        fn(int|string $key): bool => in_array($key, ['type', 'enum', 'const', 'allOf', 'oneOf', 'anyOf', 'not', '$ref']),
       )));
     }
     // All associative arrays must be encoded as objects.
