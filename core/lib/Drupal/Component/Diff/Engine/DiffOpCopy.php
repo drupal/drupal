@@ -10,17 +10,11 @@ namespace Drupal\Component\Diff\Engine;
  */
 class DiffOpCopy extends DiffOp {
 
-  /**
-   * {@inheritdoc}
-   */
-  public $type = 'copy';
-
   public function __construct($orig, $closing = FALSE) {
     if (!is_array($closing)) {
       $closing = $orig;
     }
-    $this->orig = $orig;
-    $this->closing = $closing;
+    parent::__construct('copy', $orig, $closing);
   }
 
 }

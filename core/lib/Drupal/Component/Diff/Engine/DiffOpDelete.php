@@ -10,14 +10,8 @@ namespace Drupal\Component\Diff\Engine;
  */
 class DiffOpDelete extends DiffOp {
 
-  /**
-   * {@inheritdoc}
-   */
-  public $type = 'delete';
-
   public function __construct($lines) {
-    $this->orig = $lines;
-    $this->closing = FALSE;
+    parent::__construct('delete', $lines, FALSE);
   }
 
 }

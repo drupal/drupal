@@ -10,14 +10,8 @@ namespace Drupal\Component\Diff\Engine;
  */
 class DiffOpChange extends DiffOp {
 
-  /**
-   * {@inheritdoc}
-   */
-  public $type = 'change';
-
   public function __construct($orig, $closing) {
-    $this->orig = $orig;
-    $this->closing = $closing;
+    parent::__construct('change', $orig, $closing);
   }
 
 }

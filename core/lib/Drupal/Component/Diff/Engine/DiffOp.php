@@ -11,24 +11,20 @@ namespace Drupal\Component\Diff\Engine;
 class DiffOp {
 
   /**
-   * The type of operation.
+   * Constructor.
    *
-   * @var string
+   * @param string $type
+   *   The type of operation.
+   * @param string[]|false $orig
+   *   An array of the original lines.
+   * @param string[]|false $closing
+   *   An array of the new lines.
    */
-  public $type;
-
-  /**
-   * An array of the original lines.
-   *
-   * @var string[]
-   */
-  public $orig;
-
-  /**
-   * An array of the new lines.
-   *
-   * @var string[]
-   */
-  public $closing;
+  public function __construct(
+    public $type = NULL,
+    public $orig = NULL,
+    public $closing = NULL,
+  ) {
+  }
 
 }

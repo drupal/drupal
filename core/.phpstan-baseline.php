@@ -794,18 +794,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Component/Diff/DiffFormatter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Diff\\\\Engine\\\\DiffOp\\:\\:\\$orig \\(array\\<string\\>\\) does not accept false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Diff/Engine/DiffOpAdd.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Diff\\\\Engine\\\\DiffOp\\:\\:\\$closing \\(array\\<string\\>\\) does not accept false\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Diff/Engine/DiffOpDelete.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Diff\\\\Engine\\\\HWLDFWordAccumulator\\:\\:_flushGroup\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,

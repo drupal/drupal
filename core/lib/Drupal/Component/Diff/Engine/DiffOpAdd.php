@@ -10,14 +10,8 @@ namespace Drupal\Component\Diff\Engine;
  */
 class DiffOpAdd extends DiffOp {
 
-  /**
-   * {@inheritdoc}
-   */
-  public $type = 'add';
-
   public function __construct($lines) {
-    $this->closing = $lines;
-    $this->orig = FALSE;
+    parent::__construct('add', FALSE, $lines);
   }
 
 }
