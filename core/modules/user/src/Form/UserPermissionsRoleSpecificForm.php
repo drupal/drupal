@@ -3,9 +3,9 @@
 namespace Drupal\user\Form;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Routing\Attribute\Route;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\user\RoleInterface;
-use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * Provides the user permissions administration form for a specific role.
@@ -15,11 +15,9 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(
   path: '/admin/people/permissions/{user_role}',
   name: 'entity.user_role.edit_permissions_form',
+  title: new TranslatableMarkup('Edit role'),
   requirements: [
     '_entity_access' => 'user_role.update',
-  ],
-  defaults: [
-    '_title' => new TranslatableMarkup('Edit role'),
   ],
 )]
 class UserPermissionsRoleSpecificForm extends UserPermissionsForm {

@@ -12,8 +12,8 @@ use Drupal\Core\Routing\Attribute\Route;
  */
 #[Route(
   name: 'test_htmx.',
+  title: 'Htmx Fragment',
   requirements: ['_permission' => 'access content'],
-  defaults: ['_title' => 'Htmx Fragment'],
 )]
 final class HtmxFragmentController extends ControllerBase {
 

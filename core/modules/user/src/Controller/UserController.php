@@ -8,6 +8,7 @@ use Drupal\Component\Utility\Xss;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Flood\FloodInterface;
+use Drupal\Core\Routing\Attribute\Route;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\user\AccountCancellation;
@@ -23,7 +24,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
-use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * Controller routines for user routes.
@@ -99,12 +99,12 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user/reset/{uid}/{timestamp}/{hash}',
     name: 'user.reset',
+    title: new TranslatableMarkup('Reset password'),
     requirements: ['_access' => 'TRUE'],
     options: [
       '_maintenance_access' => TRUE,
       'no_cache' => TRUE,
     ],
-    defaults: ['_title' => new TranslatableMarkup('Reset password')],
   )]
   public function resetPass(Request $request, $uid, $timestamp, $hash) {
     $account = $this->currentUser();
@@ -179,12 +179,12 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user/reset/{uid}',
     name: 'user.reset.form',
+    title: new TranslatableMarkup('Reset password'),
     requirements: ['_user_is_logged_in' => 'FALSE'],
     options: [
       '_maintenance_access' => TRUE,
       'no_cache' => TRUE,
     ],
-    defaults: ['_title' => new TranslatableMarkup('Reset password')],
   )]
   public function getResetPassForm(Request $request, $uid) {
     $session = $request->getSession();
@@ -237,12 +237,12 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user/reset/{uid}/{timestamp}/{hash}/login',
     name: 'user.reset.login',
+    title: new TranslatableMarkup('Reset password'),
     requirements: ['_user_is_logged_in' => 'FALSE'],
     options: [
       '_maintenance_access' => TRUE,
       'no_cache' => TRUE,
     ],
-    defaults: ['_title' => new TranslatableMarkup('Reset password')],
   )]
   public function resetPassLogin($uid, $timestamp, $hash, Request $request) {
     /** @var \Drupal\user\UserInterface $user */
@@ -344,8 +344,8 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user',
     name: 'user.page',
+    title: new TranslatableMarkup('My account'),
     requirements: ['_user_is_logged_in' => 'TRUE'],
-    defaults: ['_title' => new TranslatableMarkup('My account')],
   )]
   public function userPage() {
     return $this->redirect('entity.user.canonical', ['user' => $this->currentUser()->id()]);
@@ -364,8 +364,8 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user/edit',
     name: 'user.edit',
+    title: new TranslatableMarkup('Edit account'),
     requirements: ['_user_is_logged_in' => 'TRUE'],
-    defaults: ['_title' => new TranslatableMarkup('Edit account')],
   )]
   #[Route(
     path: '/.well-known/change-password',
@@ -428,12 +428,12 @@ class UserController extends ControllerBase {
   #[Route(
     path: '/user/{user}/cancel/confirm/{timestamp}/{hashed_pass}',
     name: 'user.cancel_confirm',
+    title: new TranslatableMarkup('Confirm account cancellation'),
     requirements: [
       '_entity_access' => 'user.delete',
       'user' => '\d+',
     ],
     defaults: [
-      '_title' => new TranslatableMarkup('Confirm account cancellation'),
       'timestamp' => 0,
       'hashed_pass' => '',
     ],

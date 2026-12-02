@@ -7,10 +7,10 @@ namespace Drupal\user\Form;
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\WorkspaceSafeFormInterface;
+use Drupal\Core\Routing\Attribute\Route;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\user\LogoutFinalizer;
-use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * Provides a confirmation form for user logout.
@@ -18,11 +18,9 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(
   path: '/user/logout/confirm',
   name: 'user.logout.confirm',
+  title: new TranslatableMarkup('Log out'),
   requirements: [
     '_user_is_logged_in' => 'TRUE',
-  ],
-  defaults: [
-    '_title' => new TranslatableMarkup('Log out'),
   ],
 )]
 class UserLogoutConfirm extends ConfirmFormBase implements WorkspaceSafeFormInterface {
