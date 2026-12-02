@@ -73,19 +73,30 @@ class SharedDatabaseStateTest extends KernelTestBase {
 
   /**
    * Initial test method.
+   *
+   * @return string
+   *   The database prefix of the test method.
    */
-  public function testFirst(): void {
+  public function testFirst(): string {
     // The probe table exists and holds exactly what ::setUpEnvironment() put
     // in it. Had ::setUpEnvironment() run a second time, creating the table
     // again would have failed.
     $this->assertSame([['id' => '1', 'name' => 'initial']], $this->readProbes());
+    return $this->getDatabasePrefix();
   }
 
   /**
    * Tests that the state built once per class is visible to a test method.
+   *
+   * @param string $prefix
+   *   The database prefix of ::testFirst().
    */
   #[Depends('testFirst')]
-  public function testInitialState(): void {
+  public function testInitialState(string $prefix): void {
+    // The test methods run in processes of their own, and use the database
+    // that the test runner allocated for the whole test class.
+    $this->assertSame($prefix, $this->getDatabasePrefix());
+
     // Default configuration installed by ::setUpEnvironment() is readable.
     $this->assertNotEmpty($this->config('system.date')->get('timezone'));
 

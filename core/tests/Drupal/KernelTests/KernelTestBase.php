@@ -35,12 +35,11 @@ use Drupal\Tests\RandomGeneratorTrait;
 use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drupal\TestTools\Comparator\MarkupInterfaceComparator;
 use Drupal\TestTools\Extension\SchemaInspector;
+use Drupal\TestTools\Extension\SharedEnvironment\SharedEnvironmentAllocator;
 use org\bovigo\vfs\vfsStream;
 use org\bovigo\vfs\vfsStreamDirectory;
 use org\bovigo\vfs\visitor\vfsStreamPrintVisitor;
 use PHPUnit\Framework\Attributes\After;
-use PHPUnit\Framework\Attributes\AfterClass;
-use PHPUnit\Framework\Attributes\BeforeClass;
 use PHPUnit\Framework\Exception;
 use Prophecy\PhpUnit\ProphecyTrait;
 use Symfony\Component\DependencyInjection\Definition;
@@ -158,11 +157,6 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
   protected ?ConfigImporter $configImporter;
 
   /**
-   * Environment variable carrying the shared prefix from parent to children.
-   */
-  private const string SHARED_DATABASE_PREFIX_ENV = 'DRUPAL_TEST_SHARED_DB_PREFIX';
-
-  /**
    * Name of the table recording the state of the shared database.
    */
   protected const string STATE_TABLE = 'test_shared_database_state';
@@ -182,6 +176,13 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
    * @var list<string>|null
    */
   private ?array $environmentTables = NULL;
+
+  /**
+   * Whether this test method built a shared environment for itself only.
+   *
+   * @see ::getTestDatabase()
+   */
+  private bool $environmentIsPrivate = FALSE;
 
   /**
    * The names of the modules that ::bootKernel() enabled for the test method.
@@ -303,80 +304,6 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
   }
 
   /**
-   * Allocates one database prefix for the whole test class.
-   */
-  #[BeforeClass]
-  public static function allocateSharedDatabase(): void {
-    if (!static::sharesEnvironment()) {
-      return;
-    }
-    // PHPUnit runs this once in the test runner process, before it forks the
-    // first test method, and once again inside every forked process. The runner
-    // process allocates the prefix and exports it; the forked processes inherit
-    // the environment and read it back.
-    if (getenv(self::SHARED_DATABASE_PREFIX_ENV) !== FALSE) {
-      // A forked test method process: the prefix is already allocated.
-      return;
-    }
-    // Force a lock. This prefix stays in use for as long as the whole test
-    // class runs, so it has to be reserved against concurrent test runners.
-    $test_database = new TestDatabase(NULL, create_lock: TRUE);
-    putenv(self::SHARED_DATABASE_PREFIX_ENV . '=' . $test_database->getDatabasePrefix() . ':' . getmypid());
-  }
-
-  /**
-   * Drops the tables of the test class once all its test methods have run.
-   */
-  #[AfterClass]
-  public static function releaseSharedDatabase(): void {
-    if (!static::sharesEnvironment()) {
-      return;
-    }
-
-    $shared_database = getenv(self::SHARED_DATABASE_PREFIX_ENV);
-    if ($shared_database === FALSE) {
-      return;
-    }
-    [$prefix, $pid] = explode(':', $shared_database);
-    if ((int) $pid !== getmypid()) {
-      // A forked test method process: more test methods may still follow.
-      return;
-    }
-    putenv(self::SHARED_DATABASE_PREFIX_ENV);
-
-    // This runs in the test runner process, which has no bootstrapped Drupal,
-    // so the connection has to be set up from scratch.
-    $db_url = getenv('SIMPLETEST_DB');
-    if ($db_url === FALSE) {
-      return;
-    }
-
-    // Resolving the database driver reads its .info.yml and its class through
-    // paths that the extension discovery returns relative to the Drupal root.
-    // The working directory of the test runner process is not guaranteed to be
-    // that root, while the forked test method processes chdir() into it.
-    // @see _drupal_shutdown_function()
-    $working_directory = getcwd();
-    chdir(DRUPAL_ROOT);
-    try {
-      $connection_info = Database::convertDbUrlToConnectionInfo($db_url, TRUE);
-      $connection_info['prefix'] = $prefix;
-      Database::addConnectionInfo(__METHOD__, 'default', $connection_info);
-      $schema = Database::getConnection('default', __METHOD__)->schema();
-      foreach ($schema->findTables('%') as $table) {
-        $schema->dropTable($table);
-      }
-    }
-    finally {
-      Database::removeConnection(__METHOD__);
-      new TestDatabase($prefix)->releaseLock();
-      if ($working_directory !== FALSE) {
-        chdir($working_directory);
-      }
-    }
-  }
-
-  /**
    * Returns the test database for this test.
    *
    * The returned object determines the database prefix and the test site
@@ -389,12 +316,17 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
     if (!static::sharesEnvironment()) {
       return new TestDatabase();
     }
-    $shared_database = getenv(self::SHARED_DATABASE_PREFIX_ENV);
-    if ($shared_database === FALSE) {
-      throw new \RuntimeException(sprintf('%s did not receive a shared database prefix from the test runner process. The prefix travels in the %s environment variable, which the forked test method process inherits.', static::class, self::SHARED_DATABASE_PREFIX_ENV));
+    $prefix = SharedEnvironmentAllocator::getDatabasePrefix(static::class);
+    if ($prefix !== NULL) {
+      return new TestDatabase($prefix);
     }
-    [$prefix] = explode(':', $shared_database);
-    return new TestDatabase($prefix);
+    // No database was allocated for the whole test class, so this test method
+    // builds the environment for itself, and ::tearDown() drops it.
+    // A test method that follows the rules of a shared environment keeps
+    // working, only the test class runs slower.
+    $this->environmentIsPrivate = TRUE;
+    trigger_error(sprintf('%s shares its environment between its test methods, but no database was allocated for the test class, so every test method builds the environment again. Register the %s extension in the PHPUnit configuration file.', static::class, SharedEnvironmentAllocator::class), E_USER_WARNING);
+    return new TestDatabase();
   }
 
   /**
@@ -851,7 +783,18 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
       $this->kernel->shutdown();
     }
 
-    $this->tearDownEnvironment();
+    try {
+      $this->tearDownEnvironment();
+    }
+    finally {
+      // If the test shares the environment, but the SharedEnvironmentAllocator
+      // extension is not registered, the test method built the environment in a
+      // database of its own, so its tables need to be explicitly dropped, to
+      // avoid breaking shared environment checks.
+      if ($this->environmentIsPrivate) {
+        $this->dropTestTables();
+      }
+    }
 
     // If the test used the regular file system, remove any files created.
     if (isset($this->siteDirectory) && !str_starts_with($this->siteDirectory, 'vfs://')) {
@@ -924,9 +867,15 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
    * @see \Drupal\TestTools\Attribute\ShareEnvironment
    */
   protected function resetEnvironment(): void {
-    if (static::sharesEnvironment()) {
-      return;
+    if (!static::sharesEnvironment()) {
+      $this->dropTestTables();
     }
+  }
+
+  /**
+   * Drops the tables of the test database.
+   */
+  private function dropTestTables(): void {
     // Remove all prefixed tables.
     $original_connection_info = Database::getConnectionInfo('simpletest_original_default');
     $original_prefix = $original_connection_info['default']['prefix'] ?? NULL;
