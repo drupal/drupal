@@ -237,40 +237,6 @@ system.prepare_modules_entity_uninstall:
     _permission: 'administer modules'
     _custom_access: '\Drupal\system\Form\PrepareModulesEntityUninstallForm::checkAccess'
 
-system.timezone:
-  path: '/system/timezone/{abbreviation}/{offset}/{is_daylight_saving_time}'
-  defaults:
-    _controller: '\Drupal\system\Controller\TimezoneController::getTimezone'
-    abbreviation: ''
-    offset: -1
-    is_daylight_saving_time: NULL
-  requirements:
-    _access: 'TRUE'
-    abbreviation: '0|([A-Z]{3,5})'
-    offset: '\-?\d+'
-    is_daylight_saving_time: '\-1|0|1'
-
-system.batch_page.html:
-  path: '/batch'
-  defaults:
-    _controller: '\Drupal\system\Controller\BatchController::batchPage'
-    _title_callback: '\Drupal\system\Controller\BatchController::batchPageTitle'
-  requirements:
-    _access: 'TRUE'
-    _format: 'html'
-  options:
-    _admin_route: TRUE
-
-system.batch_page.json:
-  path: '/batch'
-  defaults:
-    _controller: '\Drupal\system\Controller\BatchController::batchPage'
-  requirements:
-    _access: 'TRUE'
-    _format: 'json'
-  options:
-    _admin_route: TRUE
-
 # Note: This route just exists for generating URLs, the dedicated
 # front controller is used if the URL is accessed.
 system.db_update:
@@ -282,21 +248,6 @@ system.db_update:
   options:
     default_url_options:
       path_processing: FALSE
-
-
-system.entity_autocomplete:
-  path: '/entity_reference_autocomplete/{target_type}/{selection_handler}/{selection_settings_key}'
-  defaults:
-    _controller: '\Drupal\system\Controller\EntityAutocompleteController::handleAutocomplete'
-  requirements:
-    _access: 'TRUE'
-
-system.csrftoken:
-  path: '/session/token'
-  defaults:
-    _controller: '\Drupal\system\Controller\CsrfTokenController::csrfToken'
-  requirements:
-    _access: 'TRUE'
 
 system.linkset_settings:
   path: '/admin/config/services/linkset'
