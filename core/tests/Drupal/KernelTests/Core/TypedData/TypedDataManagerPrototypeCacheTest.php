@@ -18,6 +18,7 @@ use Drupal\Core\TypedData\Plugin\DataType\StringData;
 use Drupal\Core\Validation\Plugin\Validation\Constraint\EmailConstraint;
 use Drupal\Core\Validation\Plugin\Validation\Constraint\LengthConstraint;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -41,6 +42,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('TypedData')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class TypedDataManagerPrototypeCacheTest extends KernelTestBase {
 
   /**

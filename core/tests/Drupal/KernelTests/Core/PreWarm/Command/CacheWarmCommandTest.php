@@ -6,6 +6,7 @@ namespace Drupal\KernelTests\Core\PreWarm\Command;
 
 use Drupal\Core\PreWarm\Command\CacheWarmCommand;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -18,6 +19,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 #[Group('Console')]
 #[RunTestsInSeparateProcesses]
 #[CoversClass(CacheWarmCommand::class)]
+#[ShareEnvironment]
 class CacheWarmCommandTest extends KernelTestBase {
 
   /**

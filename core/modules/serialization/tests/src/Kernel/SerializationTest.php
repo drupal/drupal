@@ -6,6 +6,7 @@ namespace Drupal\Tests\serialization\Kernel;
 
 use Drupal\Core\TypedData\DataDefinition;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -16,6 +17,7 @@ use Symfony\Component\Serializer\Exception\UnexpectedValueException;
  */
 #[Group('serialization')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 class SerializationTest extends KernelTestBase {
 
   /**

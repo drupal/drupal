@@ -11,6 +11,7 @@ use Drupal\Core\Config\StorageInterface;
 use Drupal\Core\Config\SyncFactory;
 use Drupal\Core\Site\Settings;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -31,6 +32,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 #[Group('config')]
 #[RunTestsInSeparateProcesses]
 #[CoversClass(ConfigExportCommand::class)]
+#[ShareEnvironment(FALSE)]
 class ConfigExportCommandTest extends KernelTestBase {
 
   /**

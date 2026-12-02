@@ -15,6 +15,7 @@ use Drupal\editor\Entity\Editor;
 use Drupal\filter\Entity\FilterFormat;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\SchemaCheckTestTrait;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -30,6 +31,7 @@ use Symfony\Component\Yaml\Yaml;
 #[Group('ckeditor5')]
 #[CoversMethod(SmartDefaultSettings::class, 'computeSmartDefaultSettings')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class SmartDefaultSettingsTest extends KernelTestBase {
 
   use SchemaCheckTestTrait;

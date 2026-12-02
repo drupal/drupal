@@ -7,6 +7,7 @@ namespace Drupal\KernelTests\Core\Datetime;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -15,6 +16,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('Datetime')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class DrupalDateTimeTest extends KernelTestBase {
 
   use UserCreationTrait;

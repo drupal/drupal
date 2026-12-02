@@ -12,6 +12,7 @@ use Drupal\locale\File\RemoteFileStatus;
 use Drupal\locale\LocaleFetch;
 use Drupal\locale\LocaleTranslationSource;
 use Drupal\locale\Model\SourceType;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -20,6 +21,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('locale')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class LocaleBatchTest extends KernelTestBase {
 
   /**

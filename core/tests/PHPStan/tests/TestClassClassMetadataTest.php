@@ -88,6 +88,38 @@ class TestClassClassMetadataTest extends RuleTestCase {
           'Test class Drupal\Tests\Core\Foo\MissingRunTestsInSeparateProcesses must have attribute \PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses.',
           25,
         ],
+        [
+          'Kernel test class Drupal\Tests\Core\Foo\MissingRunTestsInSeparateProcesses must have attribute \Drupal\TestTools\Attribute\ShareEnvironment. Add #[ShareEnvironment], or #[ShareEnvironment(FALSE)] if the class cannot share its environment.',
+          25,
+        ],
+      ]
+    );
+
+    // A kernel test class states once if it shares its environment. Opting in
+    // and opting out both count. Other test classes do not state it.
+    $this->analyse(
+      [__DIR__ . '/../fixtures/test-classes-share-environment.php'],
+      [
+        [
+          'Abstract test class Drupal\Tests\Core\Foo\AbstractSharingTest must not add attribute Drupal\TestTools\Attribute\ShareEnvironment. The attribute is not inherited, so declare it in concrete test classes only.',
+          15,
+        ],
+        [
+          'Kernel test class Drupal\Tests\Core\Foo\MissingShareEnvironment must have attribute \Drupal\TestTools\Attribute\ShareEnvironment. Add #[ShareEnvironment], or #[ShareEnvironment(FALSE)] if the class cannot share its environment.',
+          19,
+        ],
+        [
+          'Abstract test class Drupal\Tests\Core\Foo\AbstractNotSharingTest must not add attribute Drupal\TestTools\Attribute\ShareEnvironment. The attribute is not inherited, so declare it in concrete test classes only.',
+          41,
+        ],
+        [
+          'Kernel test class Drupal\Tests\Core\Foo\RepeatsShareEnvironment must add attribute Drupal\TestTools\Attribute\ShareEnvironment only once.',
+          45,
+        ],
+        [
+          'Test class Drupal\Tests\Core\Foo\BrowserTestSharingEnvironment must not add attribute Drupal\TestTools\Attribute\ShareEnvironment. Only kernel test classes can share their environment.',
+          52,
+        ],
       ]
     );
 

@@ -8,6 +8,7 @@ use Drupal\Component\Gettext\PoHeader;
 use Drupal\Core\StringTranslation\ByteSizeMarkup;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -16,6 +17,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('StringTranslation')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class PluralTranslationTest extends KernelTestBase {
 
   /**

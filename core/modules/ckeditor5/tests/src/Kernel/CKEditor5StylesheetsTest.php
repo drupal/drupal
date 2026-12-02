@@ -6,6 +6,7 @@ namespace Drupal\Tests\ckeditor5\Kernel;
 
 use Drupal\ckeditor5\Hook\Ckeditor5Hooks;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -15,6 +16,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('ckeditor5')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class CKEditor5StylesheetsTest extends KernelTestBase {
 
   /**
