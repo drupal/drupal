@@ -1,4 +1,3 @@
-/* eslint-disable import/prefer-default-export */
 /**
  * Used for indicating metadata errors in model.
  *

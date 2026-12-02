@@ -59,12 +59,11 @@
       const $nestedContextual = $contextuals.eq(1);
 
       // Retrieve height of nested contextual link.
-      let height = 0;
       const $trigger = $nestedContextual.find('.trigger');
       // Elements with the .visually-hidden class have no dimensions, so this
       // class must be temporarily removed to the calculate the height.
       $trigger.removeClass('visually-hidden');
-      height = $nestedContextual.height();
+      const height = $nestedContextual.height();
       $trigger.addClass('visually-hidden');
 
       // Adjust nested contextual link's position.

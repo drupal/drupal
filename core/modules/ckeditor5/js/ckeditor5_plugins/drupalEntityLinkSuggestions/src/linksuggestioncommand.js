@@ -1,5 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
-
 import { Command, first } from 'ckeditor5';
 
 export default class DrupalEntityLinkSuggestionMetadataCommand extends Command {

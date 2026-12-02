@@ -216,7 +216,7 @@
           'action-link--extrasmall',
           'tabledrag-toggle-weight',
         ];
-        let text = '';
+        let text;
         if (show) {
           classes.push('action-link--icon-hide');
           text = Drupal.t('Hide row weights');

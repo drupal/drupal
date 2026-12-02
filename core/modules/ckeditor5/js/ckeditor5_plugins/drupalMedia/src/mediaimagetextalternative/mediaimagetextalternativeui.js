@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore imagetextalternative mediaimagetextalternative */
 /* cspell:ignore mediaimagetextalternativeediting textalternativeformview */
 

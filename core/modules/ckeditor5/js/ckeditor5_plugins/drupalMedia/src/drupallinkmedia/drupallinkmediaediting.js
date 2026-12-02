@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore linkimageediting linkcommand */
 import { Plugin, Matcher, toMap } from 'ckeditor5';
 /**

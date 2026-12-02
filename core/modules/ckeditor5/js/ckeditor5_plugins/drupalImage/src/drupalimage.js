@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalimageediting drupalimagealternativetext */
 
 import { Plugin } from 'ckeditor5';

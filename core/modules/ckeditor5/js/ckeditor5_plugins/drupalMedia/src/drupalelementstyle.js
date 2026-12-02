@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalelementstyle drupalelementstyleui drupalelementstyleediting imagestyle drupalmediatoolbar drupalmediaediting */
 import { Plugin } from 'ckeditor5';
 import DrupalElementStyleUi from './drupalelementstyle/drupalelementstyleui';

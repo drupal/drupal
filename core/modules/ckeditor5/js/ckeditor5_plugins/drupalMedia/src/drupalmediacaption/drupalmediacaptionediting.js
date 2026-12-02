@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalmediacaptioncommand downcasted */
 import {
   Plugin,

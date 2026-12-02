@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import { Plugin, IconCaption, ButtonView } from 'ckeditor5';
 import { getMediaCaptionFromModelSelection } from './utils';
 

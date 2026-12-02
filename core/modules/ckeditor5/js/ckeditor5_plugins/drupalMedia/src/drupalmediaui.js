@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 // cspell:ignore medialibrary
 
 import { Plugin, ButtonView } from 'ckeditor5';

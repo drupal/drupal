@@ -2,7 +2,6 @@
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-// eslint-disable-next-line import/no-extraneous-dependencies
 const { JSDOM } = require('jsdom');
 
 // Nightwatch doesn't support ES modules. This workaround loads the class

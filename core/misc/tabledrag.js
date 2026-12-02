@@ -1100,13 +1100,11 @@
     // Go up as many parents as indentations in the changed row.
     else if (rowSettings.relationship === 'parent') {
       $previousRow = $changedRow.prev('tr');
-      previousRow = $previousRow;
       while (
         $previousRow.length &&
         $previousRow.find('.js-indentation').length >= this.rowObject.indents
       ) {
         $previousRow = $previousRow.prev('tr');
-        previousRow = $previousRow;
       }
       // If we found a row.
       if ($previousRow.length) {
@@ -1251,7 +1249,7 @@
     const scrollY = window.scrollY;
     this.scrollY = scrollY;
     const trigger = this.scrollSettings.trigger;
-    let delta = 0;
+    let delta;
 
     // Return a scroll speed relative to the edge of the screen.
     if (cursorY - scrollY > windowHeight - trigger) {

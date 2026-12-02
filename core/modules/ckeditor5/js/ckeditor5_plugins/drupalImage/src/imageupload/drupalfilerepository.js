@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore uploadurl drupalimageuploadadapter  */
 
 import { Plugin, logWarning, FileRepository } from 'ckeditor5';

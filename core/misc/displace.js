@@ -94,7 +94,7 @@
   function getRawOffset(el, edge) {
     const $el = $(el);
     const documentElement = document.documentElement;
-    let displacement = 0;
+    let displacement;
     const horizontal = edge === 'left' || edge === 'right';
     // Get the offset of the element itself.
     let placement = $el.offset()[horizontal ? 'left' : 'top'];

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 // cspell:ignore linksuggestioncommand
 
 import { Plugin, findAttributeRange } from 'ckeditor5';

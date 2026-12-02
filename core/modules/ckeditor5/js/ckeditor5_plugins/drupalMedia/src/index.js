@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalelementstyle drupallinkmedia drupalmediacaption */
 /* cspell:ignore mediaimagetextalternativeediting mediaimagetextalternativeui */
 /* cspell:ignore mediaimagetextalternative */
