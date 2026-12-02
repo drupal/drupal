@@ -103,10 +103,6 @@ class SessionManager extends NativeSessionStorage implements SessionManagerInter
    *   TRUE if the session is started.
    */
   protected function startNow() {
-    if ($this->isCli()) {
-      return FALSE;
-    }
-
     if ($this->startedLazy) {
       // Save current session data before starting it, as PHP will destroy it.
       $session_data = $_SESSION;
@@ -127,11 +123,6 @@ class SessionManager extends NativeSessionStorage implements SessionManagerInter
    * {@inheritdoc}
    */
   public function save(): void {
-    if ($this->isCli()) {
-      // We don't have anything to do if we are not allowed to save the session.
-      return;
-    }
-
     if ($this->isSessionObsolete()) {
       // There is no session data to store, destroy the session if it was
       // previously started.
@@ -156,11 +147,6 @@ class SessionManager extends NativeSessionStorage implements SessionManagerInter
    * {@inheritdoc}
    */
   public function regenerate($destroy = FALSE, $lifetime = NULL): bool {
-    // Nothing to do if we are not allowed to change the session.
-    if ($this->isCli()) {
-      return FALSE;
-    }
-
     // Drupal will always destroy the existing session when regenerating a
     // session. This is inline with the recommendations of @link https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#renew-the-session-id-after-any-privilege-level-change
     // OWASP session management cheat sheet. @endlink
@@ -182,7 +168,8 @@ class SessionManager extends NativeSessionStorage implements SessionManagerInter
    * {@inheritdoc}
    */
   public function destroy() {
-    if ($this->isCli()) {
+    // Cannot destroy the session ID for non-active sessions.
+    if (\PHP_SESSION_ACTIVE !== session_status()) {
       return;
     }
 
@@ -212,8 +199,14 @@ class SessionManager extends NativeSessionStorage implements SessionManagerInter
    *
    * @return bool
    *   TRUE if the current PHP process runs on CLI, otherwise FALSE>
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. No
+   *   replacement is provided.
+   *
+   * @see https://www.drupal.org/node/3642323
    */
   protected function isCli() {
+    @trigger_error(__METHOD__ . '() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3642323', E_USER_DEPRECATED);
     return PHP_SAPI === 'cli';
   }
 

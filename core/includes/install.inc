@@ -205,9 +205,7 @@ function drupal_install_system($install_state): void {
   $kernel->boot();
   $kernel->preHandle($request);
   // Ensure our request includes the session if appropriate.
-  if (PHP_SAPI !== 'cli') {
-    $request->setSession($kernel->getContainer()->get('session'));
-  }
+  $request->setSession($kernel->getContainer()->get('session'));
 
   // Install base system configuration.
   \Drupal::service('config.installer')->installDefaultConfig('core', 'core');

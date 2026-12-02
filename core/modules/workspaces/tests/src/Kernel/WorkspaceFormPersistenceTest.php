@@ -110,7 +110,8 @@ class WorkspaceFormPersistenceTest extends KernelTestBase {
         MainContentViewSubscriber::WRAPPER_FORMAT => 'drupal_ajax',
       ] + $form_1['test']['#attached']['drupalSettings']['ajax'][$form_1['test']['#id']]['submit'],
     );
-    \Drupal::service('http_kernel')->handle($request);
+    \Drupal::requestStack()->push($request);
+    \Drupal::service('http_kernel.basic')->handle($request);
 
     $form_state_1->setTriggeringElement($form_1['test']);
     \Drupal::service('form_ajax_response_builder')->buildResponse($request, $form_1, $form_state_1, []);

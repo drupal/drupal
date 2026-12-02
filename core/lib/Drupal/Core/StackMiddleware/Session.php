@@ -38,13 +38,13 @@ class Session implements HttpKernelInterface {
     // Initialize and start a session for web requests. Command line tools and
     // the parent site in functional tests must continue to use the ephemeral
     // session initialized and started in DrupalKernel::preHandle().
-    if ($type === self::MAIN_REQUEST && PHP_SAPI !== 'cli') {
+    if ($type === self::MAIN_REQUEST) {
       $this->initializePersistentSession($request);
     }
 
     $result = $this->httpKernel->handle($request, $type, $catch);
 
-    if ($type === self::MAIN_REQUEST && !$result instanceof ResponseKeepSessionOpenInterface && PHP_SAPI !== 'cli') {
+    if ($type === self::MAIN_REQUEST && !$result instanceof ResponseKeepSessionOpenInterface) {
       $request->getSession()->save();
     }
 

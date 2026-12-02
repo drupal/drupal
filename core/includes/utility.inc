@@ -34,9 +34,7 @@ function drupal_rebuild($class_loader, Request $request): void {
   $kernel->boot();
   $kernel->preHandle($request);
   // Ensure our request includes the session if appropriate.
-  if (PHP_SAPI !== 'cli') {
-    $request->setSession($kernel->getContainer()->get('session'));
-  }
+  $request->setSession($kernel->getContainer()->get('session'));
 
   drupal_flush_all_caches($kernel);
 
