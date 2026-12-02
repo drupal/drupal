@@ -8,11 +8,11 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\EventSubscriber\MainContentViewSubscriber;
 use Drupal\Core\Menu\LocalActionManagerInterface;
 use Drupal\Core\Plugin\Context\ContextRepositoryInterface;
+use Drupal\Core\Routing\Attribute\Route;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * Provides a list of block plugins to be added to the layout.
@@ -53,11 +53,11 @@ class BlockLibraryController extends ControllerBase {
   #[Route(
     path: '/admin/structure/block/library/{theme}',
     name: 'block.admin_library',
+    title: new TranslatableMarkup('Place block'),
     requirements: [
       '_access_theme' => 'TRUE',
       '_permission' => 'administer blocks',
     ],
-    defaults: ['_title' => new TranslatableMarkup('Place block')],
   )]
   public function listBlocks(Request $request, $theme) {
     // Since modals do not render any other part of the page, we need to render

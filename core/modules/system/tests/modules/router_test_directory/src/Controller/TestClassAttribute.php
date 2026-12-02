@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Drupal\router_test\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Symfony\Component\Routing\Attribute\Route;
+use Drupal\Core\Routing\Attribute\Route;
 
 /**
  * Test controller for class-level Route attribute with method-level merging.
@@ -13,9 +13,10 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(
   path: '/test_class_attribute',
   name: 'router_test.class_',
+  title: 'Class title',
   requirements: ['_access' => 'TRUE'],
   options: ['option_a' => 'from_class'],
-  defaults: ['default_a' => 'from_class', '_title' => 'Class title'],
+  defaults: ['default_a' => 'from_class'],
   methods: ['GET'],
   schemes: ['http'],
   priority: 5,

@@ -7,6 +7,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Form\WorkspaceSafeFormInterface;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Render\BareHtmlPageRendererInterface;
+use Drupal\Core\Routing\Attribute\Route;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\user\UserAuthenticationInterface;
@@ -15,7 +16,6 @@ use Drupal\user\LoginFinalizer;
 use Drupal\user\UserStorageInterface;
 use Drupal\user\UserFloodControlInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * Provides a user login form.
@@ -25,14 +25,12 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route(
   path: '/user/login',
   name: 'user.login',
+  title: new TranslatableMarkup('Log in'),
   requirements: [
     '_user_is_logged_in' => 'FALSE',
   ],
   options: [
     '_maintenance_access' => TRUE,
-  ],
-  defaults: [
-    '_title' => new TranslatableMarkup('Log in'),
   ],
 )]
 class UserLoginForm extends FormBase implements WorkspaceSafeFormInterface {
