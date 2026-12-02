@@ -59,7 +59,7 @@ abstract class WebDriverTestBase extends BrowserTestBase {
     $this->minkDefaultDriverArgs = ['chrome', ['goog:chromeOptions' => ['w3c' => TRUE]], 'http://localhost:4444'];
 
     try {
-      return parent::initMink();
+      $session = parent::initMink();
     }
     catch (\Exception $e) {
       // If it's not possible to get a mink connection ensure that mink's own
@@ -68,6 +68,27 @@ abstract class WebDriverTestBase extends BrowserTestBase {
       $this->mink = NULL;
       throw $e;
     }
+
+    // Set a standard window size so that all JavaScript tests start with the
+    // same viewport.
+    $session->resizeWindow(1024, 768);
+    return $session;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function initCookies(Session $session): void {
+    // According to the W3C WebDriver specification a cookie can only be set if
+    // the cookie domain is equal to the domain of the active document. When the
+    // browser starts up the active document is not our domain but 'about:blank'
+    // or similar. To be able to set our User-Agent and Xdebug cookies at the
+    // start of the test we now do a request to an image so the active
+    // document matches the domain.
+    // @see https://w3c.github.io/webdriver/webdriver-spec.html#add-cookie
+    // @see https://www.w3.org/Bugs/Public/show_bug.cgi?id=20975
+    $session->visit($this->baseUrl . '/core/misc/druplicon.png');
+    parent::initCookies($session);
   }
 
   /**
@@ -80,19 +101,6 @@ abstract class WebDriverTestBase extends BrowserTestBase {
       $modules[] = 'css_disable_transitions_test';
     }
     return $modules;
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  protected function initFrontPage(): void {
-    parent::initFrontPage();
-    // Without this assertion, tests that only use AssertSession get marked as
-    // risky.
-    $this->assertTrue(TRUE);
-    // Set a standard window size so that all javascript tests start with the
-    // same viewport.
-    $this->getSession()->resizeWindow(1024, 768);
   }
 
   /**
@@ -195,6 +203,7 @@ abstract class WebDriverTestBase extends BrowserTestBase {
    *   A new web-assert option for asserting the presence of elements with.
    */
   public function assertSession($name = NULL): WebAssert {
+    $this->addToAssertionCount(1);
     return new WebDriverWebAssert($this->getSession($name), $this->baseUrl);
   }
 
