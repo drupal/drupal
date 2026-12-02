@@ -133,7 +133,7 @@ class FormErrorHandlerTest extends UnitTestCase {
 
     $this->renderer->expects($this->once())
       ->method('renderInIsolation')
-      ->willReturnCallback(function ($render_array): string {
+      ->willReturnCallback(function (array $render_array): string {
         $links = [];
         foreach ($render_array['#error_links'] as $item) {
           $links[] = htmlspecialchars($item['value']['#title']);
@@ -168,7 +168,7 @@ class FormErrorHandlerTest extends UnitTestCase {
 
     $this->renderer->expects($this->once())
       ->method('renderInIsolation')
-      ->with($this->callback(function ($render_array): bool {
+      ->with($this->callback(function (array $render_array): bool {
         $this->assertSame('inline_form_errors_summary', $render_array['#theme']);
         $this->assertSame('test_form', $render_array['#form_id']);
         $this->assertCount(1, $render_array['#error_links']);

@@ -1215,7 +1215,7 @@ class MockService {
    * @return object
    *   The instantiated service object.
    */
-  public static function getFactoryMethod($class, $arguments = []) {
+  public static function getFactoryMethod($class, $arguments = []): object {
     $r = new \ReflectionClass($class);
 
     return ($r->getConstructor() === NULL) ? $r->newInstance() : $r->newInstanceArgs($arguments);

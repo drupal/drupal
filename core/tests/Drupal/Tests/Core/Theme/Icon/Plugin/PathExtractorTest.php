@@ -117,7 +117,7 @@ class PathExtractorTest extends UnitTestCase {
 
     $result = $this->pathExtractorPlugin->discoverIcons();
 
-    if (TRUE === $expected_empty) {
+    if ($expected_empty) {
       $this->assertEmpty($result);
       return;
     }

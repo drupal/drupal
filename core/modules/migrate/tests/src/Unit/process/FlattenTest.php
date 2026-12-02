@@ -27,7 +27,7 @@ class FlattenTest extends MigrateProcessTestCase {
    * Tests that various array flatten operations work properly.
    */
   #[DataProvider('providerTestFlatten')]
-  public function testFlatten($value, array $expected): void {
+  public function testFlatten(\stdClass|array $value, array $expected): void {
     $flattened = $this->plugin->transform($value, $this->migrateExecutable, $this->row, 'destination_property');
     $this->assertSame($expected, $flattened);
   }

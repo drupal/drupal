@@ -225,7 +225,7 @@ class FieldWebTest extends ViewTestBase {
    *   format and return values see the SimpleXML documentation,
    *   http://php.net/manual/function.simplexml-element-xpath.php.
    */
-  protected function xpathContent($content, $xpath, array $arguments = []) {
+  protected function xpathContent($content, $xpath, array $arguments = []): array|false {
     if ($elements = $this->parseContent($content)) {
       $xpath = $this->assertSession()->buildXPathQuery($xpath, $arguments);
       $result = $elements->xpath($xpath);

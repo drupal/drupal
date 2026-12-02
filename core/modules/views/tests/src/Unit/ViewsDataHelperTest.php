@@ -103,7 +103,7 @@ class ViewsDataHelperTest extends UnitTestCase {
     foreach ($handler_types as $handler_type) {
       $fields = $data_helper->fetchFields('views_test_data', $handler_type);
       $expected_keys = $expected[$handler_type];
-      array_walk($expected_keys, function (&$item): void {
+      array_walk($expected_keys, function (string &$item): void {
         $item = "views_test_data.$item";
       });
       $this->assertEquals($expected_keys, array_keys($fields), "Handlers of type $handler_type are not listed as expected");

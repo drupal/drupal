@@ -159,7 +159,7 @@ class ChainedFastBackendTest extends UnitTestCase {
       ->method('set');
     $consistent_cache->expects($this->exactly(5))
       ->method('get')
-      ->willReturnCallback(function ($cid) {
+      ->willReturnCallback(function ($cid): false|\stdClass {
         if ($cid === 'last_write_timestamp_cache_foo') {
           return FALSE;
         }

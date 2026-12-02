@@ -1506,7 +1506,7 @@ abstract class ResourceTestBase extends BrowserTestBase {
     /** @var \Drupal\Core\Access\AccessResultReasonInterface $update_access */
     $update_access = static::entityAccess($resource, 'update', $this->account)
       ->andIf(static::entityFieldAccess($resource, $relationship_field_name, 'edit', $this->account));
-    $url = Url::fromRoute(sprintf("jsonapi.{$resource_identifier['type']}.{$relationship_field_name}.relationship.patch"), [
+    $url = Url::fromRoute("jsonapi.{$resource_identifier['type']}.{$relationship_field_name}.relationship.patch", [
       'entity' => $resource->uuid(),
     ]);
 

@@ -229,7 +229,7 @@ class DateTimePlusTest extends TestCase {
    *
    * @param string $input
    *   Input argument for DateTimePlus.
-   * @param string $timezone
+   * @param ?string $timezone
    *   Timezone argument for DateTimePlus.
    * @param string $format
    *   PHP date() type format for parsing the input.
@@ -239,7 +239,7 @@ class DateTimePlusTest extends TestCase {
    *   Expected output from DateTimePlus::format().
    */
   #[DataProvider('providerTestDateFormat')]
-  public function testDateFormat(string $input, $timezone, string $format, string $format_date, string $expected): void {
+  public function testDateFormat(string $input, ?string $timezone, string $format, string $format_date, string $expected): void {
     $date = DateTimePlus::createFromFormat($format, $input, $timezone);
     $value = $date->format($format_date);
     $this->assertEquals($expected, $value, sprintf("Test new DateTimePlus(%s, %s, %s): should be %s, found %s.", $input, $timezone, $format, $expected, $value));
@@ -250,7 +250,7 @@ class DateTimePlusTest extends TestCase {
    *
    * @param string $input
    *   Input argument for DateTimePlus.
-   * @param string $timezone
+   * @param ?string $timezone
    *   Timezone argument for DateTimePlus.
    * @param string $format
    *   Format argument for DateTimePlus.
@@ -260,7 +260,7 @@ class DateTimePlusTest extends TestCase {
    *   The Exception subclass to expect to be thrown.
    */
   #[DataProvider('providerTestInvalidDates')]
-  public function testInvalidDates(string $input, $timezone, string $format, string $message, string $class): void {
+  public function testInvalidDates(string $input, ?string $timezone, string $format, string $message, string $class): void {
     $this->expectException($class);
     DateTimePlus::createFromFormat($format, $input, $timezone);
   }

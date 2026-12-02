@@ -123,7 +123,7 @@ class SvgExtractorTest extends UnitTestCase {
 
     $result = $this->svgExtractorPlugin->discoverIcons();
 
-    if (TRUE === $expected_empty) {
+    if ($expected_empty) {
       $this->assertEmpty($result);
       return;
     }

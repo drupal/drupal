@@ -112,7 +112,7 @@ class DisplayTest extends WebDriverTestBase {
 
     // Without a menu entry there is nothing to expand.
     $page->find('css', 'input[name="menu[type]"][value="none"]')->click();
-    $page->waitFor(10, function () use ($expanded) {
+    $page->waitFor(10, function () use ($expanded): bool {
       return !$expanded->isVisible();
     });
     $this->assertFalse($expanded->isVisible());

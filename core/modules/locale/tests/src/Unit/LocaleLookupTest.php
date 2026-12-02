@@ -164,7 +164,7 @@ class LocaleLookupTest extends UnitTestCase {
     // cSpell:enable
     $this->storage->expects($this->atLeastOnce())
       ->method('findTranslation')
-      ->willReturnCallback(function (array $argument) use ($translations) {
+      ->willReturnCallback(function (array $argument) use ($translations): \stdClass|true {
         if (isset($translations[$argument['language']][$argument['source']])) {
           return (object) ['translation' => $translations[$argument['language']][$argument['source']]];
         }
@@ -313,7 +313,7 @@ class LocaleLookupTest extends UnitTestCase {
   public function testFixOldPluralStyleTranslations(array $translations, string $langcode, string $string, bool $is_fix): void {
     $this->storage->expects($this->atLeastOnce())
       ->method('findTranslation')
-      ->willReturnCallback(function (array $argument) use ($translations) {
+      ->willReturnCallback(function (array $argument) use ($translations): \stdClass|true {
         if (isset($translations[$argument['language']][$argument['source']])) {
           return (object) ['translation' => $translations[$argument['language']][$argument['source']]];
         }

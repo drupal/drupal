@@ -38,7 +38,7 @@ class ExtractTest extends MigrateProcessTestCase {
    * Tests invalid input.
    */
   #[DataProvider('providerTestExtractInvalid')]
-  public function testExtractInvalid($value): void {
+  public function testExtractInvalid(string|int|float|bool|\stdClass|null $value): void {
     $this->expectException(MigrateException::class);
     $type = gettype($value);
     $this->expectExceptionMessageIs(sprintf("Input should be an array, instead it was of type '%s'", $type));

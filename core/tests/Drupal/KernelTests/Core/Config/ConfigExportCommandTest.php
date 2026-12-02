@@ -126,7 +126,7 @@ class ConfigExportCommandTest extends KernelTestBase {
       ->set('slogan', 'dr not transformed for pirates')
       ->save();
     // Reset the export storage so that it does a transformation again.
-    (function () {
+    (function (): void {
       unset($this->storage);
 
     })->call($this->container->get('config.storage.export'));

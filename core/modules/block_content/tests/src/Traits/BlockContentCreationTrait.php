@@ -39,7 +39,7 @@ trait BlockContentCreationTrait {
       'langcode' => 'en',
     ];
     $block_content = BlockContent::create($values);
-    if ($block_content && $save === TRUE) {
+    if ($block_content && $save) {
       $block_content->save();
     }
     return $block_content;

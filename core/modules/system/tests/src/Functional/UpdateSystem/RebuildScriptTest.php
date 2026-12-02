@@ -81,7 +81,7 @@ class RebuildScriptTest extends BrowserTestBase {
     $this->assertFalse($cache->get('rebuild_test'));
     $this->refreshVariables();
     $this->assertSame(1, \Drupal::state()->get('container_rebuild_test.count', 0));
-    self::assertEquals(\array_map(static fn ($host_pattern) => \sprintf('{%s}i', $host_pattern), $trusted_hosts), \Drupal::state()->get('container_rebuild.trusted_hosts', []));
+    self::assertEquals(\array_map(static fn (string $host_pattern): string => \sprintf('{%s}i', $host_pattern), $trusted_hosts), \Drupal::state()->get('container_rebuild.trusted_hosts', []));
     $this->drupalGet('/container_rebuild_test/module_test/extension_info_alter');
     $this->assertSession()->pageTextContains('module_test: core/modules/system/tests/modules/module_test');
     $this->assertSession()->pageTextContains('extension_info_alter: true');

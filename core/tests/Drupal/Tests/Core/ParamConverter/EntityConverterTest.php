@@ -189,7 +189,7 @@ class EntityConverterTest extends UnitTestCase {
 
     $this->entityRepository
       ->method('getCanonical')
-      ->willReturnCallback(function ($entity_type_id, $entity_id) {
+      ->willReturnCallback(function ($entity_type_id, $entity_id): ?\stdClass {
         return $entity_type_id === 'entity_test' && $entity_id === 'valid_id' ? (object) ['id' => 'valid_id'] : NULL;
       });
 

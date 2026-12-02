@@ -36,10 +36,8 @@ class PostSaveProcessTest extends UnitTestCase {
     $this->assertSame([], $postSaveProcess->getDiscoveriesToClear());
 
     // Two distinct CachedDiscoveryInterface implementations.
-    [$discoveryA, $discoveryB] = \array_map(
-      fn (string $class) => $this->createStub($class),
-      [EntityTypeManagerInterface::class, TypedDataManagerInterface::class],
-    );
+    $discoveryA = $this->createStub(EntityTypeManagerInterface::class);
+    $discoveryB = $this->createStub(TypedDataManagerInterface::class);
 
     $postSaveProcess->addDiscoveryToClear($discoveryA);
 

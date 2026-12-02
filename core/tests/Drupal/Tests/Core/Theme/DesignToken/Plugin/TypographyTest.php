@@ -191,7 +191,7 @@ class TypographyTest extends DesignTokenValuePluginTestBase {
     $designTokenValuePluginManager = $this->createMock(DesignTokenValuePluginManagerInterface::class);
     $designTokenValuePluginManager->expects($this->exactly(5))
       ->method('createInstance')
-      ->willReturnCallback(static function (string $type, array $preparedPropertyConfig) use ($properties, $configuration, $instances) {
+      ->willReturnCallback(static function (string $type, array $preparedPropertyConfig) use ($properties, $configuration, $instances): Number|FontWeight|FontFamily|Dimension|string {
         foreach ($properties as $property => $propertyType) {
           if ($propertyType != $type) {
             continue;

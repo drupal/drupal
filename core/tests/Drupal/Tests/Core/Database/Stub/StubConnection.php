@@ -58,14 +58,14 @@ class StubConnection extends Connection {
   /**
    * {@inheritdoc}
    */
-  public function getKey() {
+  public function getKey(): string {
     return 'default';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getTarget() {
+  public function getTarget(): string {
     return 'default';
   }
 

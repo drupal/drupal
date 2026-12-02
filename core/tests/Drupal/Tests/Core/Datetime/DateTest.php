@@ -113,7 +113,7 @@ class DateTest extends UnitTestCase {
    * Tests the formatInterval method.
    */
   #[DataProvider('providerTestFormatInterval')]
-  public function testFormatInterval($interval, $granularity, $expected, $langcode = NULL): void {
+  public function testFormatInterval(int $interval, ?int $granularity, string $expected, ?string $langcode = NULL): void {
     // Check if the granularity is specified.
     if ($granularity) {
       $result = $this->dateFormatter->formatInterval($interval, $granularity, $langcode);

@@ -36,7 +36,7 @@ trait GetDocumentFromResponseTrait {
       $this->fail('Document contains both data and errors members; only one is allowed.');
     }
 
-    if ($validate === TRUE && !isset($document['data'])) {
+    if ($validate && !isset($document['data'])) {
       if (isset($document['errors'])) {
         $errors = [];
         foreach ($document['errors'] as $error) {

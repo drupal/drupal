@@ -20,7 +20,7 @@ class LogTest extends MigrateProcessTestCase {
    * Tests the Log plugin.
    */
   #[DataProvider('providerTestLog')]
-  public function testLog($value, string $expected_message): void {
+  public function testLog(int|string|float|bool|ObjWithString|\stdClass|\SimpleXMLElement|array|null $value, string $expected_message): void {
     // Test the expected log message.
     $this->migrateExecutable = $this->createMock(MigrateExecutableInterface::class);
     $this->migrateExecutable->expects($this->once())

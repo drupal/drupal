@@ -16,13 +16,13 @@ use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
+use Drupal\node\NodeAccessRebuild;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\Entity\Vocabulary;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Drupal\user\RoleInterface;
 use GuzzleHttp\RequestOptions;
-use Drupal\node\NodeAccessRebuild;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -640,7 +640,7 @@ class JsonApiRegressionTest extends JsonApiFunctionalTestBase {
     $data = $this->getDocumentFromResponse($response, FALSE);
     $this->assertSame(422, $response->getStatusCode());
     $this->assertNotNull($data);
-    $this->assertSame(sprintf('title: This value should not be null.'), $data['errors'][0]['detail']);
+    $this->assertSame('title: This value should not be null.', $data['errors'][0]['detail']);
 
     // Make request as regular user.
     $request_options[RequestOptions::AUTH] = [$admin->getAccountName(), $admin->pass_raw];
@@ -651,7 +651,7 @@ class JsonApiRegressionTest extends JsonApiFunctionalTestBase {
     $data = $this->getDocumentFromResponse($response, FALSE);
     $this->assertSame(422, $response->getStatusCode());
     $this->assertNotNull($data);
-    $this->assertSame(sprintf('title: This value should not be null.'), $data['errors'][0]['detail']);
+    $this->assertSame('title: This value should not be null.', $data['errors'][0]['detail']);
   }
 
   /**

@@ -12,6 +12,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Theme\DesignToken\DesignToken;
 use Drupal\Core\Theme\DesignToken\DesignTokenPluginManager;
 use Drupal\Core\Theme\DesignToken\DesignTokenPluginManagerInterface;
+use Drupal\Core\Theme\DesignToken\DesignTokenValueInterface;
 use Drupal\Core\Theme\DesignToken\DesignTokenValuePluginManagerInterface;
 use Drupal\Core\Theme\DesignToken\DtcgInterface;
 use Drupal\Core\Theme\DesignToken\Group as DesignTokenGroup;
@@ -51,7 +52,7 @@ class DesignTokenPluginManagerTest extends UnitTestCase {
     $valuePlugins = static::getValuePlugins();
     $designTokenValuePluginManager
       ->method('createInstance')
-      ->willReturnCallback(static function (string $type, array $config) use ($valuePlugins) {
+      ->willReturnCallback(static function (string $type, array $config) use ($valuePlugins): DesignTokenValueInterface {
         if (isset($valuePlugins[$type])) {
           return $valuePlugins[$type];
         }
@@ -75,14 +76,12 @@ class DesignTokenPluginManagerTest extends UnitTestCase {
    *   The design token value plugin instances.
    */
   protected static function getValuePlugins(): array {
-    $instances = [
+    return [
       'dimension' => new Dimension(['unit' => 'px', 'value' => 5], 'dimension', []),
       'fontFamily' => new FontFamily(['value' => 'Arial'], 'fontFamily', []),
       'fontWeight' => new FontWeight(['value' => 600], 'fontWeight', []),
       'number' => new Number(['value' => 5], 'number', []),
     ];
-
-    return $instances;
   }
 
   /**

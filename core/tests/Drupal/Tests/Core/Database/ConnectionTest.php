@@ -875,7 +875,7 @@ class ConnectionTest extends UnitTestCase {
       /**
        * {@inheritdoc}
        */
-      public function execute($args = [], $options = []) {
+      public function execute($args = [], $options = []): bool {
         return TRUE;
       }
 
