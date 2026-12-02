@@ -84,6 +84,13 @@
       -->
       <parameter name="verbose" value="true"/>
     </bootstrap>
+    <!-- Shared environment of kernel tests.
+      This extension allocates one database for each test class that shares its
+      environment between its test methods. If this is not set, every test method of
+      such a test class builds the environment again, which is slower and
+      triggers a warning.
+    -->
+    <bootstrap class="Drupal\TestTools\Extension\SharedEnvironment\SharedEnvironmentAllocator"/>
     <!-- Debug dump() printer. -->
     <bootstrap class="Drupal\TestTools\Extension\Dump\DebugDump">
       <parameter name="colors" value="true"/>
