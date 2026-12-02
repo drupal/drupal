@@ -293,7 +293,7 @@
     updateStatus(count) {
       // A status message that will be displayed in the bulk actions form and
       // announced by the screen reader.
-      let statusMessage = '';
+      let statusMessage;
 
       // This will remain empty unless the actions form is made sticky and
       // previously was not.

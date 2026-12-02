@@ -6,9 +6,9 @@ export default defineConfig(defaultConfig, {
     reportUnusedDisableDirectives: 'off',
   },
   rules: {
-    'import/named': 'off',
-    'import/namespace': 'off',
-    'import/no-unresolved': 'off',
+    'import-x/named': 'off',
+    'import-x/namespace': 'off',
+    'import-x/no-unresolved': 'off',
 
     'no-jquery/no-ajax': 'off',
     'no-jquery/no-ajax-events': 'error',

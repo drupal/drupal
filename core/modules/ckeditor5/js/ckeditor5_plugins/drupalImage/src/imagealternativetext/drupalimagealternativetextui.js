@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore imagealternativetext imagetextalternative */
 /* cspell:ignore imagetextalternativeui contextualballoon componentfactory */
 /* cspell:ignore drupalimagealternativetextui imagealternativetextformview */

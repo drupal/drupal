@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalelementstyle drupalelementstylecommand */
 import { Command } from 'ckeditor5';
 import { getClosestElementWithElementStyleAttribute } from './utils';

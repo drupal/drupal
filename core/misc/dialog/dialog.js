@@ -66,14 +66,12 @@ class DrupalDialogEvent extends Event {
    *   The dialog instance.
    */
   Drupal.dialog = function (element, options) {
-    let undef;
-
     const $element = $(element);
     const domElement = $element.get(0);
 
     const dialog = {
       open: false,
-      returnValue: undef,
+      returnValue: undefined,
     };
 
     function openDialog(settings) {

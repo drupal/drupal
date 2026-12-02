@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore drupalmediatoolbar */
 import { Plugin, WidgetToolbarRepository } from 'ckeditor5';
 

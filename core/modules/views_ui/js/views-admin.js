@@ -326,7 +326,6 @@
       for (let i = 0; i < this.checkedItems.length; i++) {
         if (i === position) {
           this.checkedItems.splice(i, 1);
-          i--;
           break;
         }
       }

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 /* cspell:ignore missingalternativetextview imagealternativetext */
 
 import { View, ButtonView } from 'ckeditor5';
