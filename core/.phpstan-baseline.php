@@ -40799,6 +40799,24 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/EntityBundleListCacheTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionDeleteFormTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionRevertFormTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionViewTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\FunctionalTests\\\\Installer\\\\ConfigAfterInstallerTestBase\\:\\:assertConfigDiff\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
