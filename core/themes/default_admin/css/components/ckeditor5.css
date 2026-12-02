@@ -11,69 +11,113 @@
  */
 
 /* cspell:ignore fullscreeneditor */
-.ck {
-  --ck-color-text: var(--admin-color-text);
-  --ck-content-font-color: var(--admin-color-text);
-  --ck-color-toolbar-background: var(--admin-color-bg-raised);
-  --ck-color-toolbar-border: var(--admin-color-border-input);
-  --ck-color-base-foreground: var(--admin-color-bg-raised);
+
+/**
+ * CKEditor 5 theme tokens.
+ */
+:root {
+  /*
+   * Foundation tokens.
+   */
   --ck-color-base-background: var(--admin-color-bg-input);
-  --ck-color-base-border: var(--ck-color-toolbar-border);
-  --ck-color-list-button-on-text: var(--admin-color-text-on-primary);
-  --ck-color-list-button-on-background: var(--admin-color-primary);
-  --ck-color-list-button-on-background-focus: var(--admin-color-primary-hover);
-  --ck-color-list-button-hover-background: var(--admin-color-primary-soft-hover);
-  --ck-color-panel-background: var(--admin-color-bg-raised);
-  --ck-color-panel-border: transparent;
-  --ck-color-dialog-background: var(--admin-color-bg-raised);
-  --ck-color-dialog-form-header-border: var(--admin-color-border-input);
-  --ck-accessibility-help-dialog-code-background-color: var(--admin-color-bg-sunken);
-  --ck-color-button-default-background: transparent;
-  --ck-color-button-default-hover-background: var(--admin-color-primary-soft);
-  --ck-color-button-default-active-background: var(--admin-color-primary-soft-active);
-  --ck-color-button-default-disabled-background: transparent;
-  --ck-color-button-on-color: var(--admin-color-primary);
-  --ck-color-button-on-background: var(--admin-color-primary-soft);
-  --ck-color-button-on-hover-background: var(--admin-color-primary-soft-hover);
-  --ck-color-button-on-active-background: var(--admin-color-primary-active);
-  --ck-color-split-button-hover-background: var(--admin-color-bg-surface-nested);
-  --ck-color-split-button-hover-border: var(--admin-color-border-soft);
-  --ck-color-button-save: var(--admin-color-success);
-  --ck-color-button-cancel: var(--admin-color-error);
-  --ck-color-link-default: var(--admin-color-primary);
-  --ck-color-link-selected-background: var(--admin-color-bg-item-hover);
-  --ck-color-input-background: var(--admin-color-bg-input);
-  --ck-color-input-border: var(--admin-color-border-input);
-  --ck-color-labeled-field-label-background: var(--admin-color-bg-raised);
-  --ck-color-list-background: var(--admin-color-bg-raised);
-  --ck-focus-ring: 1px solid var(--admin-color-focus);
-  --ck-focus-outer-shadow: 0 0 0 1px var(--admin-color-focus-border), 0 0 0 0.25rem var(--admin-color-focus);
-  --ck-inner-shadow: var(--ck-focus-outer-shadow);
-  --ck-drop-shadow: var(--admin-shadow-2);
-  --ck-color-focus-border: var(--admin-color-primary);
-  --ck-color-widget-type-around-button-active: var(--admin-color-primary);
-  --ck-color-widget-blurred-border: var(--admin-color-primary-hover);
-  --ck-color-widget-hover-border: var(--admin-color-text);
-  --ck-color-widget-type-around-button-hover: var(--admin-color-text);
-  --ck-color-image-caption-text: var(--admin-color-text-soft);
-  --ck-color-image-caption-background: transparent;
-  --ck-border-radius: var(--admin-radius-m);
+  --ck-color-base-foreground: var(--admin-color-bg-surface-nested);
+  --ck-color-base-border: var(--admin-color-border-input);
+  --ck-color-base-border-light: var(--admin-color-border);
+  --ck-color-base-text: var(--admin-color-text);
+  --ck-color-base-text-light: var(--admin-color-text-soft);
+  --ck-color-base-hover: var(--admin-color-primary-soft);
+  --ck-color-base-hover-strong: var(--admin-color-primary-soft-hover);
+  --ck-color-base-selected: var(--admin-color-primary-soft);
+  --ck-color-base-selected-hover: var(--admin-color-primary-soft-hover);
+  --ck-color-base-action: var(--admin-color-primary);
+  --ck-color-base-action-hover: var(--admin-color-primary-hover);
+  --ck-color-base-action-muted: var(--admin-color-primary-soft);
+  --ck-color-base-action-disabled: var(--admin-color-bg-disabled);
+  --ck-color-base-active: var(--admin-color-primary);
+  --ck-color-base-active-focus: var(--admin-color-primary-hover);
+  --ck-color-base-focus: var(--admin-color-focus);
+  --ck-color-base-focus-shadow: color-mix(in lch, var(--admin-color-focus) 30%, transparent);
+  --ck-color-base-focus-shadow-faded: color-mix(in lch, var(--admin-color-focus) 10%, transparent);
+  --ck-color-base-error: var(--admin-color-error);
+  --ck-color-base-error-shadow: var(--admin-color-bg-error);
+  --ck-color-base-success: var(--admin-color-success);
+  --ck-color-base-warning: var(--admin-color-warning);
+  --ck-radius-base: var(--admin-radius-m);
+
+  /*
+   * Semantic tokens.
+   */
+  --ck-color-surface-container: var(--admin-color-bg-raised);
+  --ck-color-surface-inverse: var(--admin-color-bg-inverse);
+  --ck-color-surface-skeleton: var(--admin-color-bg-surface-nested);
+  --ck-color-surface-skeleton-highlight: var(--admin-color-bg-raised);
+  --ck-color-text-inverse: var(--admin-color-text-on-primary);
+  --ck-color-text-placeholder: var(--admin-color-text-soft);
+  --ck-color-text-disabled: var(--admin-color-text-disabled);
+  --ck-color-interactive-active-surface: var(--admin-color-primary-soft-active);
+  --ck-color-interactive-disabled-surface: var(--admin-color-bg-disabled);
+  --ck-shadow-surface-floating: var(--admin-shadow-2);
+  --ck-shadow-surface-raised: var(--admin-shadow-1);
+
+  /*
+   * Component tokens.
+   */
+  --ck-interactive-focus-shadow: 0 0 0 1px var(--admin-color-focus-border), 0 0 0 0.25rem var(--admin-color-focus);
+  --ck-inset-shadow-sm: var(--ck-interactive-focus-shadow);
+  --ck-split-button-hover-background: var(--admin-color-bg-surface-nested);
+  --ck-split-button-hover-border-color: var(--admin-color-border-soft);
+  --ck-dropdown-panel-border-color: var(--admin-color-border);
+  --ck-balloon-panel-border-color: var(--admin-color-border);
+  --ck-dialog-border: 1px solid var(--admin-color-border);
+  --ck-list-background-color: var(--admin-color-bg-raised);
+  --ck-list-button-hover-background-color: var(--admin-color-primary-soft-hover);
+  --ck-labeled-field-label-background-color: var(--admin-color-bg-raised);
+  --ck-tooltip-text-color: var(--admin-color-white);
+  --ck-editor-editable-blurred-selection-background: var(--admin-color-primary-soft-hover);
+  --ck-widget-blurred-border-color: var(--admin-color-primary-hover);
+  --ck-widget-hover-border-color: var(--admin-color-text);
+  --ck-widget-type-around-button-active-background-color: var(--admin-color-primary);
+  --ck-table-border-none-helper-line-color: var(--admin-color-border);
   --ck-style-panel-button-label-background: var(--admin-color-bg-sunken);
   --ck-style-panel-button-hover-label-background: var(--admin-color-bg-sunken);
   --ck-style-panel-button-hover-border-color: var(--admin-color-primary);
+  --ck-accessibility-help-dialog-code-background-color: var(--admin-color-bg-sunken);
 
+  /*
+   * Content tokens.
+   */
+  --ck-content-font-color: var(--admin-color-text);
+  --ck-content-image-caption-background-color: transparent;
+  --ck-content-image-caption-text-color: var(--admin-color-text-soft);
+  --ck-content-color-table-caption-background: transparent;
+  --ck-content-color-table-caption-text: var(--admin-color-text-soft);
+  --ck-content-code-block-background: var(--admin-color-bg-sunken);
+  --ck-content-code-block-text-color: var(--admin-color-text);
+  --ck-content-code-block-border-color: var(--admin-color-border);
+  --ck-content-inline-code-background-color: var(--admin-color-bg-sunken);
+  --ck-content-horizontal-line-background: var(--admin-color-border);
+  --ck-content-table-border-color: var(--admin-color-border-input);
+  --ck-content-table-cell-border-color: var(--admin-color-border-input);
+  --ck-content-table-header-background: var(--admin-color-bg-header);
+  --ck-content-page-break-label-background: var(--admin-color-bg-raised);
+  --ck-content-page-break-label-text-color: var(--admin-color-text);
+  --ck-content-page-break-label-border-color: var(--admin-color-border);
+  --ck-content-page-break-line-color: var(--admin-color-border-input);
+  --ck-content-todo-list-checkmark-border-color: var(--admin-color-text);
+  --ck-content-todo-list-checkmark-checked-background: var(--admin-color-primary);
+  --ck-content-todo-list-checkmark-checked-border-color: var(--admin-color-primary);
+  --ck-content-todo-list-checkmark-tick-border-color: var(--admin-color-text-on-primary);
+}
+
+.ck {
   .ck-style-grid__button__preview {
-    border-top-left-radius: var(--ck-border-radius);
-    border-top-right-radius: var(--ck-border-radius);
+    border-top-left-radius: var(--ck-border-radius-surface);
+    border-top-right-radius: var(--ck-border-radius-surface);
   }
 
   .ck-style-panel .ck-style-grid .ck-style-grid__button:not(.ck-on) .ck-button__label {
-    border-bottom-right-radius: var(--ck-border-radius);
-    border-bottom-left-radius: var(--ck-border-radius);
-  }
-
-  .ck-dropdown__panel {
-    --ck-color-dropdown-panel-background: var(--admin-color-bg-input);
+    border-bottom-right-radius: var(--ck-border-radius-surface);
+    border-bottom-left-radius: var(--ck-border-radius-surface);
   }
 
   .ck-content blockquote {
@@ -122,8 +166,8 @@
   }
 
   textarea {
-    color: var(--ck-color-text);
-    background: var(--ck-color-base-background);
+    color: var(--ck-color-text-primary);
+    background: var(--ck-color-surface-canvas);
   }
 
   .ck.ck-media-alternative-text-form .ck-button {
@@ -131,28 +175,28 @@
   }
 
   .ck-content .drupal-media > figcaption {
-    color: var(--ck-color-image-caption-text);
-    background: var(--ck-color-image-caption-background);
+    color: var(--ck-content-image-caption-text-color);
+    background: var(--ck-content-image-caption-background-color);
+  }
+
+  a.ck.ck-button.ck-link-toolbar__preview {
+    color: var(--admin-color-link);
+
+    &:hover {
+      color: var(--admin-color-link-hover);
+    }
   }
 
   /**
-   * In v49, CKEditor 5's value for this rule provides backwards compatibility
-   * for setting the background with the --ck-color-panel-background custom
-   * property. Since default_admin overrides --ck-color-panel-background with a
-   * value dependent on light or dark mode, in light mode, tooltips become
-   * invisible with white text on a white background.
+   * Show tooltips on a dark background in both light and dark mode.
    */
-  .ck.ck-balloon-panel {
-    background: var(--ck-balloon-panel-background-color);
+  .ck.ck-balloon-panel.ck-tooltip {
+    background: #121c2b;
   }
 
   .ck.ck.ck-balloon-panel.ck-powered-by-balloon {
     z-index: 2;
     transform: translateY(-0.8125rem);
-  }
-
-  & .ck.ck-dropdown__panel {
-    border: none;
   }
 
   &.ck-sticky-panel .ck-sticky-panel__content.ck-sticky-panel__content_sticky {
@@ -164,7 +208,7 @@
     inset-block-start: 0 !important;
   }
 
-  &.ck-button:not(.ck-disabled):hover {
+  &.ck-button:not(.ck-disabled, .ck-button-action):hover {
     color: var(--admin-color-primary-active);
   }
 }
