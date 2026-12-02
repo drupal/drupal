@@ -3722,12 +3722,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Config/ConfigInstaller.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityStorageInterface\\:\\:updateFromStorageRecord\\(\\) expects Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/ConfigInstaller.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$dependency of method Drupal\\\\Core\\\\Config\\\\ConfigInstaller\\:\\:installOptionalConfig\\(\\) expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -5054,12 +5048,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Datetime/Entity/DateFormat.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\DefaultContent\\\\Command\\\\ContentExportCommand\\:\\:loadEntities\\(\\) should return iterable\\<Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\> but returns array\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/DefaultContent/Command/ContentExportCommand.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$storage of method Drupal\\\\Core\\\\DefaultContent\\\\Command\\\\ContentExportCommand\\:\\:loadEntities\\(\\) expects Drupal\\\\Core\\\\Entity\\\\ContentEntityStorageInterface, Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6024,12 +6012,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Entity/Controller/EntityViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Entity/Controller/VersionHistoryController.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Entity\\\\Display\\\\EntityFormDisplayInterface\\:\\:buildForm\\(\\) has no return type specified\\.$#',
@@ -9896,13 +9878,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Field/Plugin/Field/FieldType/DecimalItem.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function round expects float\\|int, string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$num of function round expects float\\|int, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Field/Plugin/Field/FieldType/DecimalItem.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Field\\\\Plugin\\\\Field\\\\FieldType\\\\DecimalItem\\:\\:\\$value \\(string\\) does not accept float\\.$#',
+	'message' => '#^Property Drupal\\\\Core\\\\Field\\\\Plugin\\\\Field\\\\FieldType\\\\DecimalItem\\:\\:\\$value \\(string\\|null\\) does not accept float\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Field/Plugin/Field/FieldType/DecimalItem.php',
@@ -10948,12 +10930,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Installer\\\\Form\\\\SiteConfigureForm\\:\\:validateForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Installer/Form/SiteConfigureForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$roles \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Installer/Form/SiteConfigureForm.php',
 ];
@@ -14772,7 +14748,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$password of method Drupal\\\\Tests\\\\basic_auth\\\\Functional\\\\BasicAuthTest\\:\\:basicAuthGet\\(\\) expects string, Drupal\\\\Core\\\\Field\\\\FieldItemListInterface given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 10,
+	'count' => 13,
 	'path' => __DIR__ . '/modules/basic_auth/tests/src/Functional/BasicAuthTest.php',
 ];
 $ignoreErrors[] = [
@@ -15124,7 +15100,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block/src/Hook/BlockHooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getWeight\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:getWeight\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/block/src/Plugin/ConfigAction/PlaceBlock.php',
@@ -15136,7 +15112,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block/src/Plugin/ConfigAction/PlaceBlock.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$callback of function uasort expects callable\\(Drupal\\\\Core\\\\Entity\\\\EntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\)\\: int, Closure\\(Drupal\\\\block\\\\BlockInterface, Drupal\\\\block\\\\BlockInterface\\)\\: int\\<\\-1, 1\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$callback of function uasort expects callable\\(Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface, Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\)\\: int, Closure\\(Drupal\\\\block\\\\BlockInterface, Drupal\\\\block\\\\BlockInterface\\)\\: int\\<\\-1, 1\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/block/src/Plugin/ConfigAction/PlaceBlock.php',
@@ -15170,12 +15146,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/block/tests/modules/block_test/src/Plugin/Condition/MissingSchema.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$roles \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/block/tests/src/Functional/BlockCacheTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\block\\\\Functional\\\\BlockHiddenRegionTest\\:\\:\\$adminUser \\(Drupal\\\\user\\\\Entity\\\\User\\|false\\) does not accept Drupal\\\\user\\\\UserInterface\\.$#',
@@ -15292,7 +15262,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block/tests/src/Kernel/BlockConfigSchemaTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getPlugin\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:getPlugin\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/block/tests/src/Kernel/BlockStorageUnitTest.php',
@@ -15310,7 +15280,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block/tests/src/Kernel/BlockValidationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\block\\\\Kernel\\\\BlockViewBuilderTest\\:\\:\\$block \\(Drupal\\\\block\\\\BlockInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
+	'message' => '#^Property Drupal\\\\Tests\\\\block\\\\Kernel\\\\BlockViewBuilderTest\\:\\:\\$block \\(Drupal\\\\block\\\\BlockInterface\\) does not accept Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/block/tests/src/Kernel/BlockViewBuilderTest.php',
@@ -15496,12 +15466,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block_content/src/Routing/RouteSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$changed \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/block_content/tests/modules/block_content_test/src/Hook/BlockContentTestHooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var with type Drupal\\\\Core\\\\Database\\\\Query\\\\ConditionInterface is not subtype of native type null\\.$#',
 	'identifier' => 'varTag.nativeType',
 	'count' => 1,
@@ -15670,7 +15634,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/block_content/tests/src/Functional/Rest/BlockContentXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\block_content\\\\Kernel\\\\BlockContentAccessHandlerTest\\:\\:\\$blockEntity \\(Drupal\\\\block_content\\\\Entity\\\\BlockContent\\) does not accept Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
+	'message' => '#^Property Drupal\\\\Tests\\\\block_content\\\\Kernel\\\\BlockContentAccessHandlerTest\\:\\:\\$blockEntity \\(Drupal\\\\block_content\\\\Entity\\\\BlockContent\\) does not accept Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/block_content/tests/src/Kernel/BlockContentAccessHandlerTest.php',
@@ -16360,12 +16324,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ckeditor5/tests/src/FunctionalJavascript/MediaTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\media\\\\Entity\\\\Media\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ckeditor5/tests/src/FunctionalJavascript/MediaTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Avoid calling Symfony\\\\Component\\\\Yaml\\\\Yaml\\:\\:parse\\(\\) directly\\. Use \\\\Drupal\\\\Component\\\\Serialization\\\\Yaml\\:\\:decode\\(\\) instead, which handles exceptions consistently and applies the correct parse flags\\.$#',
 	'identifier' => 'drupal.symfonyYamlParse',
 	'count' => 1,
@@ -16816,18 +16774,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/comment/src/Entity/Comment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$homepage \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/src/Entity/Comment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/src/Entity/Comment.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\comment\\\\Form\\\\CommentAdminOverview\\:\\:submitForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -17116,14 +17062,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/comment/src/Plugin/views/row/Rss.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\comment\\\\CommentInterface\\:\\:\\$rss_elements \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, array\\<string, array\\<string, string\\>\\|string\\>\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/src/Plugin/views/row/Rss.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\comment\\\\CommentInterface\\:\\:\\$rss_namespaces \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\.$#',
-	'identifier' => 'assign.propertyType',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, Drupal\\\\Core\\\\Field\\\\FieldItemListInterface given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/comment/src/Plugin/views/row/Rss.php',
 ];
@@ -17220,12 +17160,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc type array of property Drupal\\\\Tests\\\\comment\\\\Functional\\\\CommentLinksTest\\:\\:\\$modules is not covariant with PHPDoc type array\\<string\\> of overridden property Drupal\\\\Tests\\\\comment\\\\Functional\\\\CommentTestBase\\:\\:\\$modules\\.$#',
 	'identifier' => 'property.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/tests/src/Functional/CommentLinksTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$comment \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/comment/tests/src/Functional/CommentLinksTest.php',
 ];
@@ -17432,12 +17366,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/comment/tests/src/Functional/Rest/CommentXmlCookieTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\comment\\\\Entity\\\\Comment\\:\\:\\$langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/tests/src/Functional/Views/CommentFieldFilterTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\DataDefinitionInterface\\:\\:getFieldDefinition\\(\\)\\.$#',
@@ -18136,12 +18064,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/src/Access/LatestRevisionCheck.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/Entity/ContentModerationState.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Field\\\\FieldDefinitionInterface\\:\\:setLabel\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -18232,39 +18154,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/src/Entity/Routing/EntityModerationRouteProvider.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$langcode\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$moderation_state\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$workflow\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:addTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
 ];
 $ignoreErrors[] = [
@@ -18330,6 +18222,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:getInitialState\\(\\) invoked with 1 parameter, 0 required\\.$#',
 	'identifier' => 'arguments.count',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$content_moderation_state of static method Drupal\\\\content_moderation\\\\Entity\\\\ContentModerationState\\:\\:updateOrCreateFromEntity\\(\\) expects Drupal\\\\content_moderation\\\\Entity\\\\ContentModerationState, Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/src/EntityOperations.php',
 ];
@@ -18539,12 +18437,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/src/ModerationInformation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/src/ModerationInformation.php',
@@ -18898,30 +18790,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModeratedContentViewTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModeratedContentViewTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModeratedContentViewTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModeratedContentViewTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModeratedContentViewTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -19078,18 +18946,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateStorageSchemaTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateStorageSchemaTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateStorageSchemaTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$info\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -19162,12 +19018,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\content_moderation\\\\Kernel\\\\ContentModerationStateTest\\:\\:createEntity\\(\\) should return Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -19180,52 +19030,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:\\$info \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entity in PHPDoc tag @var does not match assigned variable \\$entity_storage\\.$#',
 	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:setSyncing\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
@@ -19234,27 +19042,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Tests\\\\content_moderation\\\\Kernel\\\\ContentModerationSyncingTest\\:\\:getAllRevisionNames\\(\\) expects Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRevPub, Drupal\\\\block_content\\\\Entity\\\\BlockContent\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Tests\\\\content_moderation\\\\Kernel\\\\ContentModerationSyncingTest\\:\\:getAllRevisionNames\\(\\) expects Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRevPub, Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRevPub\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRevPub\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 5,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationSyncingTest.php',
 ];
 $ignoreErrors[] = [
@@ -19264,52 +19054,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationWorkflowConfigTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/DefaultRevisionStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/DefaultRevisionStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:isPublished\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/DefaultRevisionStateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/DefaultRevisionStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTitle\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:isPublished\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:setTitle\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityOperationsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
@@ -19321,12 +19069,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 8,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityStateChangeValidationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/EntityStateChangeValidationTest.php',
 ];
 $ignoreErrors[] = [
@@ -19354,37 +19096,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationInformationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRevPub\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestRev\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestRev\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationInformationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\FieldableEntityInterface\\:\\:\\$moderation_state\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$moderation_state\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
@@ -19396,63 +19108,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:isPublished\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method count\\(\\) on null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ModerationStateFieldItemListTest.php',
 ];
 $ignoreErrors[] = [
@@ -19498,32 +19156,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateFilterTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateFilterTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateFilterTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateSortTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateSortTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ViewsModerationStateSortTest.php',
 ];
@@ -19628,12 +19262,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Unit/ModerationInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:\\$moderation_state \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept stdClass\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Unit/StateTransitionValidationTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function content_translation_enable_widget\\(\\) has no return type specified\\.$#',
@@ -19822,44 +19450,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_translation/src/ContentTranslationPermissions.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslationLanguages\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\content_translation\\\\Controller\\\\ContentTranslationController\\:\\:prepareTranslation\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\content_translation\\\\Controller\\\\ContentTranslationController\\:\\:prepareTranslation\\(\\) expects Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface, Drupal\\\\Core\\\\Entity\\\\RevisionableInterface given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
 ];
@@ -19868,12 +19460,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/src/Controller/ContentTranslationController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\content_translation\\\\FieldTranslationSynchronizer\\:\\:getOriginalEntity\\(\\) should return Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/FieldTranslationSynchronizer.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\content_translation\\\\FieldTranslationSynchronizer\\:\\:synchronizeFields\\(\\) has no return type specified\\.$#',
@@ -19920,12 +19506,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\content_translation\\\\Plugin\\\\Validation\\\\Constraint\\\\ContentTranslationSynchronizedFieldsConstraintValidator\\:\\:create\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/src/Plugin/Validation/Constraint/ContentTranslationSynchronizedFieldsConstraintValidator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\content_translation\\\\Plugin\\\\Validation\\\\Constraint\\\\ContentTranslationSynchronizedFieldsConstraintValidator\\:\\:getOriginalEntity\\(\\) should return Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/src/Plugin/Validation/Constraint/ContentTranslationSynchronizedFieldsConstraintValidator.php',
 ];
@@ -19978,12 +19558,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationMetadataFieldsTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationNewTranslationWithExistingRevisionsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -20000,12 +19574,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationOperationsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationPendingRevisionTestBase\\:\\:getEditUrl\\(\\) expects Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationOutdatedRevisionTranslationTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationPendingRevisionTestBase\\:\\:enableContentModeration\\(\\) has no return type specified\\.$#',
@@ -20042,24 +19610,6 @@ $ignoreErrors[] = [
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationPendingRevisionTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getRevisionId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationRevisionTranslationDeletionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationRevisionTranslationDeletionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Tests\\\\content_translation\\\\Functional\\\\ContentTranslationPendingRevisionTestBase\\:\\:loadRevisionTranslation\\(\\) expects Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 9,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/ContentTranslationRevisionTranslationDeletionTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:addTranslation\\(\\)\\.$#',
@@ -20282,12 +19832,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_translation/tests/src/Functional/Views/TranslationLinkTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:\\$langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_translation/tests/src/Kernel/ContentTranslationFieldSyncRevisionTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\<Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\>\\:\\:\\$target_id \\(string\\) does not accept int\\.$#',
@@ -20599,12 +20143,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\TypedDataInterface\\:\\:getDateTime\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/datetime/tests/src/Kernel/DateTimeItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_datetime \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/datetime/tests/src/Kernel/DateTimeItemTest.php',
 ];
 $ignoreErrors[] = [
@@ -21004,12 +20542,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/editor/src/Plugin/Filter/EditorFileReference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$editor_test_updating \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept true\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/editor/tests/modules/editor_test/src/Hook/EditorTestHooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method GuzzleHttp\\\\ClientInterface\\:\\:post\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -21370,7 +20902,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/src/FieldStorageConfigStorage.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\field\\\\FieldUninstallValidator\\:\\:getFieldStoragesByModule\\(\\) should return array\\<Drupal\\\\field\\\\FieldStorageConfigInterface\\> but returns array\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>\\.$#',
+	'message' => '#^Method Drupal\\\\field\\\\FieldUninstallValidator\\:\\:getFieldStoragesByModule\\(\\) should return array\\<Drupal\\\\field\\\\FieldStorageConfigInterface\\> but returns array\\<string, Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/src/FieldUninstallValidator.php',
@@ -21544,18 +21076,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Functional/FieldImportDeleteUninstallUiTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_date \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\<1, max\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/FieldImportDeleteUninstallUiTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_test_field \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/FieldImportDeleteUninstallUiTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -21565,12 +21085,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$field_no_edit_access\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/FormTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$field_no_edit_access\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/src/Functional/FormTest.php',
 ];
 $ignoreErrors[] = [
@@ -21808,12 +21322,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Functional/TranslationWebTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Functional/TranslationWebTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\field\\\\Functional\\\\Views\\\\FieldTestBase\\:\\:setUpFieldStorages\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -21834,12 +21342,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Boolean/BooleanItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_boolean \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Boolean/BooleanItemTest.php',
 ];
@@ -21894,12 +21396,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Email/EmailItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_email \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Email/EmailItemTest.php',
 ];
@@ -22009,12 +21505,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\views\\\\ResultRow\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 5,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/EntityReference/Views/EntityReferenceRelationshipTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMul\\:\\:\\$field_data_test_unlimited \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, array\\<string, int\\|string\\|null\\>\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/EntityReference/Views/EntityReferenceRelationshipTest.php',
 ];
 $ignoreErrors[] = [
@@ -22258,18 +21748,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/FieldImportDeleteUninstallTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_int \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/FieldImportDeleteUninstallTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_test \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/FieldImportDeleteUninstallTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -22360,24 +21838,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Number/NumberItemTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_decimal \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Number/NumberItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_float \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept float\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Number/NumberItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_integer \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\<0, 10\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Number/NumberItemTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Drupal\\\\Core\\\\Field\\\\FieldItemListInterface does not accept int\\<1, 99\\>\\.$#',
 	'identifier' => 'offsetAssign.valueType',
 	'count' => 2,
@@ -22390,20 +21850,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Plugin/Validation/Constraint/NoFieldItemsExistWithHigherCardinalityTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_test \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\<1, 10\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/TestItemTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Timestamp/TimestampItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_timestamp \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/src/Kernel/Timestamp/TimestampItemTest.php',
 ];
@@ -23344,34 +22792,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/file/src/FileReferenceResolver.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\file\\\\FileReferenceResolver\\:\\:getReferencingRevision\\(\\) should return Drupal\\\\Core\\\\Entity\\\\FieldableEntityInterface\\|null but returns Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/FileReferenceResolver.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file\\\\FileReferenceResolver\\:\\:loadEntityFromUsage\\(\\) should return Drupal\\\\Core\\\\Entity\\\\FieldableEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/file/src/FileReferenceResolver.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\file\\\\FileReferenceResolver\\:\\:loadEntityFromUsage\\(\\) should return Drupal\\\\Core\\\\Entity\\\\FieldableEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/FileReferenceResolver.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\file\\\\FileInterface\\:\\:\\$fid \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\|string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/FileRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\file\\\\FileInterface\\:\\:\\$uuid \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/FileRepository.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file\\\\FileServiceProvider\\:\\:alter\\(\\) has no return type specified\\.$#',
@@ -23794,12 +23218,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/file/src/Upload/FileUploadHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\file\\\\Entity\\\\File\\:\\:\\$fid \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\|string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/Upload/FileUploadHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getDirectoryPath\\(\\) on Drupal\\\\Core\\\\StreamWrapper\\\\StreamWrapperInterface\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 3,
@@ -24150,19 +23568,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getFileUri\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/file/tests/src/Kernel/FileItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$entity on array\\<string, Drupal\\\\file\\\\Entity\\\\File\\>\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/tests/src/Kernel/FileItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$file_test \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<string, Drupal\\\\file\\\\Entity\\\\File\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
+	'count' => 4,
 	'path' => __DIR__ . '/modules/file/tests/src/Kernel/FileItemTest.php',
 ];
 $ignoreErrors[] = [
@@ -24532,7 +23938,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/filter/src/FilterUninstallValidator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\filter\\\\FilterUninstallValidator\\:\\:getEnabledFilterFormats\\(\\) should return array\\<Drupal\\\\filter\\\\FilterFormatInterface\\> but returns array\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>\\.$#',
+	'message' => '#^Method Drupal\\\\filter\\\\FilterUninstallValidator\\:\\:getEnabledFilterFormats\\(\\) should return array\\<Drupal\\\\filter\\\\FilterFormatInterface\\> but returns array\\<string, Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/filter/src/FilterUninstallValidator.php',
@@ -25168,12 +24574,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/image/src/Plugin/Field/FieldFormatter/ImageFormatter.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\file\\\\Entity\\\\File\\:\\:\\$_referringItem \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept Drupal\\\\Core\\\\Field\\\\Plugin\\\\Field\\\\FieldType\\\\EntityReferenceItem\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/src/Plugin/Field/FieldFormatter/ImageFormatterBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var with type Drupal\\\\Core\\\\Field\\\\EntityReferenceFieldItemListInterface is not subtype of native type Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\.$#',
 	'identifier' => 'varTag.nativeType',
 	'count' => 1,
@@ -25558,25 +24958,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/image/tests/src/Kernel/ImageItemTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$height on null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/tests/src/Kernel/ImageItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$target_id on null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/tests/src/Kernel/ImageItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$width on null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/image/tests/src/Kernel/ImageItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$image_test \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
+	'message' => '#^Property Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\<Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\>\\:\\:\\$target_id \\(string\\) does not accept int\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/image/tests/src/Kernel/ImageItemTest.php',
@@ -26686,12 +26068,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/JsonApiFunctionalTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$field_link \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<string, string\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/JsonApiFunctionalTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:get\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
@@ -27102,18 +26478,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/UserTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/UserTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:isPublished\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/UserTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:uuid\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 7,
@@ -27134,12 +26498,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Tests\\\\jsonapi\\\\Functional\\\\ResourceTestBase\\:\\:normalize\\(\\) expects Drupal\\\\Core\\\\Entity\\\\EntityInterface, Drupal\\\\Core\\\\Session\\\\AccountInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/UserTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\Entity\\\\User\\:\\:\\$passRaw \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/UserTest.php',
 ];
@@ -28818,12 +28176,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/layout_builder/src/Plugin/Block/InlineBlock.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\layout_builder\\\\Plugin\\\\Block\\\\InlineBlock\\:\\:\\$blockContent \\(Drupal\\\\block_content\\\\BlockContentInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/Plugin/Block/InlineBlock.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\layout_builder\\\\SectionListInterface\\:\\:setSection\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -29214,12 +28566,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/layout_builder/tests/src/FunctionalJavascript/ContentPreviewToggleTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$field_date \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/tests/src/FunctionalJavascript/FieldBlockTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\layout_builder\\\\FunctionalJavascript\\\\InlineBlockPrivateFilesTest\\:\\:attachFileField\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -29320,12 +28666,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/layout_builder/tests/src/FunctionalJavascript/LayoutBuilderDisableInteractionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityStorageInterface\\:\\:updateFromStorageRecord\\(\\) expects Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/tests/src/FunctionalJavascript/LayoutBuilderNestedFormUiTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Behat\\\\Mink\\\\Driver\\\\DriverInterface\\:\\:getWebDriverSession\\(\\)\\.$#',
@@ -31654,18 +30994,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/media/tests/src/Functional/MediaFunctionalTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getName\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/media/tests/src/Functional/MediaRevisionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\media\\\\MediaInterface\\:\\:\\$revision_log \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/media/tests/src/Functional/MediaRevisionTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\media\\\\Functional\\\\MediaTranslationUITest\\:\\:getNewEntityValues\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -32196,7 +31524,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/media_library/src/Hook/MediaLibraryHooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:filters\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:filters\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/media_library/src/MediaLibraryEditorOpener.php',
@@ -32538,12 +31866,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/media_library/tests/src/Kernel/MediaLibraryWidgetTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestRev\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/media_library/tests/src/Kernel/MediaLibraryWidgetTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:getUrl\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -32724,13 +32046,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/menu_link_content/tests/src/Functional/Rest/MenuLinkContentXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTitle\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getTitle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/menu_link_content/tests/src/Kernel/MenuLinksTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getUrlObject\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getUrlObject\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/menu_link_content/tests/src/Kernel/MenuLinksTest.php',
@@ -33930,18 +33252,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateDumpAlterInterface.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:addTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateEntityContentBaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslationLanguages\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateEntityContentBaseTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$entity_id of method Drupal\\\\Tests\\\\migrate\\\\Kernel\\\\MigrateEntityContentBaseTest\\:\\:validateStub\\(\\) expects string, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -33964,24 +33274,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateEventsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$title\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateExternalTranslatedTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateExternalTranslatedTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateExternalTranslatedTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\migrate\\\\Plugin\\\\MigrationInterface\\:\\:checkRequirements\\(\\)\\.$#',
@@ -34102,12 +33394,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/Plugin/EntityRevisionTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Traversable\\:\\:fetchAllAssoc\\(\\)\\.$#',
@@ -35058,12 +34344,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/src/Form/NodeRevisionRevertForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$revision_log \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/src/Form/NodeRevisionRevertForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
@@ -35586,14 +34866,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/src/Plugin/views/row/Rss.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$rss_elements \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, array\\<string, array\\<string, string\\>\\|Drupal\\\\Component\\\\Render\\\\MarkupInterface\\|string\\>\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/src/Plugin/views/row/Rss.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$rss_namespaces \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\.$#',
-	'identifier' => 'assign.propertyType',
+	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, Drupal\\\\Core\\\\Field\\\\FieldItemListInterface given\\.$#',
+	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/src/Plugin/views/row/Rss.php',
 ];
@@ -35636,12 +34910,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Drupal\\\\Core\\\\Field\\\\FieldItemListInterface does not accept string\\.$#',
 	'identifier' => 'offsetAssign.valueType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/modules/node_test/src/Hook/NodeTestHooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$changed \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/modules/node_test/src/Hook/NodeTestHooks.php',
 ];
@@ -35700,12 +34968,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeAccessLanguageFallbackTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$status \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeAccessLanguageFallbackTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\node\\\\Functional\\\\NodeAccessPagerTest\\:\\:\\$webUser \\(Drupal\\\\user\\\\Entity\\\\User\\) does not accept Drupal\\\\user\\\\UserInterface\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -35722,12 +34984,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeCreationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeEditFormTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
@@ -35748,75 +35004,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRSSContentTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:setRevisionCreationTime\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsAllTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$body \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<string, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsAllTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$revision_log \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsAllTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsAllTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$body\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$isDefaultRevision\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getAccountName\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:setRevisionCreationTime\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$revision_log \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$revision_log \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 5,
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsTest.php',
 ];
 $ignoreErrors[] = [
@@ -35836,24 +35026,6 @@ $ignoreErrors[] = [
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsUiTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$body \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<string, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsUiTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeRevisionsUiTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeSaveTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\node\\\\Functional\\\\NodeTitleTest\\:\\:assertBreadcrumb\\(\\) has no return type specified\\.$#',
@@ -35916,12 +35088,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setTranslatable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -35936,12 +35102,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$node of method Drupal\\\\Tests\\\\node\\\\Functional\\\\NodeTranslationUITest\\:\\:doTestAlternateHreflangLinks\\(\\) expects Drupal\\\\node\\\\Entity\\\\Node, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/src/Functional/NodeTranslationUITest.php',
 ];
@@ -36142,12 +35302,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/node/tests/src/Kernel/NodeAccessRecordsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/node/tests/src/Kernel/NodeOwnerTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$expected of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertSame\\(\\) contains unresolvable type\\.$#',
@@ -39192,7 +38346,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/src/Form/DateFormatEditForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getPattern\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:getPattern\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/src/Form/DateFormatFormBase.php',
@@ -42044,45 +41198,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityFormTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
+	'identifier' => 'property.notFound',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$revision_id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$translatable_test_field\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$revision_id\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$translatable_test_field\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
 ];
 $ignoreErrors[] = [
@@ -42094,7 +41218,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
 ];
 $ignoreErrors[] = [
@@ -42104,19 +41228,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setNewRevision\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityRevisionsTest.php',
@@ -42136,12 +41248,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setNewRevision\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityViewControllerTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_test_text \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Entity/EntityViewControllerTest.php',
 ];
@@ -42410,12 +41516,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Session/SessionTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Session/SessionTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$pass_raw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -42432,12 +41532,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/System/AdminTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$path \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/System/HtaccessTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Drupal\\\\Core\\\\Field\\\\FieldItemListInterface does not accept string\\.$#',
@@ -42489,12 +41583,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\system\\\\Functional\\\\Theme\\\\EntityFilteringThemeTest\\:\\:\\$user \\(Drupal\\\\user\\\\Entity\\\\User\\) does not accept Drupal\\\\user\\\\UserInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/src/Functional/Theme/EntityFilteringThemeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/src/Functional/Theme/EntityFilteringThemeTest.php',
@@ -43784,12 +42872,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/taxonomy/tests/src/Functional/TermTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Functional/TermTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -43820,19 +42902,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/PendingRevisionTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\|string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TaxonomyQueryAlterTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Drupal\\\\Core\\\\Field\\\\FieldItemListInterface does not accept Drupal\\\\block_content\\\\Entity\\\\BlockContent\\.$#',
+	'message' => '#^Drupal\\\\Core\\\\Field\\\\FieldItemListInterface does not accept Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\.$#',
 	'identifier' => 'offsetAssign.valueType',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyValidationTest.php',
@@ -43842,36 +42912,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAssign.valueType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyValidationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyValidationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept Drupal\\\\block_content\\\\Entity\\\\BlockContent\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyValidationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$weight \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermHierarchyValidationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermKernelTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$weight \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/TermKernelTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\taxonomy\\\\Kernel\\\\TermTranslationFieldViewTest\\:\\:enableTranslation\\(\\) has no return type specified\\.$#',
@@ -44004,12 +43044,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/Views/TermTranslationViewsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\taxonomy\\\\TermInterface\\:\\:\\$parent \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/taxonomy/tests/src/Kernel/VocabularyCrudTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$format\\.$#',
@@ -44450,18 +43484,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/src/AccountForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$preferred_admin_langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/AccountForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$preferred_langcode \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/AccountForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Direct injection of entity storage via \\$roleStorage is not recommended\\. Inject Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface and call getStorage\\(\\) at the call\\-site instead\\.$#',
 	'identifier' => 'drupal.entityStorageDirectInjection',
 	'count' => 1,
@@ -44472,12 +43494,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/src/Authentication/Provider/Cookie.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\Entity\\\\User\\:\\:\\$_skipProtectedUserFieldConstraint \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept true\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/ContextProvider/CurrentUserContext.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
@@ -45603,12 +44619,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/tests/modules/user_language_test/src/Form/UserLanguageTestForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$sessionId \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/Command/LoginCommandTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Session\\\\AccountInterface\\:\\:\\$passRaw\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -45729,12 +44739,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/Rest/UserXmlCookieTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$created \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminListingTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserAdminTest\\:\\:assertMailPattern\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -45747,40 +44751,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$mail \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserAdminTest\\:\\:getLinkSelectorForUser\\(\\) through static\\:\\:\\.$#',
 	'identifier' => 'staticClassAccess.privateMethod',
 	'count' => 9,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserCancelTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:isPublished\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserCancelTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$mail \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserCancelTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserCreateTest\\:\\:assertMailPattern\\(\\) has no return type specified\\.$#',
@@ -45793,24 +44767,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserCreateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$mail \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserEditTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$passRaw \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserEditTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserEditedOwnAccountTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between Drupal\\\\Core\\\\Field\\\\FieldItemListInterface and \'incorrect\' results in an error\\.$#',
@@ -45839,7 +44795,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$pass of method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserLoginHttpTest\\:\\:loginRequest\\(\\) expects string, Drupal\\\\Core\\\\Field\\\\FieldItemListInterface given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 9,
+	'count' => 12,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserLoginHttpTest.php',
 ];
 $ignoreErrors[] = [
@@ -45911,18 +44867,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserPasswordResetTest\\:\\:assertMailString\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserPasswordResetTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$login \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserPasswordResetTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$passRaw \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserPasswordResetTest.php',
 ];
@@ -46053,12 +44997,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/tests/src/FunctionalJavascript/UserPasswordResetTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\UserInterface\\:\\:\\$login \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/FunctionalJavascript/UserPasswordResetTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Condition\\\\ConditionInterface\\:\\:setConfig\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 7,
@@ -46113,12 +45051,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/tests/src/Kernel/UserMailNotifyTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\Entity\\\\User\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Kernel/UserSaveStatusTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$target_id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -46171,12 +45103,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to deprecated method validate\\(\\) of class Drupal\\\\user\\\\Plugin\\\\Validation\\\\Constraint\\\\ProtectedUserFieldConstraintValidator\\:
 since Symfony 8\\.1, use "validateInContext\\(\\)" instead$#',
 	'identifier' => 'method.deprecated',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Unit/Plugin/Validation/Constraint/ProtectedUserFieldConstraintValidatorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\Entity\\\\User\\:\\:\\$_skipProtectedUserFieldConstraint \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept true\\.$#',
-	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/tests/src/Unit/Plugin/Validation/Constraint/ProtectedUserFieldConstraintValidatorTest.php',
 ];
@@ -54691,18 +53617,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Entity/LatestRevisionFilterTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Entity/LatestTranslationAffectedRevisionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Entity/LatestTranslationAffectedRevisionTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getReferenceableEntities\\(\\) on object\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -55297,12 +54211,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/QueryGroupByTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMul\\:\\:\\$field_test \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept array\\<int, int\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Kernel/QueryGroupByTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
@@ -55339,13 +54247,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/ViewExecutableTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\block\\\\Entity\\\\Block\\:\\:addDisplay\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:addDisplay\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 6,
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/ViewStorageTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\block\\\\Entity\\\\Block\\:\\:getExecutable\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:getExecutable\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/ViewStorageTest.php',
@@ -58135,24 +57043,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$body \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\Entity\\\\Node\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\node\\\\NodeInterface\\:\\:\\$title \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceIntegrationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -58713,12 +57603,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/DefaultContent/ContentImportTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/ContentEntityFormCorrectUserInputMappingOnFieldDeltaElementsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setRequired\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -58755,6 +57639,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionDeleteFormTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionDeleteFormTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\entity_test\\\\Entity\\\\EntityTestRev\\:\\:setPublished\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -58785,10 +57675,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionRevertFormTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionVersionHistoryTranslatableTest.php',
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 2,
+	'path' => __DIR__ . '/tests/Drupal/FunctionalTests/Entity/RevisionRevertFormTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$options of method Drupal\\\\Core\\\\File\\\\FileSystem\\:\\:prepareDirectory\\(\\) expects int, false given\\.$#',
@@ -59439,6 +58329,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigDiffTest.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:\\$_loadStamp\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 4,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityStaticCacheTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:\\$label\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityStaticCacheTest.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$_loadStamp\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 6,
@@ -59448,18 +58350,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$label\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityStaticCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\block\\\\Entity\\\\Block\\:\\:\\$_loadStamp\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityStaticCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\block\\\\Entity\\\\Block\\:\\:\\$label\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityStaticCacheTest.php',
 ];
 $ignoreErrors[] = [
@@ -59489,19 +58379,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface\\:\\:\\$style\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityUnitTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$style\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityUnitTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Config/ConfigEntityUnitTest.php',
 ];
 $ignoreErrors[] = [
@@ -60021,43 +58899,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ConfigEntityQueryTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getRevisionId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 12,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:isDefaultRevision\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setNewRevision\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:getName\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getName\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php',
@@ -60081,22 +58923,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCloneTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Core\\\\Entity\\\\RevisionableStorageInterface\\:\\:createRevision\\(\\) contains unresolvable type\\.$#',
+	'message' => '#^Parameter \\#1 \\$expected of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertSame\\(\\) contains unresolvable type\\.$#',
 	'identifier' => 'argument.unresolvableType',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCloneTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:addTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityFieldMethodInvocationOrderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 8,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityFieldMethodInvocationOrderTest.php',
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityCloneTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\Core\\\\Entity\\\\ContentEntityFieldMethodInvocationOrderTest\\:\\:\\$entityTestFieldMethodsStorage \\(Drupal\\\\Core\\\\Entity\\\\ContentEntityStorageInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\.$#',
@@ -60109,18 +58939,6 @@ $ignoreErrors[] = [
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityFieldMethodInvocationOrderTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:hasTranslationChanges\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityHasChangesTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/ContentEntityHasChangesTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$description\\.$#',
@@ -60183,18 +59001,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityApiTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRev\\:\\:\\$id \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityApiTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRev\\:\\:\\$revision_id \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept int\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityApiTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$name\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 18,
@@ -60229,24 +59035,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityCrudHookTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\user\\\\Entity\\\\User\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityCrudHookTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:hasTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDecoupledTranslationRevisionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:set\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDecoupledTranslationRevisionsTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\Core\\\\Entity\\\\EntityDecoupledTranslationRevisionsTest\\:\\:\\$storage \\(Drupal\\\\Core\\\\Entity\\\\ContentEntityStorageInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\.$#',
@@ -60321,31 +59109,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateProviderTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$new_base_field \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateProviderTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entity in PHPDoc tag @var does not exist\\.$#',
 	'identifier' => 'varTag.variableNotFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateProviderTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDuplicateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\Core\\\\Entity\\\\EntityDuplicateTest\\:\\:\\$entityTestRevStorage \\(Drupal\\\\Core\\\\Entity\\\\ContentEntityStorageInterface\\) does not accept Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDuplicateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestRev\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDuplicateTest.php',
@@ -60411,12 +59181,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityFieldTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$field_test_text\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityFieldTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 10,
@@ -60450,12 +59214,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getIterator\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityFieldTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:get\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityFieldTest.php',
 ];
 $ignoreErrors[] = [
@@ -60544,12 +59302,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\Core\\\\Entity\\\\EntityQueryTest\\:\\:\\$queryResults \\(array\\<int, string\\>\\) does not accept Drupal\\\\Core\\\\Entity\\\\Query\\\\QueryInterface\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityQueryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTestMulRev\\:\\:\\$name \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityQueryTest.php',
@@ -60645,12 +59397,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:\\$name\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionTranslationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getRevisionId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 4,
@@ -60678,12 +59424,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setNewRevision\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionTranslationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getTranslation\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionTranslationTest.php',
 ];
 $ignoreErrors[] = [
@@ -61083,16 +59823,40 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/FieldableEntityDefinitionUpdateTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:setName\\(\\)\\.$#',
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:setName\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionViewTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\block_content\\\\Entity\\\\BlockContent\\:\\:\\$foo \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
+	'message' => '#^Variable \\$date might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionViewTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getRevisionCreationTime\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getRevisionLogMessage\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getRevisionUser\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface\\:\\:getRevisionUserId\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setNewRevision\\(\\)\\.$#',
@@ -61114,30 +59878,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setRevisionUserId\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionCreationTime\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionLogMessage\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionUser\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\RevisionableInterface\\:\\:getRevisionUserId\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/RevisionableContentEntityBaseTest.php',
@@ -61197,21 +59937,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Extension/ModuleHandlerTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method access\\(\\) on string\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldAccessTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^PHPDoc type array of property Drupal\\\\KernelTests\\\\Core\\\\Field\\\\FieldAccessTest\\:\\:\\$modules is not covariant with PHPDoc type array\\<string\\> of overridden property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$modules\\.$#',
 	'identifier' => 'property.phpDocType',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldAccessTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$field_test_text \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldAccessTest.php',
 ];
 $ignoreErrors[] = [
@@ -61237,36 +59965,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldStorageCreateCheckTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$pre_hashed on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldType/PasswordItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldType/PasswordItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$value on string\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 10,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldType/PasswordItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$test_field \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldType/PasswordItemTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\entity_test\\\\Entity\\\\EntityTest\\:\\:\\$test_field \\(Drupal\\\\Core\\\\Field\\\\FieldItemListInterface\\) does not accept string\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 11,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Field/FieldType/PasswordItemTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getDirectoryPath\\(\\) on Drupal\\\\Core\\\\StreamWrapper\\\\StreamWrapperInterface\\|false\\.$#',
