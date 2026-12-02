@@ -482,69 +482,6 @@ class SandboxManagerBaseTest extends PackageManagerKernelTestBase {
   }
 
   /**
-   * Tests that the sandbox directory is deleted on config change.
-   *
-   * When 'include_unknown_files_in_project_root' is changed to FALSE, the
-   * sandbox directory should be deleted directly to ensure unknown files
-   * from a previous sync are not retained.
-   *
-   * @see \Drupal\package_manager\EventSubscriber\LongLivedSandboxSubscriber
-   */
-  public function testConfigChangeDeletesSandbox(): void {
-    $stage = $this->createStage();
-    $stage->create();
-    $dir = $stage->getSandboxDirectory();
-    $this->assertDirectoryExists($dir);
-    $stage->destroy();
-    $this->assertDirectoryExists($dir);
-
-    // First enable the setting, then disable it to trigger the subscriber.
-    $config = $this->config('package_manager.settings');
-    $config->set('include_unknown_files_in_project_root', TRUE)->save();
-    // Directory should still exist after enabling.
-    $this->assertDirectoryExists($dir);
-
-    // Disabling should delete the sandbox directory immediately.
-    $config->set('include_unknown_files_in_project_root', FALSE)->save();
-    $this->assertDirectoryDoesNotExist($dir);
-
-    // The create event timestamp should also be cleared.
-    $this->assertNull(
-      $this->container->get('state')->get(LongLivedSandboxSubscriber::STATE_KEY)
-    );
-  }
-
-  /**
-   * Tests that config change does not trigger deletion while stage is active.
-   *
-   * If a stage is in use (locked), the sandbox should not be deleted even if
-   * the config setting changes.
-   *
-   * @see \Drupal\package_manager\EventSubscriber\LongLivedSandboxSubscriber
-   */
-  public function testConfigChangeDoesNotDeleteWhileStageIsActive(): void {
-    $stage = $this->createStage();
-    $stage->create();
-    $dir = $stage->getSandboxDirectory();
-
-    // Set up a listener that changes the config setting during pre-apply,
-    // while the stage is active. This verifies the LongLivedSandboxSubscriber
-    // respects the isAvailable check.
-    $config = $this->config('package_manager.settings');
-    $config->set('include_unknown_files_in_project_root', TRUE)->save();
-
-    $this->addEventTestListener(function () use ($config): void {
-      $config->set('include_unknown_files_in_project_root', FALSE)->save();
-    });
-
-    $stage->require(['ext-json:*']);
-    $stage->apply();
-
-    // The sandbox directory should still exist because the stage was active.
-    $this->assertDirectoryExists($dir);
-  }
-
-  /**
    * Tests that cron does not delete the sandbox while the stage is active.
    *
    * If the stage is locked (not available), cron should not delete the sandbox
@@ -569,30 +506,6 @@ class SandboxManagerBaseTest extends PackageManagerKernelTestBase {
     // The sandbox directory should still exist because the stage is locked.
     $this->assertDirectoryExists($dir);
     $stage->destroy();
-  }
-
-  /**
-   * Tests that config change is a no-op when no sandbox directory exists.
-   *
-   * When 'include_unknown_files_in_project_root' is changed to FALSE but no
-   * sandbox directory exists on disk, the subscriber should do nothing.
-   *
-   * @see \Drupal\package_manager\EventSubscriber\LongLivedSandboxSubscriber
-   */
-  public function testConfigChangeNoOpWithoutSandboxDirectory(): void {
-    $stage = $this->createStage();
-    $dir = $stage->getSandboxDirectory();
-
-    // Verify no sandbox directory exists on disk.
-    $this->assertDirectoryDoesNotExist($dir);
-
-    // Changing the config setting should not cause any errors.
-    $config = $this->config('package_manager.settings');
-    $config->set('include_unknown_files_in_project_root', TRUE)->save();
-    $config->set('include_unknown_files_in_project_root', FALSE)->save();
-
-    // Still no directory and no errors.
-    $this->assertDirectoryDoesNotExist($dir);
   }
 
 }

@@ -214,26 +214,11 @@
  *   package) in the active directory after a stage directory has been created,
  *   Package Manager will refuse to make any further changes to the stage
  *   directory or apply the staged changes to the active directory.
- * - Composer plugins are able to perform arbitrary file system operations, and
- *   hence could perform actions that make it impossible for Package Manager to
- *   guarantee the Drupal site will continue to work correctly. For that reason,
- *   Package Manager will refuse to make any further changes if untrusted
- *   Composer plugins are installed or staged. If you know what you are doing,
- *   it is possible to trust additional Composer plugins by modifying
- *   package_manager.settings's "additional_trusted_composer_plugins" setting.
  * - The Drupal site must not have any pending database updates (i.e.,
  *   update.php needs to be run).
  * - Composer must use HTTPS to download packages and metadata (i.e., Composer's
  *   secure-http configuration option must be enabled). This is the default
  *   behavior.
- *
- * Package Manager also assumes certain things that it does not explicitly
- * enforce or check:
- *
- * - Only Composer operations should be performed on the stage directory. If
- *   other file operations were performed, any newly created files might not
- *   be copied back to the active site because of
- *   \Drupal\package_manager\PathExcluder\UnknownPathExcluder.
  *
  * Event subscribers which enforce these and other constraints are referred to
  * as validators.

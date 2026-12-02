@@ -54,9 +54,7 @@ services:
     calls:
       - [setLogger, ['@logger.channel.package_manager_change_log']]
   Drupal\package_manager\EventSubscriber\DirectWriteSubscriber: {}
-  Drupal\package_manager\EventSubscriber\LongLivedSandboxSubscriber:
-    arguments:
-      $container: '@service_container'
+  Drupal\package_manager\EventSubscriber\LongLivedSandboxSubscriber: {}
   Drupal\package_manager\ComposerInspector: {}
 
   # Validators.
@@ -86,7 +84,6 @@ services:
       $wrappers: [public, private, assets]
   Drupal\package_manager\PathExcluder\SqliteDatabaseExcluder: {}
   Drupal\package_manager\PathExcluder\GitExcluder: {}
-  Drupal\package_manager\PathExcluder\UnknownPathExcluder: {}
   Drupal\package_manager\PathExcluder\SiteConfigurationExcluder:
     arguments:
       $sitePath: '%site.path%'
@@ -95,7 +92,6 @@ services:
     arguments:
       $eventDispatcher: '@event_dispatcher'
   Drupal\package_manager\Validator\RsyncValidator: {}
-  Drupal\package_manager\Validator\ComposerPluginsValidator: {}
   Drupal\package_manager\Validator\ComposerPatchesValidator: {}
   Drupal\package_manager\Validator\BaseRequirementsFulfilledValidator: {}
   Drupal\package_manager\Validator\SupportedReleaseValidator: {}
