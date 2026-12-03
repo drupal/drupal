@@ -14,7 +14,7 @@
 {% set drupal_values = 'https://www.drupal.org/about/values-and-principles' %}
 {% set drupal_cms = 'https://drupal.org/drupal-cms' %}
 {% set drupal_user_guide = 'https://www.drupal.org/docs/user_guide/en/index.html' %}
-{% set drupal_themes = 'https://www.drupal.org/project/project_theme' %}
+{% set drupal_layout_tools = 'https://www.drupal.org/docs/extending-drupal/choosing-a-modern-layout-tool-and-component-system' %}
 {% set add_content_type = path('node.type_add') %}
 {% set set_front_page = path('system.site_information_settings') %}
 {% set uninstall_modules = path('system.modules_uninstall') %}
@@ -41,7 +41,7 @@
         <h3>{% trans %}Get started with the site you installed{% endtrans %}</h3>
         <ol>
           <li>{% trans %}<a href="{{ add_content_type }}">Build your content model</a> and start creating content.{% endtrans %}</li>
-          <li>{% trans %}<a href="{{ drupal_themes }}">Pick a modern layout tool and component system</a> to shape the look of your site.{% endtrans %}</li>
+          <li>{% trans %}<a href="{{ drupal_layout_tools }}">Pick a modern layout tool and component system</a> to shape the look of your site.{% endtrans %}</li>
           <li>{% trans %}<a href="{{ drupal_extend }}">Extend Drupal</a> with modules for SEO, media management, and the integrations your project needs.{% endtrans %}</li>
 
         </ol>
