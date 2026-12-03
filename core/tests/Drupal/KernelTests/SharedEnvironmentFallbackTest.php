@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\KernelTests;
 
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drupal\TestTools\Extension\SharedEnvironment\SharedEnvironmentAllocator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -19,6 +20,7 @@ use Symfony\Component\Process\Process;
 #[Group('Test')]
 #[Group('KernelTests')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 class SharedEnvironmentFallbackTest extends KernelTestBase {
 
   /**

@@ -8,6 +8,7 @@ use Drupal\Core\Mailer\TransportServiceFactory;
 use Drupal\Core\Site\Settings;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\mailer_transport_factory_kernel_test\Transport\CanaryTransport;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\After;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -24,6 +25,7 @@ use Symfony\Component\Mailer\Transport\TransportInterface;
 #[CoversClass(TransportServiceFactory::class)]
 #[Group('mailer')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class TransportTest extends KernelTestBase {
 
   /**

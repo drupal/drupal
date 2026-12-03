@@ -35,7 +35,7 @@ namespace Drupal\TestTools\Attribute;
  *   Dropping a table does not undo the configuration and the key value data
  *   that described it, so the cleanup goes through the same API that created
  *   it. A test class that cannot remove a table, because Drupal creates it on
- *   its own, redeclares "KernelTestBase::INFRASTRUCTURE_TABLES" instead.
+ *   demand, redeclares "KernelTestBase::INFRASTRUCTURE_TABLES" instead.
  * - "::setUpEnvironment()" must be deterministic. Random values in the
  *   environment may cause issues.
  * - "::setUpEnvironment()" must not change the modules, their weights or the

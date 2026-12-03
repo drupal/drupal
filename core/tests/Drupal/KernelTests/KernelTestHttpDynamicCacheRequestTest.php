@@ -8,6 +8,7 @@ use Drupal\Core\DependencyInjection\ServiceModifierInterface;
 use Drupal\Tests\HttpKernelUiHelperTrait;
 use Drupal\Tests\Traits\Core\Cache\PageCachePolicyTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -21,6 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 #[Group('Test')]
 #[Group('KernelTests')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 class KernelTestHttpDynamicCacheRequestTest extends KernelTestBase implements ServiceModifierInterface {
 
   use PageCachePolicyTrait;
@@ -35,6 +37,14 @@ class KernelTestHttpDynamicCacheRequestTest extends KernelTestBase implements Se
     'system_test',
     'dynamic_page_cache',
   ];
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUpEnvironment(): void {
+    parent::setUpEnvironment();
+    $this->installEntitySchema('user');
+  }
 
   /**
    * Tests a request is cached and retrieved.

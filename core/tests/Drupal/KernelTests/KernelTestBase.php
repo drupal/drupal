@@ -162,12 +162,25 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
   protected const string STATE_TABLE = 'test_shared_database_state';
 
   /**
-   * Tables that Drupal creates on its own, whatever a test method does.
+   * Tables that Drupal creates on demand.
+   *
+   * A test method may leave them behind: ::checkNoTableWasLeftBehind() ignores
+   * them.
    *
    * @var list<string>
    */
   protected const array INFRASTRUCTURE_TABLES = [
     'cache_container',
+    'cache_file_parsing',
+    'cachetags',
+    'config_export',
+    'config_import',
+    'config_snapshot',
+    'key_value_expire',
+    'menu_tree',
+    'queue',
+    'router',
+    'semaphore',
   ];
 
   /**

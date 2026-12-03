@@ -7,6 +7,7 @@ namespace Drupal\KernelTests\Core\Extension;
 use Drupal\Core\Extension\ExtensionDiscovery;
 use Drupal\Core\Extension\InfoParserInterface;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -16,6 +17,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  */
 #[Group('Extension')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 class TestExtensionLocationTest extends KernelTestBase {
 
   /**

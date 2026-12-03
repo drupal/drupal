@@ -12,6 +12,7 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\Tests\Core\Database\Stub\StubConnection;
 use Drupal\Tests\Core\Database\Stub\StubSchema;
 use PHPUnit\Framework\Attributes\CoversTrait;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -23,6 +24,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 #[CoversTrait(InstallerRedirectTrait::class)]
 #[Group('Installer')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment]
 class InstallerRedirectTraitTest extends KernelTestBase {
 
   /**

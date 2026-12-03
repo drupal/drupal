@@ -13,6 +13,7 @@ use Drupal\hook_collector_depends_test\Hook\DependsOnModuleMethodHooks;
 use Drupal\hook_collector_depends_test\Hook\DependsOnModuleMultipleHooks;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\module_handler_test_all1\Hook\ModuleHandlerTestAll1Hooks;
+use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drupal\user_hooks_test\Hook\UserHooksTest;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -26,6 +27,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 #[CoversClass(HookCollectorPass::class)]
 #[Group('Hook')]
 #[RunTestsInSeparateProcesses]
+#[ShareEnvironment(FALSE)]
 class HookCollectorPassTest extends KernelTestBase {
 
   /**

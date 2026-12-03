@@ -16,6 +16,8 @@ use PHPUnit\Framework\TestCase;
  * The SharedEnvironmentAllocator extension allocates a database only for a
  * test class whose test methods run in separate processes. The test methods of
  * this test class do not, so no database prefix is allocated for it.
+ *
+ * @phpstan-ignore testClass.metadataForbidden (This test class is not a kernel test on purpose.)
  */
 #[CoversClass(SharedEnvironmentAllocator::class)]
 #[Group('TestTools')]
