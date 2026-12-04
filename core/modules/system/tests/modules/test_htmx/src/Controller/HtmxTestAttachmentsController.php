@@ -92,6 +92,51 @@ final class HtmxTestAttachmentsController extends ControllerBase {
   }
 
   /**
+   * Builds buttons that request URLs inside and outside of Drupal.
+   *
+   * Only the request to the local URL should be sent.
+   *
+   * @return mixed[]
+   *   A render array.
+   */
+  public function outside(): array {
+    $build = self::generateHtmxButton();
+    $build['replace']['#attributes']['data-htmx-test-url'] = 'local';
+    $build['#cache']['contexts'][] = 'url.site';
+
+    $urls = [
+      'external' => 'https://example.com/htmx-test-outside-drupal',
+    ];
+    // When Drupal is installed in a sub-folder, also request another
+    // application on the same host.
+    $request = \Drupal::request();
+    $base_path = $request->getBasePath();
+    if ($base_path !== '') {
+      $host = $request->getSchemeAndHttpHost();
+      $urls['outside'] = $host . '/htmx-test-outside-drupal';
+      $urls['outside-dot-segment'] = $host . $base_path . '/../htmx-test-outside-drupal';
+    }
+
+    foreach ($urls as $name => $url) {
+      $build[$name] = [
+        '#type' => 'html_tag',
+        '#tag' => 'button',
+        '#attributes' => [
+          'type' => 'button',
+          'name' => $name,
+          'data-htmx-test-url' => $name,
+        ],
+        '#value' => $name,
+      ];
+      (new Htmx())
+        ->get(Url::fromUri($url))
+        ->swap('none')
+        ->applyTo($build[$name]);
+    }
+    return $build;
+  }
+
+  /**
    * We need a static callback that ignores callback parameters.
    *
    * @return array
