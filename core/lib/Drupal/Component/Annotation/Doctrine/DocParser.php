@@ -55,7 +55,7 @@ final class DocParser
     /**
      * The lexer.
      *
-     * @var \Doctrine\Common\Annotations\DocLexer
+     * @var \Drupal\Component\Annotation\Doctrine\DocLexer
      */
     private $lexer;
 
@@ -69,7 +69,7 @@ final class DocParser
     /**
      * Doc parser used to collect annotation target.
      *
-     * @var \Doctrine\Common\Annotations\DocParser
+     * @var \Drupal\Component\Annotation\Doctrine\DocParser
      */
     private static $metadataParser;
 
@@ -353,7 +353,7 @@ final class DocParser
      * Attempts to match the given token with the current lookahead token.
      * If they match, updates the lookahead token; otherwise raises a syntax error.
      *
-     * @param integer $token Type of token.
+     * @param DocLexer::T_* $token Type of token.
      *
      * @return boolean True if tokens match; false otherwise.
      */
@@ -389,7 +389,7 @@ final class DocParser
      * Generates a new syntax error.
      *
      * @param string     $expected Expected string.
-     * @param array|null $token    Optional token.
+     * @param \Doctrine\Common\Lexer\Token<DocLexer::T_*, string>|null $token Optional token.
      *
      * @throws AnnotationException
      */

@@ -17,7 +17,6 @@ class FileEncodingConstraintValidator extends BaseFileConstraintValidator {
    */
   public function validate(mixed $value, Constraint $constraint): void {
 
-    /** @var \Drupal\file\Entity\FileInterface $file */
     $file = $this->assertValueIsFile($value);
     if (!$constraint instanceof FileEncodingConstraint) {
       throw new UnexpectedTypeException($constraint, FileEncodingConstraint::class);

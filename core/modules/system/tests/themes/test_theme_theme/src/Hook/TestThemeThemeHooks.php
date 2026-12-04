@@ -48,7 +48,7 @@ class TestThemeThemeHooks {
    */
   public function themeSettingsSubmit(&$form, FormStateInterface $form_state): void {
     if ($file_id = $form_state->getValue(['custom_logo', '0'])) {
-      /** @var Drupal\file\Entity\FileInterface $file */
+      /** @var \Drupal\file\FileInterface $file */
       $file = $this->entityTypeManager->getStorage('file')->load($file_id);
       $file->setPermanent();
       $file->save();

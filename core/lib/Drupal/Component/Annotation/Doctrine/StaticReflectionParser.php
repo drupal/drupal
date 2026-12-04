@@ -81,7 +81,7 @@ class StaticReflectionParser
     /**
      * A ClassFinder object which finds the class.
      *
-     * @var ClassFinderInterface
+     * @var \Drupal\Component\ClassFinder\ClassFinderInterface
      */
     protected $finder;
 
@@ -127,7 +127,7 @@ class StaticReflectionParser
     /**
      * The parent PSR-0 Parser.
      *
-     * @var \Doctrine\Common\Reflection\StaticReflectionParser
+     * @var \Drupal\Component\Annotation\Doctrine\StaticReflectionParser
      */
     protected $parentStaticReflectionParser;
 
@@ -148,10 +148,13 @@ class StaticReflectionParser
     /**
      * Parses a class residing in a PSR-0 hierarchy.
      *
-     * @param string               $className               The full, namespaced class name.
-     * @param ClassFinderInterface $finder                  A ClassFinder object which finds the class.
-     * @param bool                 $classAnnotationOptimize Only retrieve the class docComment.
-     *                                                         Presumes there is only one statement per line.
+     * @param string $className
+     *   The full, namespaced class name.
+     * @param \Drupal\Component\ClassFinder\ClassFinderInterface $finder
+     *   A ClassFinder object which finds the class.
+     * @param bool $classAnnotationOptimize
+     *   Only retrieve the class docComment.
+     *   Presumes there is only one statement per line.
      */
     public function __construct($className, $finder, $classAnnotationOptimize = false)
     {
@@ -287,7 +290,7 @@ class StaticReflectionParser
     /**
      * Gets the ReflectionClass equivalent for this class.
      *
-     * @return ReflectionClass
+     * @return \ReflectionClass<object>
      */
     public function getReflectionClass()
     {

@@ -17,7 +17,7 @@ class AttributeDiscoveryWithAnnotations extends AttributeClassDiscovery {
   /**
    * The doctrine annotation reader.
    *
-   * @var \Doctrine\Common\Annotations\Reader
+   * @var \Drupal\Component\Annotation\Doctrine\SimpleAnnotationReader|null
    */
   protected $annotationReader;
 

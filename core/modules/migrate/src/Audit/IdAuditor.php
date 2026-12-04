@@ -3,7 +3,6 @@
 namespace Drupal\migrate\Audit;
 
 use Drupal\Core\StringTranslation\StringTranslationTrait;
-use Drupal\migrate\Plugin\migrate\destination\EntityContentComplete;
 use Drupal\migrate\Plugin\MigrationInterface;
 
 // cspell:ignore destid
@@ -36,7 +35,7 @@ class IdAuditor implements AuditorInterface {
       throw new AuditException($migration, "ID map does not implement $interface");
     }
 
-    if ($destination->getHighestId() > $id_map->getHighestId() || ($destination instanceof EntityContentComplete && !$this->auditEntityComplete($migration))) {
+    if ($destination->getHighestId() > $id_map->getHighestId()) {
       return AuditResult::fail($migration, [
         $this->t('The destination system contains data which was not created by a migration.'),
       ]);

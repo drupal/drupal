@@ -47,7 +47,7 @@ class LayoutOverrideFieldHelper implements ContainerInjectionInterface {
 
       // This is only necessary if there is a layout override in the tempstore.
       if ($this->layoutTempstoreRepository->has($section_storage)) {
-        /** @var \Drupal\layout_builder\Plugin\SectionStorage\OverridesSectionStorageInterface $override_temp_store */
+        /** @var \Drupal\layout_builder\OverridesSectionStorageInterface $override_temp_store */
         $override_temp_store = $this->layoutTempstoreRepository->get($section_storage);
 
         // Get the entity currently in the tempstore's entity context.

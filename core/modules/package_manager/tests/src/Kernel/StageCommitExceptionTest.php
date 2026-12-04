@@ -54,7 +54,7 @@ class StageCommitExceptionTest extends PackageManagerKernelTestBase {
   /**
    * Data provider for testCommitException().
    *
-   * @return \string[][]
+   * @return string[][]
    *   The test cases.
    */
   public static function providerCommitException(): array {

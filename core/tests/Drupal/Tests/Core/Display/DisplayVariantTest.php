@@ -26,7 +26,7 @@ class DisplayVariantTest extends UnitTestCase {
    * @param array $definition
    *   The plugin definition array.
    *
-   * @return \Drupal\Core\Display\StubVariantBase
+   * @return \Drupal\Tests\Core\Display\StubVariantBase
    *   A mocked display variant plugin.
    */
   public function setUpDisplayVariant($configuration = [], $definition = []): StubVariantBase {

@@ -133,7 +133,7 @@ class PathAliasListBuilder extends EntityListBuilder {
    * {@inheritdoc}
    */
   public function buildRow(EntityInterface $entity) {
-    /** @var \Drupal\Core\Path\Entity\PathAlias $entity */
+    /** @var \Drupal\path_alias\Entity\PathAlias $entity */
     $langcode = $entity->language()->getId();
     $alias = $entity->getAlias();
     $path = $entity->getPath();

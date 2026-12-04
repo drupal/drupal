@@ -38,7 +38,7 @@ class WorkspaceInformationTest extends KernelTestBase {
   /**
    * The workspace information service.
    *
-   * @var \Drupal\wse\Core\WorkspaceInformationInterface
+   * @var \Drupal\workspaces\WorkspaceInformationInterface
    */
   protected $workspaceInformation;
 
