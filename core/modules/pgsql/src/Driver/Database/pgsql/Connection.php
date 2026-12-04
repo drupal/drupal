@@ -12,7 +12,7 @@ use Drupal\Core\Database\SupportsTemporaryTablesInterface;
 use Drupal\Core\Database\Transaction\TransactionManagerInterface;
 use Pdo\Pgsql;
 
-// cSpell:ignore ilike uncast
+// cSpell:ignore ilike sslcert uncast
 
 /**
  * @addtogroup database
@@ -170,8 +170,7 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
     }
 
     $connection_options['database'] = (!empty($connection_options['database']) ? $connection_options['database'] : 'template1');
-    // Force PostgreSQL to use the UTF-8 character set by default.
-    $dsn = 'pgsql:host=' . $connection_options['host'] . ' dbname=' . $connection_options['database'] . ' port=' . $connection_options['port'] . ' client_encoding=UTF8';
+    $dsn = static::buildDsn($connection_options);
 
     // Allow PDO options to be overridden.
     $connection_options += [
@@ -206,6 +205,60 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
     }
 
     return $pgsql;
+  }
+
+  /**
+   * Builds a PostgreSQL DSN from the connection options.
+   *
+   * @param array $connection_options
+   *   An associative array of connection options.
+   *
+   * @return string
+   *   A PostgreSQL DSN.
+   */
+  protected static function buildDsn(array $connection_options): string {
+    // Force PostgreSQL to use the UTF-8 character set by default.
+    $parameters = [
+      'host' => $connection_options['host'],
+      'dbname' => $connection_options['database'],
+      'port' => $connection_options['port'],
+      'client_encoding' => 'UTF8',
+    ];
+    if (!empty($connection_options['sslmode'])) {
+      $parameters['sslmode'] = $connection_options['sslmode'];
+    }
+    if (!empty($connection_options['sslcert'])) {
+      $parameters['sslcert'] = $connection_options['sslcert'];
+    }
+    if (!empty($connection_options['sslkey'])) {
+      $parameters['sslkey'] = $connection_options['sslkey'];
+    }
+    if (!empty($connection_options['sslrootcert'])) {
+      $parameters['sslrootcert'] = $connection_options['sslrootcert'];
+    }
+
+    $parts = [];
+    foreach ($parameters as $name => $value) {
+      $parts[] = $name . '=' . static::quoteDsnValue($value);
+    }
+
+    return 'pgsql:' . implode(' ', $parts);
+  }
+
+  /**
+   * Quotes and escapes a PostgreSQL DSN parameter value.
+   *
+   * @param string|int $value
+   *   The connection option value. Base connection settings declare most
+   *   values as strings, while the port may be a string or an integer.
+   *
+   * @return string
+   *   The quoted and escaped value, safe for use in a PostgreSQL DSN.
+   */
+  protected static function quoteDsnValue(string|int $value): string {
+    $value = (string) $value;
+
+    return "'" . str_replace(['\\', "'"], ['\\\\', "\\'"], $value) . "'";
   }
 
   /**

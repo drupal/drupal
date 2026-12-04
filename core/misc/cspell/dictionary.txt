@@ -372,6 +372,9 @@ smtps
 squaresmall
 squiz
 ssess
+sslkey
+sslmode
+sslrootcert
 starterkit
 statuscode
 stddev
