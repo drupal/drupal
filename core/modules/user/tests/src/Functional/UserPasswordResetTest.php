@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\user\Functional;
 
+use Behat\Mink\Driver\BrowserKitDriver;
 use Drupal\Core\Database\Database;
 use Drupal\Core\Test\AssertMailTrait;
 use Drupal\Core\Url;
@@ -680,6 +681,45 @@ class UserPasswordResetTest extends BrowserTestBase {
     $this->drupalGet('user/password');
     $field = $this->getSession()->getPage()->findField('name');
     $this->assertEquals('username', $field->getAttribute('autocomplete'));
+  }
+
+  /**
+   * Make sure that UID substitution is not allowed in password reset flow.
+   */
+  public function testResetUidSubstitution(): void {
+    $original_account = $this->drupalCreateUser();
+    $substitution_account = $this->drupalCreateUser();
+
+    $reset_url = \Drupal::service(OneTimeAuthentication::class)
+      ->generateOneTimeLoginUrl($original_account)
+      ->toString();
+
+    // Visit original account's valid reset link without following its redirect.
+    $driver = $this->getSession()->getDriver();
+    $this->assertInstanceOf(BrowserKitDriver::class, $driver);
+    $client = $driver->getClient();
+    $client->followRedirects(FALSE);
+    $this->maximumMetaRefreshCount = 0;
+    $this->drupalGet($reset_url);
+    $client->followRedirects();
+    $this->maximumMetaRefreshCount = NULL;
+    // The valid reset link passes its HMAC check and redirects to the form.
+    // These assertions pass without the additional check in getResetPassForm().
+    $this->assertSession()->statusCodeEquals(302);
+    $this->assertSession()->responseHeaderEquals(
+      'Location',
+      Url::fromRoute('user.reset.form', [
+        'uid' => $original_account->id(),
+      ], ['absolute' => TRUE])->toString(),
+    );
+
+    // Request the password reset form for substitution account in the same
+    // session.
+    $this->drupalGet(Url::fromRoute('user.reset.form', [
+      'uid' => $substitution_account->id(),
+    ]));
+    $this->assertSession()->statusCodeEquals(403);
+    $this->assertSession()->pageTextNotContains($substitution_account->getAccountName());
   }
 
 }
