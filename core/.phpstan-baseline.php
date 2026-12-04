@@ -764,12 +764,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Component/Datetime/DateTimePlus.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class DateTimeZone referenced with incorrect case\\: DateTimezone\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Datetime/DateTimePlus.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Datetime\\\\DateTimePlus\\:\\:__callStatic\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -33402,12 +33396,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/Plugin/LogTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Drupal\\\\migrate\\\\Plugin\\\\Migration referenced with incorrect case\\: Drupal\\\\migrate\\\\Plugin\\\\migration\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/Plugin/LogTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Countable\\:\\:count\\(\\) invoked with 1 parameter, 0 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 3,
@@ -38950,12 +38938,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/src/TimeZoneResolver.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Drupal\\\\Core\\\\Extension\\\\Theme referenced with incorrect case\\: Drupal\\\\core\\\\Extension\\\\Theme\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/system/system.module',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function system_check_directory\\(\\) has no return type specified\\.$#',
@@ -60531,12 +60513,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/TypedData/ValidKeysConstraintValidatorTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class SimpleXMLElement referenced with incorrect case\\: SimpleXmlElement\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#2 \\$index \\(int\\) of method Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:assertLinkByHref\\(\\) is incompatible with type string\\.$#',
 	'identifier' => 'parameter.defaultValue',
 	'count' => 1,
@@ -63163,12 +63139,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Template/TwigExtensionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class SimpleXMLElement referenced with incorrect case\\: SimpleXmlElement\\.$#',
-	'identifier' => 'class.nameCase',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Test/AssertContentTraitTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Default value of the parameter \\#2 \\$index \\(int\\) of method Drupal\\\\Tests\\\\Core\\\\Test\\\\AssertContentTraitTest\\:\\:assertLinkByHref\\(\\) is incompatible with type string\\.$#',

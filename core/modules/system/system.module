@@ -143,7 +143,7 @@ function system_region_list($theme, $show = REGIONS_ALL): array {
       $theme = $theme->getName();
     }
     try {
-      /** @var \Drupal\core\Extension\Theme $theme */
+      /** @var \Drupal\Core\Extension\Theme $theme */
       $theme = \Drupal::service('theme_handler')->getTheme($theme);
     }
     catch (UnknownExtensionException) {
@@ -198,7 +198,7 @@ function system_sort_themes($a, $b) {
 function system_default_region($theme) {
   @trigger_error("system_default_region() is deprecated in drupal:11.4.0 and is removed from drupal:13.0.0. Use \Drupal::service('theme_handler')->getTheme()->getDefaultRegion() instead. See https://www.drupal.org/node/3015925", E_USER_DEPRECATED);
   try {
-    /** @var \Drupal\core\Extension\Theme $theme */
+    /** @var \Drupal\Core\Extension\Theme $theme */
     $theme = \Drupal::service('theme_handler')->getTheme($theme);
   }
   catch (UnknownExtensionException) {

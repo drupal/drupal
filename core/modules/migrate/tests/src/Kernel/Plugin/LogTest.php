@@ -60,7 +60,7 @@ class LogTest extends KernelTestBase {
       ],
     ];
 
-    /** @var \Drupal\migrate\Plugin\migration $migration */
+    /** @var \Drupal\migrate\Plugin\Migration $migration */
     $migration = \Drupal::service('plugin.manager.migration')
       ->createStubMigration($definition);
     $this->executable = new TestMigrateExecutable($migration);
