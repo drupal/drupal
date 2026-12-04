@@ -131,6 +131,23 @@ class EntityFormDisplayValidationTest extends ConfigEntityValidationTestBase {
   }
 
   /**
+   * Tests that the ID must match the target entity type, bundle and mode.
+   *
+   * The entity class always derives its ID from those properties, so the
+   * constraint is exercised on the raw config data.
+   */
+  public function testIdMustMatchProperties(): void {
+    $data = $this->entity->toArray();
+    $data['id'] = 'node.one.other';
+    $violations = $this->container->get('config.typed')
+      ->createFromNameAndData('core.entity_form_display.node.one.test', $data)
+      ->validate();
+    $this->assertCount(1, $violations);
+    $this->assertSame('id', $violations->get(0)->getPropertyPath());
+    $this->assertSame("Expected 'node.one.test', not 'node.one.other'. Format: '&lt;%parent.targetEntityType&gt;.&lt;%parent.bundle&gt;.&lt;%parent.mode&gt;'.", (string) $violations->get(0)->getMessage());
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function testImmutableProperties(array $valid_values = []): void {

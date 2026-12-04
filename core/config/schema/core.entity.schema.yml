@@ -65,6 +65,13 @@ core.entity_view_display.*.*.*:
     id:
       type: string
       label: 'ID'
+      constraints:
+        StringEqualsConcatenatedValues:
+          separator: .
+          values:
+            - '%parent.targetEntityType'
+            - '%parent.bundle'
+            - '%parent.mode'
     targetEntityType:
       type: string
       label: 'Target entity type'
@@ -166,6 +173,13 @@ core.entity_form_display.*.*.*:
     id:
       type: string
       label: 'ID'
+      constraints:
+        StringEqualsConcatenatedValues:
+          separator: .
+          values:
+            - '%parent.targetEntityType'
+            - '%parent.bundle'
+            - '%parent.mode'
     targetEntityType:
       type: string
       label: 'Target entity type'
