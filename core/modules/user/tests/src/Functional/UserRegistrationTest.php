@@ -55,7 +55,6 @@ class UserRegistrationTest extends BrowserTestBase {
     $this->submitForm($edit, 'Create new account');
     $this->assertSession()->pageTextContains('A welcome message with further instructions has been sent to your email address.');
 
-    /** @var EntityStorageInterface $storage */
     $storage = $this->container->get('entity_type.manager')->getStorage('user');
     $accounts = $storage->loadByProperties(['name' => $name, 'mail' => $mail]);
     $new_user = reset($accounts);
@@ -74,6 +73,7 @@ class UserRegistrationTest extends BrowserTestBase {
     $this->container->get('entity_type.manager')->getStorage('user')->resetCache();
     $accounts = $storage->loadByProperties(['name' => $name, 'mail' => $mail]);
     $new_user = reset($accounts);
+    $this->assertInstanceOf(UserInterface::class, $new_user, 'New user account should be a UserInterface.');
     $this->assertFalse($new_user->isActive(), 'New account is blocked until approved by an administrator.');
   }
 

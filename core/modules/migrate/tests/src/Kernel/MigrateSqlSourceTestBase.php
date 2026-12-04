@@ -97,7 +97,7 @@ abstract class MigrateSqlSourceTestBase extends MigrateSourceTestBase {
     $property = $reflector->getProperty('database');
     $property->setValue($plugin, $this->getDatabase($source_data));
 
-    /** @var MemoryCounterBackend $cache **/
+    /** @var \Drupal\Core\Cache\MemoryCounterBackend $cache **/
     $cache = \Drupal::cache('migrate');
     if ($expected_cache_key) {
       // Verify the computed cache key.

@@ -452,86 +452,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/AnnotationInterface.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to property \\$lookahead on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 10,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to property \\$token on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 12,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getLiteral\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method glimpse\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method isNextToken\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 13,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method isNextTokenAny\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method moveNext\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 7,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method parse\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocParser\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setInput\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setTarget\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\DocParser\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\:\\:FieldAssignment\\(\\) should return array but returns stdClass\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\:\\:\\$lexer \\(Doctrine\\\\Common\\\\Annotations\\\\DocLexer\\) does not accept Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocLexer\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\:\\:\\$lexer has unknown class Doctrine\\\\Common\\\\Annotations\\\\DocLexer as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\:\\:\\$metadataParser has unknown class Doctrine\\\\Common\\\\Annotations\\\\DocParser as its type\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
 ];
@@ -542,118 +464,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Static property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\:\\:\\$metadataParser \\(Doctrine\\\\Common\\\\Annotations\\\\DocParser\\) does not accept Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\DocParser\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/DocParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$class with type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass is not subtype of native type ReflectionClass\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$method with type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionMethod is not subtype of native type ReflectionMethod\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$property with type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionProperty is not subtype of native type ReflectionProperty\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$class of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getClassAnnotation\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$class of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getClassAnnotations\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$method of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getMethodAnnotation\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionMethod\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$method of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getMethodAnnotations\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionMethod\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$property of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getPropertyAnnotation\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionProperty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$property of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getPropertyAnnotations\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionProperty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/SimpleAnnotationReader.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionClass\\:\\:export\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionClass.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method findFile\\(\\) on an unknown class Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ClassFinderInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:getParentStaticReflectionParser\\(\\) should return Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser but returns Doctrine\\\\Common\\\\Reflection\\\\StaticReflectionParser\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:getReflectionClass\\(\\) has invalid return type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:getReflectionClass\\(\\) should return Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass but returns Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionClass\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$finder of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:__construct\\(\\) has invalid type Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ClassFinderInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:\\$finder has unknown class Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ClassFinderInterface as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:\\$parentStaticReflectionParser \\(Doctrine\\\\Common\\\\Reflection\\\\StaticReflectionParser\\) does not accept static\\(Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\)\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\StaticReflectionParser\\:\\:\\$parentStaticReflectionParser has unknown class Doctrine\\\\Common\\\\Reflection\\\\StaticReflectionParser as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Doctrine/StaticReflectionParser.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Plugin\\:\\:get\\(\\) has no return type specified\\.$#',
@@ -680,32 +494,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getClassAnnotation\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:getAnnotationReader\\(\\) has invalid return type Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Component\\\\Annotation\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:prepareAnnotationDefinition\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:\\$annotationReader \\(Doctrine\\\\Common\\\\Annotations\\\\Reader\\) does not accept Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Component\\\\Annotation\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:\\$annotationReader has unknown class Doctrine\\\\Common\\\\Annotations\\\\Reader as its type\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Component/Annotation/Plugin/Discovery/AnnotatedClassDiscovery.php',
 ];
@@ -4196,30 +3986,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Config/FileStorage.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$yamlCacheCollector with type Drupal\\\\Core\\\\Config\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\|null is not subtype of native type Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\|null\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/FileStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc type for property Drupal\\\\Core\\\\Config\\\\FileStorage\\:\\:\\$yamlCacheCollector with type Drupal\\\\Core\\\\Config\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\|null is not subtype of native type Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\|null\\.$#',
-	'identifier' => 'property.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/FileStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$yamlCacheCollector of method Drupal\\\\Core\\\\Config\\\\FileStorage\\:\\:__construct\\(\\) has invalid type Drupal\\\\Core\\\\Config\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/FileStorage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Config\\\\FileStorage\\:\\:\\$yamlCacheCollector has unknown class Drupal\\\\Core\\\\Config\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/FileStorage.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Config\\\\ImportStorageTransformer\\:\\:replaceStorageContents\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -5135,30 +4901,6 @@ $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\:\\:destruct\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Discovery/YamlCacheCollectorDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$yamlCacheCollector with type Drupal\\\\Core\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Discovery/YamlCacheCollectorDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc type for property Drupal\\\\Core\\\\Discovery\\\\YamlCacheCollectorDiscovery\\:\\:\\$yamlCacheCollector with type Drupal\\\\Core\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'property.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Discovery/YamlCacheCollectorDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$yamlCacheCollector of method Drupal\\\\Core\\\\Discovery\\\\YamlCacheCollectorDiscovery\\:\\:__construct\\(\\) has invalid type Drupal\\\\Core\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Discovery/YamlCacheCollectorDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Discovery\\\\YamlCacheCollectorDiscovery\\:\\:\\$yamlCacheCollector has unknown class Drupal\\\\Core\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Discovery/YamlCacheCollectorDiscovery.php',
 ];
 $ignoreErrors[] = [
@@ -11324,30 +11066,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Mail/MailManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method create\\(\\) on an unknown class Drupal\\\\Core\\\\Mailer\\\\TransportFactoryInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Mailer/TransportServiceFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method supports\\(\\) on an unknown class Drupal\\\\Core\\\\Mailer\\\\TransportFactoryInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Mailer/TransportServiceFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$factories of method Drupal\\\\Core\\\\Mailer\\\\TransportServiceFactory\\:\\:__construct\\(\\) has invalid type Drupal\\\\Core\\\\Mailer\\\\TransportFactoryInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Mailer/TransportServiceFactory.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Mailer\\\\TransportServiceFactory\\:\\:\\$factories has unknown class Drupal\\\\Core\\\\Mailer\\\\TransportFactoryInterface as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Mailer/TransportServiceFactory.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Menu\\\\ContextualLinkInterface\\:\\:getTitle\\(\\) invoked with 1 parameter, 0 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -12044,52 +11762,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/DefaultSingleLazyPluginCollection.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method addNamespace\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:getAnnotationReader\\(\\) has invalid return type Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AnnotatedClassDiscovery\\:\\:prepareAnnotationDefinition\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AnnotatedClassDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AttributeDiscoveryWithAnnotations\\:\\:getAnnotationReader\\(\\) should return Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader but returns Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AttributeDiscoveryWithAnnotations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$class of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getClassAnnotation\\(\\) expects ReflectionClass, Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AttributeDiscoveryWithAnnotations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AttributeDiscoveryWithAnnotations\\:\\:\\$annotationReader \\(Doctrine\\\\Common\\\\Annotations\\\\Reader\\) does not accept Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AttributeDiscoveryWithAnnotations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AttributeDiscoveryWithAnnotations\\:\\:\\$annotationReader \\(Doctrine\\\\Common\\\\Annotations\\\\Reader\\) does not accept null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AttributeDiscoveryWithAnnotations.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\AttributeDiscoveryWithAnnotations\\:\\:\\$annotationReader has unknown class Doctrine\\\\Common\\\\Annotations\\\\Reader as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/AttributeDiscoveryWithAnnotations.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$annotation in PHPDoc tag @var does not exist\\.$#',
@@ -12126,18 +11802,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/InfoHookDecorator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @param for parameter \\$yamlCacheCollector with type Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'parameter.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/YamlCacheCollectorDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$yamlCacheCollector of method Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\YamlCacheCollectorDiscovery\\:\\:__construct\\(\\) has invalid type Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\Drupal\\\\Core\\\\Cache\\\\CacheCollectorInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Plugin/Discovery/YamlCacheCollectorDiscovery.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Core\\\\Plugin\\\\Discovery\\\\YamlDiscovery\\:\\:\\$discovery \\(Drupal\\\\Core\\\\Discovery\\\\YamlDiscovery\\) does not accept Drupal\\\\Component\\\\Discovery\\\\YamlDirectoryDiscovery\\.$#',
@@ -22738,24 +22402,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/file/src/Plugin/Field/FieldWidget/FileWidget.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getFileUri\\(\\) on an unknown class Drupal\\\\file\\\\Entity\\\\FileInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/Plugin/Validation/Constraint/FileEncodingConstraintValidator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$file contains unknown class Drupal\\\\file\\\\Entity\\\\FileInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/Plugin/Validation/Constraint/FileEncodingConstraintValidator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var with type Drupal\\\\file\\\\Entity\\\\FileInterface is not subtype of native type Drupal\\\\file\\\\FileInterface\\.$#',
-	'identifier' => 'varTag.nativeType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/file/src/Plugin/Validation/Constraint/FileEncodingConstraintValidator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\file\\\\Plugin\\\\Validation\\\\Constraint\\\\FileExtensionSecureConstraintValidator\\:\\:create\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -27672,32 +27318,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getContextValue\\(\\) on an unknown class Drupal\\\\layout_builder\\\\Plugin\\\\SectionStorage\\\\OverridesSectionStorageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setContextValue\\(\\) on an unknown class Drupal\\\\layout_builder\\\\Plugin\\\\SectionStorage\\\\OverridesSectionStorageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\layout_builder\\\\LayoutOverrideFieldHelper\\:\\:getOverridesSectionStorageForEntity\\(\\) should return Drupal\\\\layout_builder\\\\OverridesSectionStorageInterface\\|null but returns Drupal\\\\layout_builder\\\\SectionStorageInterface\\|null\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$override_temp_store contains unknown class Drupal\\\\layout_builder\\\\Plugin\\\\SectionStorage\\\\OverridesSectionStorageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$section_storage of method Drupal\\\\layout_builder\\\\LayoutTempstoreRepositoryInterface\\:\\:set\\(\\) expects Drupal\\\\layout_builder\\\\SectionStorageInterface, Drupal\\\\layout_builder\\\\Plugin\\\\SectionStorage\\\\OverridesSectionStorageInterface given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/layout_builder/src/LayoutOverrideFieldHelper.php',
 ];
@@ -31908,12 +31530,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/migrate/src/Audit/IdAuditor.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Class Drupal\\\\migrate\\\\Plugin\\\\migrate\\\\destination\\\\EntityContentComplete not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Audit/IdAuditor.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Database\\\\Query\\\\ExtendableInterface\\:\\:fields\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -32076,30 +31692,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/AnnotatedClassDiscoveryAutomatedProviders.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method getClassAnnotation\\(\\) on an unknown class Doctrine\\\\Common\\\\Annotations\\\\Reader\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/AnnotatedClassDiscoveryAutomatedProviders.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$finder of static method Drupal\\\\migrate\\\\Plugin\\\\Discovery\\\\StaticReflectionParser\\:\\:getParentParser\\(\\) expects Doctrine\\\\Common\\\\Reflection\\\\ClassFinderInterface, Drupal\\\\Component\\\\ClassFinder\\\\ClassFinderInterface given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/AnnotatedClassDiscoveryAutomatedProviders.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$class of method Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\SimpleAnnotationReader\\:\\:getClassAnnotation\\(\\) expects ReflectionClass, Drupal\\\\Component\\\\Annotation\\\\Doctrine\\\\ReflectionClass given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/AttributeDiscoveryWithAnnotationsAutomatedProviders.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$finder of static method Drupal\\\\migrate\\\\Plugin\\\\Discovery\\\\StaticReflectionParser\\:\\:getParentParser\\(\\) expects Doctrine\\\\Common\\\\Reflection\\\\ClassFinderInterface, Drupal\\\\Component\\\\ClassFinder\\\\ClassFinderInterface given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/AttributeDiscoveryWithAnnotationsAutomatedProviders.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$annotation in PHPDoc tag @var does not exist\\.$#',
 	'identifier' => 'varTag.variableNotFound',
 	'count' => 1,
@@ -32108,12 +31700,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\migrate\\\\Plugin\\\\Discovery\\\\StaticReflectionParser\\:\\:getParentParser\\(\\) should return static\\(Drupal\\\\migrate\\\\Plugin\\\\Discovery\\\\StaticReflectionParser\\)\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/StaticReflectionParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\$finder of method Drupal\\\\migrate\\\\Plugin\\\\Discovery\\\\StaticReflectionParser\\:\\:getParentParser\\(\\) has invalid type Doctrine\\\\Common\\\\Reflection\\\\ClassFinderInterface\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/migrate/src/Plugin/Discovery/StaticReflectionParser.php',
 ];
@@ -32890,24 +32476,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateSourceTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method get\\(\\) on an unknown class Drupal\\\\Tests\\\\migrate\\\\Kernel\\\\MemoryCounterBackend\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateSqlSourceTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getCounter\\(\\) on an unknown class Drupal\\\\Tests\\\\migrate\\\\Kernel\\\\MemoryCounterBackend\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateSqlSourceTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$cache contains unknown class Drupal\\\\Tests\\\\migrate\\\\Kernel\\\\MemoryCounterBackend\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/migrate/tests/src/Kernel/MigrateSqlSourceTestBase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\field\\\\FieldConfigInterface\\:\\:setRequired\\(\\)\\.$#',
@@ -35346,12 +34914,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/RsyncValidatorTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\SandboxManagerBaseTest\\:\\:providerStoreDestroyInfo\\(\\) has invalid return type string\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/SandboxManagerBaseTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\SandboxManagerBaseTest\\:\\:providerStoreDestroyInfo\\(\\) should return array\\<array\\<string\\>\\> but returns array\\<string, list\\<bool\\|Drupal\\\\Core\\\\StringTranslation\\\\TranslatableMarkup\\|string\\|null\\>\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -35376,18 +34938,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/ServicesTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\StageCommitExceptionTest\\:\\:providerCommitException\\(\\) has invalid return type string\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/StageCommitExceptionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\StageCommitExceptionTest\\:\\:providerCommitException\\(\\) should return array\\<array\\<string\\>\\> but returns array\\<string, list\\<string\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/StageCommitExceptionTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:commitChanges\\(\\) invoked with 0 parameters, 1 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -35410,30 +34960,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/TranslatableStringTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getDevPackages\\(\\) on an unknown class Drupal\\\\package_manager\\\\Event\\\\EventWithPackageListTrait\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Unit/EventWithPackageListTraitTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getRuntimePackages\\(\\) on an unknown class Drupal\\\\package_manager\\\\Event\\\\EventWithPackageListTrait\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Unit/EventWithPackageListTraitTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$event has invalid type Drupal\\\\package_manager\\\\Event\\\\EventWithPackageListTrait\\.$#',
-	'identifier' => 'varTag.trait',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Unit/EventWithPackageListTraitTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var with type Drupal\\\\package_manager\\\\Event\\\\EventWithPackageListTrait is not subtype of native type Drupal\\\\package_manager\\\\Event\\\\PostRequireEvent\\|Drupal\\\\package_manager\\\\Event\\\\PreRequireEvent\\.$#',
-	'identifier' => 'varTag.nativeType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Unit/EventWithPackageListTraitTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$expected of method PHPUnit\\\\Framework\\\\Assert\\:\\:assertSame\\(\\) contains unresolvable type\\.$#',
@@ -35470,42 +34996,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.missing',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/path/src/PathAliasForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getAlias\\(\\) on an unknown class Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method getPath\\(\\) on an unknown class Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method language\\(\\) on an unknown class Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$entity contains unknown class Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var with type Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias is not subtype of native type Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
-	'identifier' => 'varTag.nativeType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Core\\\\Entity\\\\EntityListBuilder\\:\\:buildOperations\\(\\) expects Drupal\\\\Core\\\\Entity\\\\EntityInterface, Drupal\\\\Core\\\\Path\\\\Entity\\\\PathAlias given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path/src/PathAliasListBuilder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\FieldableEntityInterface\\:\\:isDefaultTranslation\\(\\)\\.$#',
@@ -35832,12 +35322,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/path_alias/tests/src/Unit/AliasManagerTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method rollBack\\(\\) on an unknown class Drupal\\\\pgsql\\\\Driver\\\\Database\\\\pgsql\\\\Transaction\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/pgsql/src/Driver/Database/pgsql/Connection.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\pgsql\\\\Driver\\\\Database\\\\pgsql\\\\Connection\\:\\:addSavepoint\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -35871,12 +35355,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$locale of function setlocale expects array\\|string\\|null, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/pgsql/src/Driver/Database/pgsql/Connection.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\pgsql\\\\Driver\\\\Database\\\\pgsql\\\\Connection\\:\\:\\$savepoints has unknown class Drupal\\\\pgsql\\\\Driver\\\\Database\\\\pgsql\\\\Transaction as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/pgsql/src/Driver/Database/pgsql/Connection.php',
 ];
 $ignoreErrors[] = [
@@ -37100,12 +36578,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\Serializer\\\\SerializerInterface\\:\\:normalize\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/serialization/src/Normalizer/ContentEntityNormalizer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$entity contains unknown class Drupal\\\\Core\\\\Entity\\\\Entity\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/serialization/src/Normalizer/ContentEntityNormalizer.php',
 ];
@@ -39866,12 +39338,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/modules/paramconverter_test/src/TestControllers.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\performance_test\\\\Cache\\\\CacheFactoryDecorator\\:\\:\\$cacheBackends has unknown class Drupal\\\\performance_data\\\\Cache\\\\CacheBackendDecorator as its type\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/modules/performance_test/src/Cache/CacheFactoryDecorator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Cache\\\\CacheTagsChecksumInterface\\:\\:invalidateTags\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -41328,24 +40794,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/themes/test_theme_depending_on_modules/test_theme_depending_on_modules.post_update.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method save\\(\\) on an unknown class Drupal\\\\test_theme_theme\\\\Hook\\\\Drupal\\\\file\\\\Entity\\\\FileInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/themes/test_theme_theme/src/Hook/TestThemeThemeHooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method setPermanent\\(\\) on an unknown class Drupal\\\\test_theme_theme\\\\Hook\\\\Drupal\\\\file\\\\Entity\\\\FileInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/themes/test_theme_theme/src/Hook/TestThemeThemeHooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$file contains unknown class Drupal\\\\test_theme_theme\\\\Hook\\\\Drupal\\\\file\\\\Entity\\\\FileInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/themes/test_theme_theme/src/Hook/TestThemeThemeHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\:\\:getChildren\\(\\)\\.$#',
@@ -43010,18 +42458,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/src/EventSubscriber/UserRequestSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\user\\\\Form\\\\EntityPermissionsForm\\:\\:permissionsByProvider\\(\\) has invalid return type Drupal\\\\user\\\\Form\\\\PermissionInfoList\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/EntityPermissionsForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\user\\\\Form\\\\EntityPermissionsForm\\:\\:permissionsByProvider\\(\\) should return array\\<string, Drupal\\\\user\\\\Form\\\\PermissionInfoList\\> but returns array\\<array\\<string, mixed\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/EntityPermissionsForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:setIsAdmin\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -43166,25 +42602,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Iterating over an object of an unknown class Drupal\\\\user\\\\Form\\\\PermissionInfoList\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\user\\\\Form\\\\UserPermissionsForm\\:\\:getRoles\\(\\) should return array\\<Drupal\\\\user\\\\RoleInterface\\> but returns array\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\user\\\\Form\\\\UserPermissionsForm\\:\\:permissionsByProvider\\(\\) has invalid return type Drupal\\\\user\\\\Form\\\\PermissionInfoList\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\user\\\\Form\\\\UserPermissionsForm\\:\\:permissionsByProvider\\(\\) should return array\\<string, Drupal\\\\user\\\\Form\\\\PermissionInfoList\\> but returns array\\<array\\<string, mixed\\>\\>\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
@@ -43194,19 +42612,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @phpstan\\-import\\-type has invalid value \\(PermissionInfoList from
-  \\\\Drupal\\\\user\\\\PermissionHandlerInterface\\)\\: Unexpected token "\\\\n \\* ", expected type at offset 108 on line 4$#',
-	'identifier' => 'phpDoc.parseError',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\user\\\\Form\\\\UserPermissionsModuleSpecificForm\\:\\:permissionsByProvider\\(\\) has invalid return type Drupal\\\\user\\\\Form\\\\PermissionInfoList\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/user/src/Form/UserPermissionsModuleSpecificForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\user\\\\Hook\\\\UserHooks\\:\\:entityOperation\\(\\) implements hook_entity_operation but is missing the CacheableMetadata parameter added in Drupal 11\\.3\\. Update the signature to include \\\\Drupal\\\\Core\\\\Cache\\\\CacheableMetadata \\$cacheability as the second parameter\\.$#',
@@ -44256,18 +43661,6 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserRegistrationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method loadByProperties\\(\\) on an unknown class Drupal\\\\Tests\\\\user\\\\Functional\\\\EntityStorageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserRegistrationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$storage contains unknown class Drupal\\\\Tests\\\\user\\\\Functional\\\\EntityStorageInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserRegistrationTest.php',
 ];
 $ignoreErrors[] = [
@@ -56293,44 +55686,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceFormPersistenceTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method isEntityIgnored\\(\\) on an unknown class Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method isEntitySupported\\(\\) on an unknown class Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method isEntityTypeIgnored\\(\\) on an unknown class Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method isEntityTypeSupported\\(\\) on an unknown class Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$workspace of method Drupal\\\\workspaces\\\\WorkspaceManager\\:\\:setActiveWorkspace\\(\\) expects Drupal\\\\workspaces\\\\WorkspaceInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\workspaces\\\\Kernel\\\\WorkspaceInformationTest\\:\\:\\$workspaceInformation \\(Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface\\) does not accept Drupal\\\\workspaces\\\\WorkspaceInformation\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Drupal\\\\Tests\\\\workspaces\\\\Kernel\\\\WorkspaceInformationTest\\:\\:\\$workspaceInformation has unknown class Drupal\\\\wse\\\\Core\\\\WorkspaceInformationInterface as its type\\.$#',
-	'identifier' => 'class.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Kernel/WorkspaceInformationTest.php',
 ];
@@ -58371,27 +57728,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateMultipleTypesTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to method save\\(\\) on an unknown class Drupal\\\\entity_test\\\\Entity\\\\EntityTestUpdate\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateMultipleTypesTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method set\\(\\) on an unknown class Drupal\\\\entity_test\\\\Entity\\\\EntityTestUpdate\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateMultipleTypesTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$Sub_part on object\\|false\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateMultipleTypesTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @var for variable \\$entity contains unknown class Drupal\\\\entity_test\\\\Entity\\\\EntityTestUpdate\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityDefinitionUpdateMultipleTypesTest.php',
 ];
 $ignoreErrors[] = [
@@ -60805,18 +60144,6 @@ $ignoreErrors[] = [
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/DependencyInjection/DependencySerializationTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\Core\\\\Display\\\\DisplayVariantTest\\:\\:setUpDisplayVariant\\(\\) has invalid return type Drupal\\\\Core\\\\Display\\\\StubVariantBase\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Display/DisplayVariantTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Display\\\\StubVariantBase is not subtype of native type Drupal\\\\Tests\\\\Core\\\\Display\\\\StubVariantBase\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Display/DisplayVariantTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\Core\\\\Entity\\\\Access\\\\EntityFormDisplayAccessControlHandlerTest\\:\\:\\$accessControlHandler \\(Drupal\\\\field\\\\FieldStorageConfigAccessControlHandler\\) does not accept Drupal\\\\Core\\\\Entity\\\\Entity\\\\Access\\\\EntityFormDisplayAccessControlHandler\\.$#',

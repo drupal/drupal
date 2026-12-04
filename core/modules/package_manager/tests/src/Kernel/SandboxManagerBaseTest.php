@@ -165,7 +165,7 @@ class SandboxManagerBaseTest extends PackageManagerKernelTestBase {
   /**
    * Data provider for testStoreDestroyInfo().
    *
-   * @return \string[][]
+   * @return string[][]
    *   The test cases.
    */
   public static function providerStoreDestroyInfo(): array {

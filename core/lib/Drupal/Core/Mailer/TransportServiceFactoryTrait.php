@@ -16,7 +16,7 @@ trait TransportServiceFactoryTrait {
   /**
    * A list of transport factories.
    *
-   * @var Iterable<TransportFactoryInterface>
+   * @var Iterable<\Symfony\Component\Mailer\Transport\TransportFactoryInterface>
    */
   protected iterable $factories;
 

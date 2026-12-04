@@ -20,7 +20,7 @@ class YamlCacheCollectorDiscovery extends YamlDiscovery {
    *   become 'MODULE.test.yml'.
    * @param array $directories
    *   An array of directories to scan.
-   * @param Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
+   * @param \Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
    *   A YamlCacheCollector instance.
    */
   public function __construct(string $name, array $directories, CacheCollectorInterface $yamlCacheCollector) {

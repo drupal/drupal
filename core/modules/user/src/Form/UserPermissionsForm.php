@@ -15,8 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 /**
  * Provides the user permissions administration form.
  *
- * @phpstan-import-type PermissionInfoList from
- *   \Drupal\user\PermissionHandlerInterface
+ * @phpstan-import-type PermissionInfoList from \Drupal\user\PermissionHandlerInterface
  *
  * @internal
  */

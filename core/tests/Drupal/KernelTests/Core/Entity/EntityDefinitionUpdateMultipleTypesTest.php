@@ -589,7 +589,7 @@ class EntityDefinitionUpdateMultipleTypesTest extends EntityKernelTestBase {
     $this->entityTypeManager->getStorage('entity_test_update')->create(['new_base_field' => $this->randomString()])->save();
 
     // Save an entity with the base field not populated.
-    /** @var \Drupal\entity_test\Entity\EntityTestUpdate $entity */
+    /** @var \Drupal\entity_test_update\Entity\EntityTestUpdate $entity */
     $entity = $this->entityTypeManager->getStorage('entity_test_update')->create();
     $entity->save();
 

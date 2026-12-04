@@ -48,6 +48,7 @@ class AnnotatedClassDiscoveryAutomatedProviders extends AnnotatedClassDiscovery 
   public function getDefinitions() {
     $definitions = [];
 
+    /** @var \Drupal\Component\Annotation\Doctrine\SimpleAnnotationReader $reader */
     $reader = $this->getAnnotationReader();
 
     // Clear the annotation loaders of any previous annotation classes.

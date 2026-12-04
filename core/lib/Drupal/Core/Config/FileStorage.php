@@ -22,7 +22,7 @@ class FileStorage implements StorageInterface {
    * @param string $collection
    *   (optional) The collection to store configuration in. Defaults to the
    *   default collection.
-   * @param ?Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
+   * @param ?\Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
    *   The YAML cache collector. If not passed, a YAMl cache collector with
    *   a memory backend will be used.
    */

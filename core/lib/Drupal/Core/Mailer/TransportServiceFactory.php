@@ -19,7 +19,7 @@ class TransportServiceFactory implements TransportServiceFactoryInterface {
   /**
    * Constructs a new transport service factory.
    *
-   * @param Iterable<TransportFactoryInterface> $factories
+   * @param Iterable<\Symfony\Component\Mailer\Transport\TransportFactoryInterface> $factories
    *   A list of transport factories.
    * @param \Drupal\Core\Config\ConfigFactoryInterface $configFactory
    *   The config factory service.

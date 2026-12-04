@@ -18,7 +18,7 @@ class CacheFactoryDecorator implements CacheFactoryInterface {
   /**
    * All wrapped cache backends.
    *
-   * @var \Drupal\performance_data\Cache\CacheBackendDecorator[]
+   * @var \Drupal\performance_test\Cache\CacheBackendDecorator[]
    */
   protected array $cacheBackends = [];
 

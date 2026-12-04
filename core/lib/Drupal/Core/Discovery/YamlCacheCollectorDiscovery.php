@@ -22,7 +22,7 @@ class YamlCacheCollectorDiscovery extends YamlDiscovery {
    *   $provider.$name.yml.
    * @param array $directories
    *   An array of directories to scan, keyed by the provider.
-   * @param Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
+   * @param \Drupal\Core\Cache\CacheCollectorInterface $yamlCacheCollector
    *   An instance of YamlCacheCollector.
    */
   public function __construct(string $name, array $directories, protected CacheCollectorInterface $yamlCacheCollector) {
