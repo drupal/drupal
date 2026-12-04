@@ -96,7 +96,20 @@
         return `${element.tagName.toLowerCase()}${element.id ? `#${encodeURI(element.id)}` : ''}`;
       };
 
-      if (!Drupal.url.isLocal(url.toString())) return;
+      // Cancel requests to URLs outside of this Drupal installation, like
+      // ajax.js does. Returning false from an extension hook cancels the
+      // request.
+      // @see https://four.htmx.org/docs/extension-authoring-guide/
+      if (!Drupal.url.isLocal(url.toString())) {
+        Drupal.throwError(
+          new Error(
+            Drupal.t('The callback URL is not local and not trusted: !url', {
+              '!url': url.toString(),
+            }),
+          ),
+        );
+        return false;
+      }
 
       // Send current page state for differential asset loading.
       const pageState = drupalSettings.ajaxPageState;
