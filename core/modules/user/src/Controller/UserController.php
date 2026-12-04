@@ -174,7 +174,8 @@ class UserController extends ControllerBase {
    *
    * @throws \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException
    *   If the pass_reset_timeout or pass_reset_hash are not available in the
-   *   session. Or if $uid is for a blocked user or invalid user ID.
+   *   session. Or if $uid is for a blocked user or invalid user ID. Or if the
+   *   hash verification fails.
    */
   #[Route(
     path: '/user/reset/{uid}',
@@ -209,6 +210,13 @@ class UserController extends ControllerBase {
 
     // Time out, in seconds, until login URL expires.
     $timeout = $this->config('user.settings')->get('password_reset_timeout');
+
+    // Use the HMAC to verify the user account retrieved from storage. If
+    // verification fails, deny access to prevent any information from being
+    // leaked through the user password reset form.
+    if (!$this->oneTimeAuthentication->verifyHmac($user, $timestamp, $hash, $timeout)) {
+      throw new AccessDeniedHttpException();
+    }
 
     $expiration_date = $user->getLastLoginTime() ? $this->dateFormatter->format($timestamp + $timeout) : NULL;
     return $this->formBuilder()->getForm(UserPasswordResetForm::class, $user, $expiration_date, $timestamp, $hash);
