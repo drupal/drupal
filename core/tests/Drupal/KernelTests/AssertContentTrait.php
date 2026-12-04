@@ -261,7 +261,7 @@ trait AssertContentTrait {
    * @param \SimpleXMLElement $element
    *   The element for which to get the options.
    *
-   * @return \SimpleXmlElement[]
+   * @return \SimpleXMLElement[]
    *   Option elements in select.
    */
   protected function getAllOptions(\SimpleXMLElement $element): array {
@@ -600,7 +600,7 @@ trait AssertContentTrait {
   /**
    * Asserts that a field exists in the current page with a given Xpath result.
    *
-   * @param \SimpleXmlElement[] $fields
+   * @param \SimpleXMLElement[] $fields
    *   Xml elements.
    * @param string $value
    *   (optional) Value of the field to assert. You may pass in NULL (default)
