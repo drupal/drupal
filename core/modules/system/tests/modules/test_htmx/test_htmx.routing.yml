@@ -56,6 +56,14 @@ test_htmx.attachments.route_option:
   options:
     _htmx_route: TRUE
 
+test_htmx.attachments.outside:
+  path: '/htmx-test-attachments/outside'
+  defaults:
+    _title: 'Requests outside of Drupal'
+    _controller: '\Drupal\test_htmx\Controller\HtmxTestAttachmentsController::outside'
+  requirements:
+    _permission: 'access content'
+
 test_htmx.attachments.ajax:
   path: '/htmx-test-attachments/ajax'
   defaults:

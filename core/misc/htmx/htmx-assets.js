@@ -19,6 +19,29 @@
   const requestAssetsLoaded = new WeakMap();
 
   /**
+   * Only sends requests to this Drupal installation.
+   *
+   * Same-origin URLs outside the base path, such as another application in a
+   * sibling folder, are not allowed. This matches what ajax.js does.
+   *
+   * @see Drupal.url.isLocal()
+   * @see https://htmx.org/events/#htmx:validateUrl
+   */
+  htmx.on('htmx:validateUrl', (event) => {
+    const url = event.detail.url.toString();
+    if (!Drupal.url.isLocal(url)) {
+      event.preventDefault();
+      Drupal.throwError(
+        new Error(
+          Drupal.t('The callback URL is not local and not trusted: !url', {
+            '!url': url,
+          }),
+        ),
+      );
+    }
+  });
+
+  /**
    *
    */
   htmx.on('htmx:beforeRequest', ({ detail }) => {
