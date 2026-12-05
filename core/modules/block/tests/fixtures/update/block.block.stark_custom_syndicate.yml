@@ -3,7 +3,7 @@ langcode: en
 status: true
 dependencies:
   module:
-    - custom_syndicate
+    - block_test
   theme:
     - stark
 id: stark_custom_syndicate
@@ -16,5 +16,5 @@ settings:
   id: node_syndicate_block
   label: 'RSS feed'
   label_display: '0'
-  provider: custom_syndicate
+  provider: block_test
 visibility: {  }

@@ -42,7 +42,7 @@ class BlockRemoveSyndicateBlocksUpdateTest extends UpdatePathTestBase {
     foreach ($syndicate_blocks as $name) {
       $this->assertSame('node_syndicate_block', $config_factory->get($name)->get('plugin'));
     }
-    $this->assertSame('custom_syndicate', $config_factory->get('block.block.stark_custom_syndicate')->get('settings.provider'));
+    $this->assertSame('block_test', $config_factory->get('block.block.stark_custom_syndicate')->get('settings.provider'));
     $this->assertFalse($config_factory->get('block.block.stark_powered')->isNew());
 
     $this->runUpdates();

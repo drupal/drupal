@@ -142,7 +142,7 @@ trait UpdatePathTestTrait {
           continue;
         }
         $config = $this->config($name);
-        $this->assertConfigSchema($typed_config, $name, $config->get());
+        $this->assertConfigSchema($typed_config, $name, $config->get(), TRUE);
       }
 
       // Ensure that the update hooks updated all entity schema.

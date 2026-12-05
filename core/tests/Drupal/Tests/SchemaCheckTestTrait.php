@@ -23,9 +23,12 @@ trait SchemaCheckTestTrait {
    *   The configuration name.
    * @param array $config_data
    *   The configuration data.
+   * @param bool $validate_constraints
+   *   (optional) Whether to also validate the validation constraints, which
+   *   includes checking for missing required keys. Defaults to FALSE.
    */
-  public function assertConfigSchema(TypedConfigManagerInterface $typed_config, $config_name, $config_data): void {
-    $check = $this->checkConfigSchema($typed_config, $config_name, $config_data);
+  public function assertConfigSchema(TypedConfigManagerInterface $typed_config, $config_name, $config_data, bool $validate_constraints = FALSE): void {
+    $check = $this->checkConfigSchema($typed_config, $config_name, $config_data, $validate_constraints);
     $message = '';
     if ($check === FALSE) {
       $message = 'Error: No schema exists.';
