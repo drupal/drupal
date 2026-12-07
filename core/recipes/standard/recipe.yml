@@ -22,6 +22,7 @@ install:
   - datetime
   - menu_ui
   - options
+  - path
   - navigation
   - field_ui
   - views_ui
