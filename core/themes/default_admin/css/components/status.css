@@ -30,9 +30,7 @@
 :is(#extra-specificity-hack, .admin--core-navigation [data-drupal-admin-styles]) .toolbar-badge,
 .views-field .marker,
 .admin-beta-flag,
-.admin-experimental-flag,
-.pb-project-categories__item,
-.pb-module-page__categories-list-item {
+.admin-experimental-flag {
   color: light-dark(#626262, #c3cbd0);
   background: light-dark(#eee, rgb(255, 255, 255, 0.12));
 }
@@ -40,8 +38,7 @@
 .admin-status--success,
 :is(#extra-specificity-hack, .admin--core-navigation [data-drupal-admin-styles]) .toolbar-badge--success,
 .admin-new-flag,
-.views-field .marker--published,
-.pb-actions .project_status-indicator {
+.views-field .marker--published {
   color: var(--admin-color-text-success);
   background-color: var(--admin-color-bg-success);
 }

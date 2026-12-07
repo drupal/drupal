@@ -23,12 +23,6 @@
   }
 }
 
-html.admin-toolbar-expanded {
-  @media (--admin-medium) {
-    --admin-theme-toolbar-x-offset: var(--drupal-displace-offset-left, 264px);
-  }
-}
-
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) {
   --admin-toolbar-font-family: var(--admin-font-family);
   --admin-toolbar-color-white: var(--admin-color-bg-surface);

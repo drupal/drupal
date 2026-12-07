@@ -35,10 +35,6 @@
     word-wrap: normal;
     inset-block-start: 0;
   }
-
-  .edit-post-header .sticky-form-actions {
-    margin-block-start: 0;
-  }
 }
 
 @keyframes pseudo-throbber {

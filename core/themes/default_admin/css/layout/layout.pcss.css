@@ -56,10 +56,7 @@
     padding: var(--admin-space-s) 0;
     inset-block-start: -1px;
 
-    .admin--navigation &,
-    .admin--vertical-toolbar &,
-    .admin--horizontal-toolbar &,
-    .admin--classic-toolbar & {
+    .admin--navigation & {
       inset-block-start: var(--admin-theme-toolbar-y-offset);
     }
   }
@@ -121,12 +118,6 @@
 
   [id*="block-default-admin-local-actions"] + .sticky-form-actions {
     padding-inline-start: var(--admin-space-xs);
-  }
-
-  @media (--admin-small) {
-    .settings-tray-editable {
-      flex-shrink: 0;
-    }
   }
 }
 

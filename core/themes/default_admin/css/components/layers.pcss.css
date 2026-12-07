@@ -5,7 +5,6 @@
  * @todo Refactor this file out. This file was imported from Default Admin.
  */
 
-/* cspell:ignore imageapi */
 @import "../base/media-queries.pcss.css";
 .layer-wrapper {
   padding: var(--admin-space-s);
@@ -34,7 +33,6 @@
 .views-edit-view,
 .views-preview-wrapper,
 #views-entity-list,
-.admin.my-workbench,
 .media-library-views-form,
 .user-admin-permissions,
 .field-config-form {
@@ -69,7 +67,6 @@
 .views-edit-view,
 .views-preview-wrapper,
 #views-entity-list,
-.admin.my-workbench,
 .media-library-views-form,
 .user-admin-permissions,
 .field-config-form {
@@ -94,8 +91,7 @@
   margin-block-start: 0;
 }
 
-#system-clear-cache + #system-performance-settings,
-.layer-wrapper + .imageapi-optimize-default-pipeline {
+#system-clear-cache + #system-performance-settings {
   margin-block-start: var(--admin-space-l);
 }
 
@@ -117,7 +113,6 @@
       margin-block: 0;
     }
 
-    .winnow-input,
     .table-filter-text {
       width: 100%;
     }

@@ -26,8 +26,4 @@
     inset-block-start: var(--admin-space-xs);
     font-variation-settings: initial;
   }
-
-  html:not(.admin-toolbar-expanded) .toolbar-menu__item--level-1:not(.toolbar-menu__item--has-dropdown) .toolbar-link span {
-    display: none;
-  }
 }

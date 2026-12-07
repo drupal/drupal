@@ -114,7 +114,6 @@
 .form-item__label.form-required::after,
 .fieldset__label.form-required::after,
 .form-required > .fieldset__label::after,
-.horizontal-tab-button .form-required::after,
 .vertical-tabs__menu-link .form-required::after {
   display: inline-block;
   content: "*";
@@ -307,8 +306,4 @@ optgroup {
     mask-position: center center;
     mask-size: 100% 100%;
   }
-}
-
-.length-indicator {
-  margin-block-end: var(--admin-space-l);
 }

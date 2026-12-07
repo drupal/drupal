@@ -13,7 +13,7 @@
  * hard coded while in dark mode.
  */
 
-:not(.form-checkboxes, td, .tabledrag-cell-content__item, .media-library-item__click-to-select-checkbox, .field-content, .ajax-new-content, .tablesaw-cell-content) > .form-type--checkbox {
+:not(.form-checkboxes, td, .tabledrag-cell-content__item, .media-library-item__click-to-select-checkbox, .field-content, .ajax-new-content) > .form-type--checkbox {
   position: relative;
   margin-inline-start: 0;
 

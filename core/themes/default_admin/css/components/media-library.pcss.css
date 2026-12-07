@@ -103,10 +103,6 @@
     margin-block-start: 0;
     margin-inline-end: 0;
   }
-
-  .dropzone-enable .button {
-    margin: 0;
-  }
 }
 
 /* Form within media library that allows you to upload additional media. */

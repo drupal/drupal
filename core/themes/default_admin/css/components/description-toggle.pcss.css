@@ -35,11 +35,6 @@
     background-color: var(--admin-color-primary);
   }
 
-  .field-group-details.help-icon__description-container & {
-    margin-block-start: 0;
-  }
-
-  .field-group-fieldset > .help-icon > &,
   fieldset.media-library-widget .help-icon > &,
   .field--type-datetime fieldset .help-icon > & {
     margin-block-start: 1rem;
@@ -70,7 +65,6 @@
 }
 
 .fieldset__description {
-  .field-group-fieldset > &,
   fieldset.media-library-widget &,
   .field--type-datetime fieldset & {
     padding-inline-start: var(--admin-space-m);

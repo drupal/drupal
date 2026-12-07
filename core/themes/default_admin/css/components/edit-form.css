@@ -31,10 +31,6 @@
     display: none;
   }
 
-  .admin-secondary-toolbar .toolbar-secondary .toolbar-bar .contextual-toolbar-tab {
-    display: none;
-  }
-
   .layout-region--main,
   .layout-region-node-footer {
     width: 100%;
@@ -234,10 +230,6 @@
     .details__wrapper {
       margin: var(--admin-space-l);
     }
-  }
-
-  .redirect-table__path {
-    width: 47%;
   }
 
   .form-type--entity-autocomplete .admin-autocomplete {
