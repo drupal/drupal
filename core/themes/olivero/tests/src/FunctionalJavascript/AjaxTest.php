@@ -39,7 +39,7 @@ class AjaxTest extends WebDriverTestBase {
     // Click on the AJAX link.
     $this->clickLink('Ajax Exception');
     $this->assertSession()
-      ->statusMessageContainsAfterWait("Oops, something went wrong. Check your browser's developer console for more details.", 'error');
+      ->statusMessageContainsAfterWait('Something went wrong (error 500). Try again later.', 'error');
 
     // Check that the message can be closed.
     $this->click('.messages__close');
