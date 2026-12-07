@@ -95,7 +95,8 @@ class WidgetPluginManager extends DefaultPluginManager {
     // - the configuration does not specify a widget class
     // - the field type is not allowed for the widget
     // - the widget is not applicable to the field definition.
-    $definition = $this->getDefinition($configuration['type'], FALSE);
+    // The plugin ID is NULL when the field type has no default widget.
+    $definition = isset($plugin_id) ? $this->getDefinition($plugin_id, FALSE) : NULL;
     if (!isset($definition['class']) || !in_array($field_type, $definition['field_types']) || !$definition['class']::isApplicable($field_definition)) {
       // Grab the default widget for the field type.
       $field_type_definition = $this->fieldTypeManager->getDefinition($field_type);
@@ -149,7 +150,8 @@ class WidgetPluginManager extends DefaultPluginManager {
       $configuration['type'] = $field_type['default_widget'] ?? NULL;
     }
     // Filter out unknown settings, and fill in defaults for missing settings.
-    $default_settings = $this->getDefaultSettings($configuration['type']);
+    // The type is NULL when the field type has no default widget.
+    $default_settings = isset($configuration['type']) ? $this->getDefaultSettings($configuration['type']) : [];
     $configuration['settings'] = array_intersect_key($configuration['settings'], $default_settings) + $default_settings;
 
     return $configuration;
