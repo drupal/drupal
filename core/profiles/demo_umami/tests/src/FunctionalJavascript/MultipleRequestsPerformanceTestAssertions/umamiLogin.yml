@@ -78,5 +78,5 @@ CacheTagGroupedLookups:
     - 'config:user.role.authenticated'
 ScriptCount: 3
 ScriptBytes: 13345
-StylesheetCount: 10
+StylesheetCount: 11
 StylesheetBytes: 32566

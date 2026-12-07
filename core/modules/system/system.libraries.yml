@@ -31,7 +31,7 @@ admin:
   version: VERSION
   css:
     theme:
-      css/system.admin.css: { weight: -10 }
+      css/system.admin.css: { }
   dependencies:
     - system/base
 
