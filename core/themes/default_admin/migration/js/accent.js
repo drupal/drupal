@@ -3,6 +3,13 @@
 ((Drupal, drupalSettings, once) => {
   Drupal.behaviors.adminAccent = {
     attach: function attach(context) {
+      // The theme adds these settings to the pages it renders. Other pages can
+      // load this library without them, for example through the dialog
+      // library that the theme overrides.
+      if (!drupalSettings.defaultAdmin) {
+        return;
+      }
+
       once('adminAccent', 'html', context).forEach(() => {
         // Check dark mode.
         Drupal.adminAccent.checkDarkMode();
