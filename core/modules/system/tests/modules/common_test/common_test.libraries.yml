@@ -51,55 +51,6 @@ no-cache:
   js:
     no_cache.js: { cache: false }
 
-order:
-  js:
-    weight_-3_1.js: { weight: -3 }
-    weight_0_1.js: {}
-    weight_0_2.js: {}
-    weight_-8_1.js: { weight: -8 }
-    weight_-8_2.js: { weight: -8 }
-    weight_-8_3.js: { weight: -8 }
-    http://example.com/weight_-5_1.js: { type: external, weight: -5 }
-    weight_-8_4.js: { weight: -8 }
-    weight_-3_2.js: { weight: -3 }
-    weight_0_3.js: {}
-  css:
-    base:
-      base_weight_0_1.js: {}
-      base_weight_0_2.js: {}
-      base_weight_-8_1.js: { weight: -8 }
-      base_weight_-101_1.js: { weight: -101 }
-    layout:
-      layout_weight_0_1.js: {}
-      layout_weight_0_2.js: {}
-      layout_weight_-8_1.js: { weight: -8 }
-      layout_weight_-101_1.js: { weight: -101 }
-    component:
-      component_weight_0_1.js: {}
-      component_weight_0_2.js: {}
-      component_weight_-8_1.js: { weight: -8}
-      component_weight_-101_1.js: { weight: -101}
-    state:
-      state_weight_0_1.js: {}
-      state_weight_0_2.js: {}
-      state_weight_-8_1.js: { weight: -8}
-      state_weight_-101_1.js: { weight: -101}
-    theme:
-      theme_weight_0_1.js: {}
-      theme_weight_0_2.js: {}
-      theme_weight_-8_1.js: { weight: -8}
-      theme_weight_-101_1.js: { weight: -101}
-
-weight:
-  css:
-    theme:
-      first.css: {}
-      lighter.js: { weight: -1 }
-  js:
-    first.js: {}
-    lighter.js: { weight: -1 }
-    before-jquery.js: { weight: -21 }
-
 before_main:
   js:
     before_main.js: {}

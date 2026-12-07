@@ -118,7 +118,7 @@ admin.jquery.ui:
   version: VERSION
   css:
     component:
-      css/components/jquery.ui/theme.css: { weight: -1 }
+      css/components/jquery.ui/theme.css: {}
 
 admin.drupal.dialog:
   version: VERSION
@@ -192,12 +192,12 @@ system.admin:
   version: VERSION
   css:
     component:
-      css/components/system-admin--admin-list.css: { weight: -10 }
-      css/components/system-admin--links.css: { weight: -10 }
-      css/components/system-admin--modules.css: { weight: -10 }
-      css/components/system-admin--panel.css: { weight: -10 }
+      css/components/system-admin--admin-list.css: {}
+      css/components/system-admin--links.css: {}
+      css/components/system-admin--modules.css: {}
+      css/components/system-admin--panel.css: {}
     layout:
-      css/layout/system-admin--layout.css: { weight: -10 }
+      css/layout/system-admin--layout.css: {}
   dependencies:
     - default_admin/card
 
