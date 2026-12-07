@@ -259,6 +259,47 @@ class UserLoginHttpTest extends BrowserTestBase {
   }
 
   /**
+   * Tests flood control on the password reset route.
+   */
+  public function testPasswordResetFloodControl(): void {
+    $this->config('user.flood')
+      ->set('ip_limit', 100)
+      ->set('user_limit', 3)
+      ->save();
+    $account = $this->drupalCreateUser();
+
+    // Requests within the per-user limit send an email.
+    $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->passwordRequest(['mail' => $account->getEmail()]);
+    $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertCount(3, $this->drupalGetMails());
+
+    // Further requests succeed without sending an email.
+    $response = $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertEquals(200, $response->getStatusCode());
+    $response = $this->passwordRequest(['mail' => $account->getEmail()]);
+    $this->assertEquals(200, $response->getStatusCode());
+    $this->container->get('state')->resetCache();
+    $this->assertCount(3, $this->drupalGetMails());
+
+    // Requests over the per-IP limit are rejected.
+    $this->resetFlood();
+    $this->config('user.flood')
+      ->set('ip_limit', 2)
+      ->save();
+    for ($i = 0; $i < 2; $i++) {
+      $response = $this->passwordRequest(['name' => 'drama llama']);
+      $this->assertEquals(200, $response->getStatusCode());
+    }
+    $response = $this->passwordRequest(['name' => 'drama llama']);
+    $this->assertHttpResponseWithMessage($response, 403, 'Too many password recovery requests from your IP address. It is temporarily blocked. Try again later or contact the site administrator.');
+    $response = $this->passwordRequest(['name' => $account->getAccountName()]);
+    $this->assertEquals(403, $response->getStatusCode());
+    $this->container->get('state')->resetCache();
+    $this->assertCount(3, $this->drupalGetMails());
+  }
+
+  /**
    * Gets a value for a given key from the response.
    *
    * @param \Psr\Http\Message\ResponseInterface $response

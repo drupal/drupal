@@ -307,6 +307,13 @@ class UserAuthenticationController extends ControllerBase implements ContainerIn
       throw new BadRequestHttpException('Missing credentials.name or credentials.mail');
     }
 
+    // Enforce the same flood limits as UserPasswordForm.
+    $flood_config = $this->config('user.flood');
+    if (!$this->userFloodControl->isAllowed('user.password_request_ip', $flood_config->get('ip_limit'), $flood_config->get('ip_window'))) {
+      throw new AccessDeniedHttpException('Too many password recovery requests from your IP address. It is temporarily blocked. Try again later or contact the site administrator.', NULL, Response::HTTP_TOO_MANY_REQUESTS);
+    }
+    $this->userFloodControl->register('user.password_request_ip', $flood_config->get('ip_window'));
+
     // Load by name if provided.
     $identifier = '';
     if (isset($credentials['name'])) {
@@ -327,6 +334,12 @@ class UserAuthenticationController extends ControllerBase implements ContainerIn
         ]);
         return new Response();
       }
+
+      // Fail silently, to not disclose that the account exists.
+      if (!$this->userFloodControl->isAllowed('user.password_request_user', $flood_config->get('user_limit'), $flood_config->get('user_window'), $account->id())) {
+        return new Response();
+      }
+      $this->userFloodControl->register('user.password_request_user', $flood_config->get('user_window'), $account->id());
 
       // Send the password reset email.
       if (!$this->notificationHandler->sendPasswordReset($account)) {
