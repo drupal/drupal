@@ -48,4 +48,24 @@ class FormatterPluginManagerTest extends FieldKernelTestBase {
     $this->assertEquals('field_test_default', $instance->getPluginId());
   }
 
+  /**
+   * Tests a field type without a default formatter.
+   */
+  public function testFieldTypeWithoutDefaultFormatter(): void {
+    /** @var \Drupal\Core\Field\FormatterPluginManager $formatter_plugin_manager */
+    $formatter_plugin_manager = \Drupal::service('plugin.manager.field.formatter');
+
+    // The 'shape' field type has no default formatter.
+    $configuration = $formatter_plugin_manager->prepareConfiguration('shape', []);
+    $this->assertNull($configuration['type']);
+    $this->assertSame([], $configuration['settings']);
+
+    $instance = $formatter_plugin_manager->getInstance([
+      'field_definition' => BaseFieldDefinition::create('shape')->setName('field_shape'),
+      'view_mode' => 'default',
+      'configuration' => [],
+    ]);
+    $this->assertFalse($instance);
+  }
+
 }

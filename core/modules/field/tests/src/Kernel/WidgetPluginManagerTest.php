@@ -60,4 +60,24 @@ class WidgetPluginManagerTest extends FieldKernelTestBase {
     $this->assertEquals('test_field_widget', $instance->getPluginId());
   }
 
+  /**
+   * Tests a field type without a default widget.
+   */
+  public function testFieldTypeWithoutDefaultWidget(): void {
+    /** @var \Drupal\Core\Field\WidgetPluginManager $widget_plugin_manager */
+    $widget_plugin_manager = \Drupal::service('plugin.manager.field.widget');
+
+    // The 'shape' field type has no default widget.
+    $configuration = $widget_plugin_manager->prepareConfiguration('shape', []);
+    $this->assertNull($configuration['type']);
+    $this->assertSame([], $configuration['settings']);
+
+    $instance = $widget_plugin_manager->getInstance([
+      'field_definition' => BaseFieldDefinition::create('shape')->setName('field_shape'),
+      'form_mode' => 'default',
+      'configuration' => [],
+    ]);
+    $this->assertFalse($instance);
+  }
+
 }
