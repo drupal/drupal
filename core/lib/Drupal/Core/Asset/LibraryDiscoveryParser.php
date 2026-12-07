@@ -137,7 +137,20 @@ class LibraryDiscoveryParser {
             $category_weight = 'CSS_' . strtoupper($category);
             assert(defined($category_weight), 'Invalid CSS category: ' . $category . '. See https://www.drupal.org/node/2274843.');
             foreach ($files as $source => $options) {
-              if (!isset($options['weight'])) {
+              if (isset($options['weight'])) {
+                @trigger_error('Setting a custom weight for CSS files is deprecated in drupal:11.5.0 and is removed in drupal:13.0.0. Use library dependencies or before/after declarations instead. See https://www.drupal.org/node/3467489', E_USER_DEPRECATED);
+                // Negative weights for CSS were previously used to put files
+                // before core libraries that set their own negative weights,
+                // but now that the core weights are removed, this can create
+                // CSS ordering bugs. Completely ignore negative weights in
+                // addition to triggering the deprecation. On the other hand,
+                // positive weights while not supported from 13.0.0 are less
+                // likely to create bugs, so continue to respect those for now.
+                if ($options['weight'] < 0) {
+                  $options['weight'] = 0;
+                }
+              }
+              else {
                 $options['weight'] = 0;
               }
               // Apply the corresponding weight defined by CSS_* constants.
@@ -154,9 +167,14 @@ class LibraryDiscoveryParser {
           if (!is_array($options)) {
             $options = [];
           }
-          if ($type == 'js' && isset($options['weight']) && $options['weight'] > 0) {
-            throw new \UnexpectedValueException("The $extension/$id library defines a positive weight for '$source'. Only negative weights are allowed (but should be avoided). Instead of a positive weight, specify accurate dependencies for this library.");
+          if ($type == 'js' && isset($options['weight'])) {
+            if ($options['weight'] > 0) {
+              throw new \UnexpectedValueException("The $extension/$id library defines a positive weight for '$source'. Only negative weights are allowed (but should be avoided). Instead of a positive weight, specify accurate dependencies for this library.");
+            }
+            $options['weight'] = 0;
+            @trigger_error('Setting a custom weight for JavaScript files is deprecated in drupal:11.5.0 and is removed in drupal:13.0.0. Use library dependencies or before/after declarations instead. See https://www.drupal.org/node/3467489', E_USER_DEPRECATED);
           }
+
           // Unconditionally apply default groups for the defined asset files.
           // The library system is a dependency management system. Each library
           // properly specifies its dependencies instead of relying on a custom
