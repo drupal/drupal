@@ -2,13 +2,12 @@
 
 namespace Drupal\field;
 
-use Drupal\Core\Config\Entity\ConfigEntityInterface;
-use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldConfigInterface as CoreFieldConfigInterface;
 
 /**
  * Provides an interface defining a field entity.
  */
-interface FieldConfigInterface extends ConfigEntityInterface, FieldDefinitionInterface {
+interface FieldConfigInterface extends CoreFieldConfigInterface {
 
   /**
    * Gets the deleted flag of the field.
