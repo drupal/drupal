@@ -297,14 +297,7 @@ class ModuleInstaller implements ModuleInstallerInterface {
       \Drupal::getContainer()->set('router.route_provider', \Drupal::service('router.route_provider.lazy_builder'));
     }
 
-    foreach ($module_list as $module) {
-      // Load the module's .module and .install files. Do this for all modules
-      // prior to calling hook_module_preinstall() in order to not pollute the
-      // cache.
-      $this->moduleHandler->load($module);
-      $this->moduleHandler->loadInclude($module, 'install');
-    }
-
+    $this->includeAllModuleFiles();
     foreach ($module_list as $module) {
       // Allow modules to react prior to the installation of a module.
       $this->moduleHandler->invokeAll('module_preinstall', [$module, $sync_status]);
@@ -539,6 +532,7 @@ class ModuleInstaller implements ModuleInstallerInterface {
     }
 
     $sync_status = \Drupal::service('config.installer')->isSyncing();
+    $this->includeAllModuleFiles();
 
     // Only process modules that are enabled. A module is only enabled if it is
     // configured as enabled. Custom or overridden module handlers might contain
@@ -563,7 +557,6 @@ class ModuleInstaller implements ModuleInstallerInterface {
       $this->moduleHandler->invokeAll('module_preuninstall', [$module, $sync_status]);
 
       // Uninstall the module.
-      $this->moduleHandler->loadInclude($module, 'install');
       $this->invoke($module, 'uninstall', [$sync_status]);
 
       // Remove all configuration belonging to the module.
@@ -851,6 +844,20 @@ class ModuleInstaller implements ModuleInstallerInterface {
   protected function invoke(string $module, string $hook, array $args = []): mixed {
     $function = $module . '_' . $hook;
     return function_exists($function) ? $function(... $args) : NULL;
+  }
+
+  /**
+   * Include all .install and .module files for installed modules.
+   *
+   * Explicitly include all modules that are already installed so that module
+   * handler does not error for hooks that were collected but are in files that
+   * are not currently included.
+   */
+  private function includeAllModuleFiles(): void {
+    foreach ($this->moduleHandler->getModuleList() as $module => $extension) {
+      $this->moduleHandler->load($module);
+      $this->moduleHandler->loadInclude($module, 'install');
+    }
   }
 
 }

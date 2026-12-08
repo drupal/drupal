@@ -604,6 +604,13 @@ function drupal_check_module($module) {
   if (is_file($file)) {
     require_once $file;
   }
+
+  // We need to include the install file for all installed modules so
+  // module handler does not fail when getting hook implementations.
+  foreach (\Drupal::moduleHandler()->getModuleList() as $already_installed_module => $already_installed_extension) {
+    \Drupal::moduleHandler()->loadInclude($already_installed_module, 'install');
+  }
+
   // Check requirements.
   $requirements = install_check_class_requirements($extension);
   if (empty($requirements)) {
