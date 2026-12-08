@@ -320,7 +320,7 @@ default:
 
 '🌐️️ PHPUnit Functional':
   <<: [ *with-composer, *test-setup ]
-  parallel: 8
+  parallel: 7
   variables:
     TESTSUITE: functional
     CONCURRENCY: "15"
