@@ -8,6 +8,14 @@ use Drupal\Core\File\FileSystemInterface;
 
 /**
  * Does the actual finding of the directories with metadata files.
+ *
+ * @property-read \Drupal\Core\File\FileSystemInterface $fileSystem
+ *   The deprecated file system service.
+ *
+ * @phpstan-import-type DeprecatedServiceProperty from DeprecatedServicePropertyTrait
+ *
+ * @todo In https://www.drupal.org/node/3642960, remove this import and the
+ *   corresponding @var once PHPStan checks $deprecatedProperties automatically.
  */
 class DirectoryWithMetadataDiscovery extends YamlDirectoryDiscovery {
 
@@ -16,10 +24,17 @@ class DirectoryWithMetadataDiscovery extends YamlDirectoryDiscovery {
   /**
    * The deprecated properties.
    *
+   * @var array<string, DeprecatedServiceProperty>
+   *
    * @see https://www.drupal.org/node/3530869
    */
   protected array $deprecatedProperties = [
-    'fileSystem' => FileSystemInterface::class,
+    'fileSystem' => [
+      'service_id' => FileSystemInterface::class,
+      'deprecation_version' => 'drupal:11.3.0',
+      'removed_version' => 'drupal:13.0.0',
+      'change_record' => 'https://www.drupal.org/node/3530869',
+    ],
   ];
 
   /**
