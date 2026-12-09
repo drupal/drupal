@@ -54,6 +54,8 @@ parameters:
     - modules/system/tests/modules/router_test_directory/src/Controller/TestMissingDependency.php
     # Needs to be skipped until PHPStan recognises the existence of Pdo\Sqlite
     - modules/sqlite/src/Driver/Database/sqlite/SqliteConnection.php
+    # Uses property hooks, which require PHP 8.4.
+    - tests/Drupal/Tests/Core/DependencyInjection/DependencySerializationVirtualPropertyTestDummy.php
 
   ignoreErrors:
     # new static() is a best practice in Drupal, so we cannot fix that.
