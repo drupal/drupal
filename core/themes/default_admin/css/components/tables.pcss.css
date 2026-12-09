@@ -310,6 +310,14 @@ td {
     align-items: center;
   }
 
+  /**
+   * Compound form items (e.g. text fields with a text format selector) wrap
+   * their own nested form items, which must stack instead of sharing a row.
+   */
+  & > .form-item:has(> .form-item) {
+    display: block;
+  }
+
   & > .form-item > .form-item__prefix {
     margin-inline-end: var(--admin-space-xs);
     white-space: nowrap;
@@ -333,6 +341,19 @@ td {
   & > .ajax-new-content > .form-item > .form-element--type-select {
     width: max-content;
     min-width: 100%;
+  }
+}
+
+/**
+ * Multi-value link fields.
+ *
+ * Table-cell form items do not wrap, so the URI description is squeezed
+ * onto the URL field's row. Allow wrapping on this widget only.
+ */
+.field--type-link .field-multiple-table {
+  td > .form-item,
+  td > .ajax-new-content > .form-item {
+    flex-wrap: wrap;
   }
 }
 
