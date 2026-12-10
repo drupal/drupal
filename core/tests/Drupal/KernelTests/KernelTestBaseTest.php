@@ -6,6 +6,7 @@ namespace Drupal\KernelTests;
 
 use Drupal\Component\FileCache\FileCacheFactory;
 use Drupal\Core\Database\Database;
+use Drupal\Core\KeyValueStore\KeyValueFactoryInterface;
 use Drupal\TestTools\Attribute\ShareEnvironment;
 use Drupal\TestTools\Extension\Dump\DebugDump;
 use org\bovigo\vfs\vfsStream;
@@ -14,6 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Psr\Http\Client\ClientExceptionInterface;
 
@@ -339,6 +341,16 @@ class KernelTestBaseTest extends KernelTestBase {
 
     // Test that the module that is providing the database driver is enabled.
     $this->assertSame(1, \Drupal::service('extension.list.module')->get($module)->status);
+  }
+
+  /**
+   * Tests the deprecation of accessing the keyValue property directly.
+   */
+  #[IgnoreDeprecations]
+  public function testGetKeyValuePropertyDeprecation(): void {
+    $this->expectUserDeprecationMessage('Accessing Drupal\KernelTests\KernelTestBaseTest::$keyValue (service: keyvalue) is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. See https://www.drupal.org/node/3629745');
+    // @phpstan-ignore property.notFound (Tests deprecated property access.)
+    $this->assertInstanceOf(KeyValueFactoryInterface::class, $this->keyValue);
   }
 
 }

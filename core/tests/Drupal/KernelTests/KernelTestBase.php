@@ -16,11 +16,11 @@ use Drupal\Core\Database\Database;
 use Drupal\Core\Database\Exception\SchemaDefinitionException;
 use Drupal\Core\Database\SchemaDefinition\Schema;
 use Drupal\Core\DependencyInjection\ContainerBuilder;
+use Drupal\Core\DependencyInjection\DeprecatedServicePropertyTrait;
 use Drupal\Core\DependencyInjection\ServiceProviderInterface;
 use Drupal\Core\Test\KernelTestDrupalKernel;
 use Drupal\Core\Entity\Sql\SqlEntityStorageInterface;
 use Drupal\Core\Extension\ExtensionDiscovery;
-use Drupal\Core\KeyValueStore\KeyValueFactoryInterface;
 use Drupal\Core\Language\Language;
 use Drupal\Core\Routing\RouteObjectInterface;
 use Drupal\Core\Site\Settings;
@@ -99,6 +99,8 @@ use Symfony\Component\Routing\Route;
  * @see \Drupal\Tests\BrowserTestBase
  *
  * @ingroup testing
+ *
+ * @phpstan-import-type DeprecatedServiceProperty from DeprecatedServicePropertyTrait
  */
 abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderInterface {
 
@@ -109,6 +111,7 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
   use ProphecyTrait;
   use BrowserHtmlDebugTrait;
   use HttpKernelUiHelperTrait;
+  use DeprecatedServicePropertyTrait;
 
   /**
    * The class loader.
@@ -205,11 +208,18 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
   private array $bootedModules = [];
 
   /**
-   * The key value factory of the container that booted the test method.
+   * The deprecated properties.
    *
-   * It is not refreshed when the container is rebuilt during the test method.
+   * @var array<string, DeprecatedServiceProperty>
    */
-  protected KeyValueFactoryInterface $keyValue;
+  protected array $deprecatedProperties = [
+    'keyValue' => [
+      'service_id' => 'keyvalue',
+      'deprecation_version' => 'drupal:12.1.0',
+      'removed_version' => 'drupal:13.0.0',
+      'change_record' => 'https://www.drupal.org/node/3629745',
+    ],
+  ];
 
   /**
    * Set to TRUE to strict check all configuration saved.
@@ -438,7 +448,6 @@ abstract class KernelTestBase extends DrupalTestCase implements ServiceProviderI
     $request->attributes->set(RouteObjectInterface::ROUTE_NAME, '<none>');
 
     $this->container = $kernel->getContainer();
-    $this->keyValue = $this->container->get('keyvalue');
     $kernel->preHandle($request);
 
     // Run database tasks and check for errors.
