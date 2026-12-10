@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\locale\Functional;
 
+use Behat\Mink\Element\NodeElement;
 use Drupal\Component\Gettext\PoItem;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\locale\LocaleJs;
@@ -171,6 +172,24 @@ class LocaleJavascriptTranslationTest extends BrowserTestBase {
     $this->assertSession()->responseContains($js_filename);
     // Assert translations JS is included before drupal.js.
     $this->assertLessThan(strpos($content, 'core/misc/drupal.js'), strpos($content, $js_filename));
+
+    // Enable aggregation and assert that all assets can be built.
+    $this->config('system.performance')
+      ->set('js.preprocess', TRUE)
+      ->save();
+
+    $this->drupalGet($prefix);
+    // Need to convert all script tags to their src string upfront as they no
+    // longer exist after the first request.
+    $scripts = $this->getSession()->getPage()->findAll('css', 'script[src]');
+    $scripts_src = array_map(fn (NodeElement $script) => $script->getAttribute('src'), $scripts);
+    foreach ($scripts_src as $script) {
+      $parsed_url = parse_url($script);
+      parse_str($parsed_url['query'], $query_args);
+      $this->drupalGet($parsed_url['path'], ['query' => $query_args]);
+      $this->assertSession()->statusCodeEquals(200);
+    }
+
   }
 
 }
