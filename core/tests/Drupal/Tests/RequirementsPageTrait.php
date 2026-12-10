@@ -19,9 +19,11 @@ trait RequirementsPageTrait {
     $links = $this->getSession()->getPage()->findAll('named', ['link', 'try again']);
 
     // Get the default Drupal core PHP requirements.
-    if ($links && version_compare(phpversion(), PhpRequirements::getMinimumSupportedPhp()) < 0) {
+    if ($links) {
       $this->assertSession()->pageTextNotContains('Errors found');
-      $this->assertWarningSummaries(['PHP']);
+      if (version_compare(phpversion(), PhpRequirements::getMinimumSupportedPhp()) < 0) {
+        $this->assertWarningSummaries(['PHP']);
+      }
       $this->clickLink('try again');
       $this->checkForMetaRefresh();
     }

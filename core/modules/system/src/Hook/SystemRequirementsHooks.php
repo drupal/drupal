@@ -1534,6 +1534,16 @@ class SystemRequirementsHooks {
           }
         }
       }
+      // Add a warning if a site is updating from version prior to 11.5.0.
+      $update_registry = \Drupal::service('update.update_hook_registry');
+      $system_version = $update_registry->getInstalledVersion('system');
+      if ($system_version < 11501) {
+        $requirements['system_older_11_version'] = [
+          'title' => $this->t('Updating from an older release of Drupal 11'),
+          'description' => $this->t('Updating to Drupal 12 from a release older than Drupal 11.5.0 is not recommended. For the most reliable upgrade path, update Drupal core and contributed projects to their latest supported Drupal 11 versions before you update to Drupal 12.'),
+          'severity' => RequirementSeverity::Warning,
+        ];
+      }
     }
 
     // Add warning when twig debug option is enabled.
