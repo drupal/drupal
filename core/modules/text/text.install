@@ -6,16 +6,33 @@
  */
 
 /**
- * Install text_with_summary module.
+ * Installs the text_with_summary module when text_with_summary fields exist.
  */
 function text_update_11001(): void {
+  _text_install_text_with_summary();
+}
+
+/**
+ * Installs text_with_summary on sites where the 11.5 update was skipped.
+ */
+function text_update_12001(): void {
+  _text_install_text_with_summary();
+}
+
+/**
+ * Installs text_with_summary if its field type is in use.
+ */
+function _text_install_text_with_summary(): void {
   if (\Drupal::moduleHandler()->moduleExists('text_with_summary')) {
     return;
   }
-  $storages = \Drupal::entityTypeManager()
-    ->getStorage('field_storage_config')
-    ->loadByProperties(['type' => 'text_with_summary']);
-  if ($storages !== []) {
+  // Query the configuration without loading field storage entities during
+  // the update.
+  $storage_ids = \Drupal::entityQuery('field_storage_config')
+    ->accessCheck(FALSE)
+    ->condition('type', 'text_with_summary')
+    ->execute();
+  if ($storage_ids !== []) {
     \Drupal::service('module_installer')->install(['text_with_summary']);
   }
 }

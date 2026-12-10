@@ -1,0 +1,6 @@
+name: 'Text Summary Update Test'
+type: module
+package: Testing
+version: VERSION
+dependencies:
+  - drupal:text

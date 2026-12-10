@@ -1,0 +1,5 @@
+name: 'Text With Summary test provider'
+type: module
+core_version_requirement: '*'
+dependencies:
+  - drupal:text
