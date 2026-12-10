@@ -98,7 +98,7 @@ class LocaleJs {
     // Add the translation JavaScript file to the page.
     $localeJavascripts = $this->state->get('locale.translation.javascript', []);
     $translationFile = NULL;
-    if (!empty($files) && !empty($localeJavascripts[$languageInterface->getId()])) {
+    if (!empty($localeJavascripts[$languageInterface->getId()])) {
       // Add the translation JavaScript file to the page.
       $translationFile = $dir . '/' . $languageInterface->getId() . '_' . $localeJavascripts[$languageInterface->getId()] . '.js';
     }
