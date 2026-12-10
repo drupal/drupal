@@ -28,6 +28,7 @@ use Drupal\Core\TypedData\DataDefinition;
   category: "formatted_text",
   default_widget: "text_textarea_with_summary",
   default_formatter: "text_default",
+  no_ui: TRUE,
   list_class: TextFieldItemList::class,
 )]
 class TextWithSummaryItem extends TextItemBase {
