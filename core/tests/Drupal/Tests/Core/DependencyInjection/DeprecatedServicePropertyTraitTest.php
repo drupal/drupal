@@ -84,7 +84,7 @@ class DeprecatedServicePropertyTraitTest extends UnitTestCase {
     $container->setAlias(FileSystemInterface::class, 'custom.file_system');
     \Drupal::setContainer($container);
 
-    $discovery = new DirectoryWithMetadataDiscovery([], 'test', 'component');
+    $discovery = new DirectoryWithMetadataDiscovery([], 'test');
     $this->expectUserDeprecationMessage('Accessing ' . DirectoryWithMetadataDiscovery::class . '::$fileSystem (service: ' . FileSystemInterface::class . ') is deprecated in drupal:11.3.0 and is removed from drupal:13.0.0. See https://www.drupal.org/node/3530869');
     $this->assertSame($redirected_file_system, $discovery->fileSystem);
   }
