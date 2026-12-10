@@ -55,6 +55,21 @@ class TextHooks {
   }
 
   /**
+   * Implements hook_field_formatter_info_alter().
+   */
+  #[Hook('field_formatter_info_alter')]
+  public function fieldFormatterInfoAlter(array &$definitions): void {
+    // Support the legacy plugin until the split module takes over.
+    if (!\Drupal::moduleHandler()->moduleExists('text_with_summary')) {
+      foreach (['text_default', 'text_trimmed'] as $formatter_id) {
+        if (isset($definitions[$formatter_id])) {
+          $definitions[$formatter_id]['field_types'][] = 'text_with_summary';
+        }
+      }
+    }
+  }
+
+  /**
    * Implements hook_field_type_category_info_alter().
    */
   #[Hook('field_type_category_info_alter')]

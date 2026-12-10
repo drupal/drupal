@@ -42257,6 +42257,18 @@ $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$format\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/text/src/Plugin/Field/FieldFormatter/TextSummaryOrTrimmedFormatter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$value\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/text/src/Plugin/Field/FieldFormatter/TextSummaryOrTrimmedFormatter.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$format\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/text/src/Plugin/Field/FieldFormatter/TextTrimmedFormatter.php',
 ];
 $ignoreErrors[] = [
@@ -42294,6 +42306,12 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/text/src/Plugin/Field/FieldType/TextItemBase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$summary\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/text/src/Plugin/Field/FieldWidget/TextareaWithSummaryWidget.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$format\\.$#',

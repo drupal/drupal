@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Update functions for the Text Summary Update Test module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_update_dependencies().
+ */
+function text_summary_update_test_update_dependencies(): array {
+  return ['text' => [11001 => ['text_summary_update_test' => 11001]]];
+}
+
+/**
+ * Loads the body field storage definition before the Text module update.
+ */
+function text_summary_update_test_update_11001(): void {
+  $storage = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('node')['body'];
+  \Drupal::keyValue('text_summary_update_test')->set('body_columns', array_keys($storage->getColumns()));
+}
