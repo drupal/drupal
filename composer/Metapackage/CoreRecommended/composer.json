@@ -7,7 +7,7 @@
         "webflo/drupal-core-strict": "*"
     },
     "require": {
-        "drupal/core": "11.5.x-dev",
+        "drupal/core": "11.5.0",
         "asm89/stack-cors": "~v2.4.0",
         "composer/semver": "~3.6.0",
         "doctrine/lexer": "~3.0.3",
