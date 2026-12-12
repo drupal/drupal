@@ -67,6 +67,11 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
   protected $identifierQuotes = ['"', '"'];
 
   /**
+   * Tracks if the SQL mode NO_BACKSLASH_ESCAPES is set.
+   */
+  public protected(set) bool $noBackslashEscapes = FALSE;
+
+  /**
    * {@inheritdoc}
    */
   public function __construct(Mysql $connection, array $connection_options) {
@@ -88,6 +93,8 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
         }
       }
     }
+
+    $this->noBackslashEscapes = str_contains(strtoupper($connection_options['init_commands']['sql_mode'] ?? ''), 'NO_BACKSLASH_ESCAPES');
 
     if ($this->identifierQuotes === ['"', '"'] && !$is_ansi_quotes_mode) {
       $this->identifierQuotes = ['`', '`'];
@@ -330,7 +337,13 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
    * {@inheritdoc}
    */
   public function mapConditionOperator($operator) {
-    // We don't want to override any of the defaults.
+    // With NO_BACKSLASH_ESCAPES a backslash is a literal character in string
+    // literals, so the default ESCAPE '\\' clause would contain two characters.
+    // This is decided per connection, since connections can use different SQL
+    // modes.
+    if ($this->noBackslashEscapes && in_array(strtoupper($operator), ['LIKE', 'NOT LIKE'], TRUE)) {
+      return ['postfix' => " ESCAPE '\\'"];
+    }
     return NULL;
   }
 

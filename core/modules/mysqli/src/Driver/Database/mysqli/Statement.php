@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\mysqli\Driver\Database\mysqli;
 
-use Drupal\Core\Database\Connection;
 use Drupal\Core\Database\Statement\FetchAs;
 use Drupal\Core\Database\Statement\StatementBase;
 
@@ -27,7 +26,7 @@ class Statement extends StatementBase {
   /**
    * Constructs a Statement object.
    *
-   * @param \Drupal\Core\Database\Connection $connection
+   * @param \Drupal\mysqli\Driver\Database\mysqli\Connection $connection
    *   Drupal database connection object.
    * @param \mysqli $clientConnection
    *   Client database connection object.
@@ -46,6 +45,7 @@ class Statement extends StatementBase {
     bool $rowCountEnabled = FALSE,
   ) {
     parent::__construct($connection, $clientConnection, $queryString, $rowCountEnabled);
+    assert($this->connection instanceof Connection);
     $this->setFetchMode(FetchAs::Object);
   }
 
@@ -85,7 +85,7 @@ class Statement extends StatementBase {
       if (!$this->hasClientStatement()) {
         // Replace named placeholders with positional ones if needed.
         $this->paramsPositions = array_flip(array_keys($args));
-        $converter = new NamedPlaceholderConverter();
+        $converter = new NamedPlaceholderConverter($this->connection->noBackslashEscapes);
         $converter->parse($this->queryString, $args);
         [$convertedQueryString, $args] = [$converter->getConvertedSQL(), $converter->getConvertedParameters()];
         $this->clientStatement = $this->clientConnection->prepare($convertedQueryString);

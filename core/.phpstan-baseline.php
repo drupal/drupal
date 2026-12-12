@@ -4424,12 +4424,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Database/Query/Condition.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Static property Drupal\\\\Core\\\\Database\\\\Query\\\\Condition\\:\\:\\$conditionOperatorMap \\(array\\<array\\<string\\>\\>\\) does not accept default value of type array\\<string, array\\<string, bool\\|string\\>\\>\\.$#',
-	'identifier' => 'property.defaultValue',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Database/Query/Condition.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Database\\\\Query\\\\ConditionInterface\\:\\:compile\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -32878,12 +32872,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/mysqli/tests/src/Kernel/mysqli/LargeQueryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$update on object\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/mysqli/tests/src/Kernel/mysqli/SqlModeTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\navigation\\\\Form\\\\LayoutForm\\:\\:redirectOnSubmit\\(\\) has no return type specified\\.$#',

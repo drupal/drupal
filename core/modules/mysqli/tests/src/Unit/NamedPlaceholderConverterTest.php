@@ -25,8 +25,18 @@ class NamedPlaceholderConverterTest extends UnitTestCase {
    * @see ::getConvertedParameters
    */
   #[DataProvider('statementsWithParametersProvider')]
-  public function testParse(string $sql, array $parameters, string $expectedSql, array $expectedParameters): void {
-    $converter = new NamedPlaceholderConverter();
+  public function testParse(
+    string $sql,
+    array $parameters,
+    string $expectedSql,
+    array $expectedParameters,
+    bool $noBackslashEscapes = FALSE,
+    ?string $expectedExceptionMessage = NULL,
+  ): void {
+    if ($expectedExceptionMessage) {
+      $this->expectExceptionMessageIs($expectedExceptionMessage);
+    }
+    $converter = new NamedPlaceholderConverter($noBackslashEscapes);
     $converter->parse($sql, $parameters);
     $this->assertSame($expectedSql, $converter->getConvertedSQL());
     $this->assertSame($expectedParameters, $converter->getConvertedParameters());
@@ -317,7 +327,7 @@ SQL,
       ['qux', 'git'],
     ];
 
-    yield '? placeholders inside comments' => [
+    yield 'Positional placeholders inside comments' => [
       <<<'SQL'
 /*
  * test placeholder ?
@@ -365,6 +375,50 @@ SELECT dummy as "dummy?"
    AND dummy = ?
 SQL,
       ['baz'],
+    ];
+
+    yield 'Backtick escaped by doubling inside backtick quoted identifier' => [
+      "SELECT `it``s :not_a_param ?`, :a_param",
+      [':a_param' => 'qux'],
+      "SELECT `it``s :not_a_param ?`, ?",
+      ['qux'],
+    ];
+
+    yield 'Backslash at the end of a backtick quoted identifier' => [
+      'SELECT `a\`, :a_param FROM `t`',
+      [':a_param' => 'qux'],
+      'SELECT `a\`, ? FROM `t`',
+      ['qux'],
+    ];
+
+    yield 'Single quote escaped by backslash inside single quoted literal' => [
+      "SELECT 'it\'s :not_a_param ?', :a_param",
+      [':a_param' => 'qux'],
+      "SELECT 'it\'s :not_a_param ?', ?",
+      ['qux'],
+    ];
+
+    yield 'Double quote escaped by backslash inside double quoted literal that includes a string part equal to a named parameter' => [
+      'SELECT "a\", :a_param, ", b, :a_param',
+      [':a_param' => 'qux'],
+      'SELECT "a\", :a_param, ", b, ?',
+      ['qux'],
+    ];
+
+    yield 'Double quote escaped by backslash inside double quoted literal' => [
+      'SELECT "say \" :not_a_param ?", :a_param',
+      [':a_param' => 'qux'],
+      'SELECT "say \" :not_a_param ?", ?',
+      ['qux'],
+    ];
+
+    yield 'Double quote escaped by backslash with SQL mode NO_BACKSLASH_ESCAPES set' => [
+      'SELECT "say \" :not_a_param ?", :a_param',
+      [':a_param' => 'qux'],
+      'SELECT "say \" :not_a_param ?", ?',
+      ['qux'],
+      'noBackslashEscapes' => TRUE,
+      'expectedExceptionMessage' => 'Missing Named Parameter not_a_param',
     ];
 
     yield 'Escaped question' => [

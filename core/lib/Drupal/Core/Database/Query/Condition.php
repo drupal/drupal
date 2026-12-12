@@ -13,7 +13,7 @@ class Condition implements ConditionInterface, \Countable {
   /**
    * Provides a map of condition operators to condition operator options.
    *
-   * @var string[][]
+   * @var array<string, array<string, bool|string>>
    */
   protected static $conditionOperatorMap = [
     'BETWEEN' => ['delimiter' => ' AND '],

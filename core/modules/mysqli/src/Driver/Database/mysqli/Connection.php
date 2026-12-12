@@ -45,6 +45,8 @@ class Connection extends BaseMySqlConnection {
       }
     }
 
+    $this->noBackslashEscapes = str_contains(strtoupper($connectionOptions['init_commands']['sql_mode'] ?? ''), 'NO_BACKSLASH_ESCAPES');
+
     if ($this->identifierQuotes === ['"', '"'] && !$isAnsiQuotesMode) {
       $this->identifierQuotes = ['`', '`'];
     }

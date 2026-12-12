@@ -40,7 +40,6 @@ final class NamedPlaceholderConverter {
    * A list of regex patterns for parsing.
    */
   private const string SPECIAL_CHARS = ':\?\'"`\\[\\-\\/';
-  private const string BACKTICK_IDENTIFIER = '`[^`]*`';
   private const string BRACKET_IDENTIFIER = '(?<!\b(?i:ARRAY))\[(?:[^\]])*\]';
   private const string MULTICHAR = ':{2,}';
   private const string NAMED_PARAMETER = ':[a-zA-Z0-9_]+';
@@ -91,12 +90,16 @@ final class NamedPlaceholderConverter {
    */
   private array $convertedParameters = [];
 
-  public function __construct() {
+  public function __construct(
+    bool $noBackslashEscapes = FALSE,
+  ) {
     // Builds the combined regex pattern for parsing.
     $this->sqlPattern = sprintf('(%s)', implode('|', [
-      $this->getAnsiSQLStringLiteralPattern("'"),
-      $this->getAnsiSQLStringLiteralPattern('"'),
-      self::BACKTICK_IDENTIFIER,
+      $this->getMySQLStringLiteralPattern("'", $noBackslashEscapes),
+      $this->getMySQLStringLiteralPattern('"', $noBackslashEscapes),
+      // A backslash is never an escape character in backtick quoted
+      // identifiers, regardless of the SQL mode.
+      $this->getMySQLStringLiteralPattern('`', TRUE),
       self::BRACKET_IDENTIFIER,
       self::MULTICHAR,
       self::ONE_LINE_COMMENT,
@@ -163,16 +166,15 @@ final class NamedPlaceholderConverter {
   }
 
   /**
-   * Helper to return a regex pattern from a delimiter character.
-   *
-   * @param string $delimiter
-   *   A delimiter character.
-   *
-   * @return string
-   *   The regex pattern.
+   * Returns a MySQL string literal pattern.
    */
-  private function getAnsiSQLStringLiteralPattern(string $delimiter): string {
-    return $delimiter . '[^' . $delimiter . ']*' . $delimiter;
+  private function getMySQLStringLiteralPattern(
+    string $delimiter,
+    bool $noBackslashEscapes,
+  ): string {
+    return $noBackslashEscapes ?
+      $delimiter . '(?:' . $delimiter . $delimiter . '|[^' . $delimiter . '])*' . $delimiter :
+      $delimiter . '(?:\\\\.|' . $delimiter . $delimiter . '|[^' . $delimiter . '\\\\])*' . $delimiter;
   }
 
   /**
