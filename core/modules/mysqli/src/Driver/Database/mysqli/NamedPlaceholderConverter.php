@@ -44,7 +44,15 @@ final class NamedPlaceholderConverter {
   private const string MULTICHAR = ':{2,}';
   private const string NAMED_PARAMETER = ':[a-zA-Z0-9_]+';
   private const string POSITIONAL_PARAMETER = '(?<!\\?)\\?(?!\\?)';
-  private const string ONE_LINE_COMMENT = '--[^\r\n]*';
+  // In MySQL and MariaDB, -- starts a single-line comment only when the second
+  // hyphen is followed by a whitespace or control character. Otherwise, the
+  // two hyphens are treated as minus operators (for example, 1--2 means 1
+  // minus -2).
+  // The lookahead checks for this required whitespace or control character
+  // without consuming it, so a newline immediately after -- remains available
+  // in the pattern to end the comment.
+  // @see https://dev.mysql.com/doc/refman/8.4/en/comments.html
+  private const string ONE_LINE_COMMENT = '--(?=[\s\x00-\x08\x0B\x0C\x0E-\x1F])[^\r\n]*';
   private const string MULTI_LINE_COMMENT = '/\*([^*]+|\*+[^/*])*\**\*/';
   private const string SPECIAL = '[' . self::SPECIAL_CHARS . ']';
   private const string OTHER = '[^' . self::SPECIAL_CHARS . ']+';

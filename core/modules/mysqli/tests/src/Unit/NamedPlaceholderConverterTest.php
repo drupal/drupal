@@ -377,6 +377,69 @@ SQL,
       ['baz'],
     ];
 
+    yield 'Double minus stops being a comment at the end of the line' => [
+      <<<'SQL'
+SELECT * FROM foo
+ WHERE bar = 1--2
+   AND baz = :a_param
+SQL,
+      [':a_param' => 'qux'],
+      <<<'SQL'
+SELECT * FROM foo
+ WHERE bar = 1--2
+   AND baz = ?
+SQL,
+      ['qux'],
+    ];
+
+    yield 'Placeholder after a double minus on the same line' => [
+      'SELECT * FROM foo WHERE bar = 1--2 AND baz = :a_param',
+      [':a_param' => 'qux'],
+      'SELECT * FROM foo WHERE bar = 1--2 AND baz = ?',
+      ['qux'],
+    ];
+
+    yield 'Comment with nothing between the dashes and the newline' => [
+      <<<'SQL'
+SELECT * FROM foo WHERE bar = 1 --
+   AND baz = :a_param
+SQL,
+      [':a_param' => 'qux'],
+      <<<'SQL'
+SELECT * FROM foo WHERE bar = 1 --
+   AND baz = ?
+SQL,
+      ['qux'],
+    ];
+
+    yield 'Statement ending with the dashes of a comment' => [
+      'SELECT * FROM foo WHERE bar = :a_param --',
+      [':a_param' => 'qux'],
+      'SELECT * FROM foo WHERE bar = ? --',
+      ['qux'],
+    ];
+
+    yield 'Double minus inside quoted strings' => [
+      <<<'SQL'
+SELECT * FROM foo
+ WHERE bar = 'a -- :not_a_param1' AND baz = :a_param1
+   AND bar = "b -- :not_a_param2" AND baz = :a_param2
+   AND bar = 'c--d' AND baz = :a_param3
+   AND bar = '--' AND baz = :a_param4
+   AND `e -- f` = :a_param5
+SQL,
+      [':a_param1' => 'qux', ':a_param2' => 'git', ':a_param3' => 'foo', ':a_param4' => 'bar', ':a_param5' => 'baz'],
+      <<<'SQL'
+SELECT * FROM foo
+ WHERE bar = 'a -- :not_a_param1' AND baz = ?
+   AND bar = "b -- :not_a_param2" AND baz = ?
+   AND bar = 'c--d' AND baz = ?
+   AND bar = '--' AND baz = ?
+   AND `e -- f` = ?
+SQL,
+      ['qux', 'git', 'foo', 'bar', 'baz'],
+    ];
+
     yield 'Backtick escaped by doubling inside backtick quoted identifier' => [
       "SELECT `it``s :not_a_param ?`, :a_param",
       [':a_param' => 'qux'],
