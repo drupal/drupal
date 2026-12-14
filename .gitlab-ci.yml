@@ -201,8 +201,9 @@ default:
   allow_failure:
     # It's not possible to set allow failure conditional on a possible value of
     # the matrix, so we intercept failure from the script and exit with a code
-    # that we allow here.
-    exit_codes: 100
+    # that we allow here. It is important this code does not clash with exit
+    # codes from Composer or PHPUnit.
+    exit_codes: 42
   variables:
     KUBERNETES_CPU_REQUEST: "4"
     CONCURRENCY: 24
@@ -215,7 +216,7 @@ default:
     - sudo -u www-data -E -H php ./core/scripts/run-tests.sh --color --keep-results --types "PHPUnit-Unit" --concurrency "$CONCURRENCY" --repeat "1" --sqlite ":memory:" --verbose --non-html --all || EXIT_CODE=$?
     # Allow failure for the next PHP major.
     - |
-      [[ $EXIT_CODE != 0 && $_TARGET_PHP == $NEXT_PHP_MAJOR ]] && exit 100
+      [[ $EXIT_CODE != 0 && $_TARGET_PHP == $NEXT_PHP_MAJOR ]] && exit 42
     - exit $EXIT_CODE
   after_script:
     - sed -i "s#$CI_PROJECT_DIR/##" ./sites/default/files/simpletest/phpunit-*.xml || true
@@ -240,8 +241,9 @@ default:
   allow_failure:
     # It's not possible to set allow failure conditional on a possible value of
     # the matrix, so we intercept failure from the script and exit with a code
-    # that we allow here.
-    exit_codes: 100
+    # that we allow here. It is important this code does not clash with exit
+    # codes from Composer or PHPUnit.
+    exit_codes: 42
   variables:
     KUBERNETES_CPU_REQUEST: "2"
     _ARTIFACTS_DIR: "test-artifacts/phpunit"
@@ -265,7 +267,7 @@ default:
     - vendor/bin/phpunit -c core/tests/Drupal/Tests/Component --testsuite unit-component --colors=always --testdox --log-junit $_ARTIFACTS_DIR/junit.xml --fail-on-deprecation $_FAIL_ON_PHPUNIT_DEPRECATION $_PHPUNIT_COVERAGE || EXIT_CODE=$?
     # Allow failure for the next PHP major.
     - |
-      [[ $EXIT_CODE != 0 && $_TARGET_PHP == $NEXT_PHP_MAJOR ]] && exit 100
+      [[ $EXIT_CODE != 0 && $_TARGET_PHP == $NEXT_PHP_MAJOR ]] && exit 42
     - exit $EXIT_CODE
   after_script:
     # Process the coverage text report to produce an OpenMetrics report.
