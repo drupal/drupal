@@ -20,5 +20,9 @@
 
   &.visually-hidden.focusable:focus {
     position: absolute !important;
+    inset-block-start: calc(var(--outline-size) + var(--outline-offset));
+    inset-inline-start: calc(var(--outline-size) + var(--outline-offset));
+    outline: var(--focus-outline);
+    outline-offset: var(--outline-offset);
   }
 }
