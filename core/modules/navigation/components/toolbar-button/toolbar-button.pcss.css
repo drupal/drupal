@@ -249,6 +249,10 @@
 
     .toolbar-button--expand--down[aria-expanded="true"] & {
       rotate: -90deg;
+
+      [dir="rtl"] & {
+        rotate: 270deg;
+      }
     }
   }
 

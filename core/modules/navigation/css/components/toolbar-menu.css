@@ -148,15 +148,11 @@
     block-size: var(--admin-toolbar-space-16);
     inline-size: var(--admin-toolbar-space-16);
 
-    [dir="rtl"] & {
-      rotate: 90deg;
-    }
-
     [aria-expanded="true"] & {
       rotate: -90deg;
 
       [dir="rtl"] & {
-        rotate: none;
+        rotate: 270deg;
       }
     }
   }
