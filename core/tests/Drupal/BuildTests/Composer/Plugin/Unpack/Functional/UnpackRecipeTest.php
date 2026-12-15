@@ -10,6 +10,7 @@ use Drupal\BuildTests\Framework\BuildTestBase;
 use Drupal\Tests\Composer\Plugin\ExecTrait;
 use Drupal\Tests\Composer\Plugin\Unpack\Fixtures;
 use PHPUnit\Framework\Attributes\Group;
+use Symfony\Component\Finder\Finder;
 
 /**
  * Tests recipe unpacking.
@@ -49,6 +50,16 @@ class UnpackRecipeTest extends BuildTestBase {
       'COMPOSER_INSTALLERS' => InstalledVersions::getInstallPath('composer/installers'),
     ];
     $this->fixtures->cloneFixtureProjects($this->fixturesDir, $replacements);
+
+    // The recipes' `composer.json` files shouldn't have an explicit version;
+    // Composer should infer it.
+    $finder = Finder::create()
+      ->files()
+      ->name('composer.json')
+      ->in($this->fixturesDir . '/recipes');
+    foreach ($finder as $composer_json) {
+      $this->assertArrayNotHasKey('version', $this->getFileContents($composer_json->getPathname()));
+    }
   }
 
   /**
@@ -627,6 +638,36 @@ class UnpackRecipeTest extends BuildTestBase {
       'fixtures/theme-a',
       'wikimedia/composer-merge-plugin',
     ], array_column($root_composer_lock['packages'], 'name'));
+  }
+
+  /**
+   * Tests that unpacked recipe versions are stored in a file.
+   */
+  public function testVersionsStored(): void {
+    // Set explicit versions in the fixture recipes, so we can test that those
+    // versions were recorded in recipe-unpack.json.
+    $versions = [
+      'composer-recipe-a' => '1.0.0',
+      'composer-recipe-b' => '2.0.0',
+    ];
+    foreach ($versions as $recipe => $version) {
+      $composer_json = $this->fixturesDir . "/recipes/$recipe/composer.json";
+      $composer = $this->getFileContents($composer_json);
+      $composer['version'] = $version;
+      file_put_contents($composer_json, json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    }
+
+    $root_project_path = $this->fixturesDir . '/composer-root';
+    $this->runComposer('install');
+
+    $stdout = $this->runComposer('require fixtures/recipe-a');
+    $this->doTestRecipeAUnpacked($root_project_path, $stdout);
+
+    // The unpacked versions should have been written to a catalog file.
+    $this->assertSame([
+      'fixtures/recipe-a' => '1.0.0',
+      'fixtures/recipe-b' => '2.0.0',
+    ], $this->getFileContents($root_project_path . '/recipe-unpack.json'));
   }
 
   /**

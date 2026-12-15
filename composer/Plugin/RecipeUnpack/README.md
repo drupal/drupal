@@ -123,6 +123,7 @@ file:
    - `composer.lock`
    - `vendor/composer/installed.json`
    - `vendor/composer/installed.php`
+4. The name and version of the unpacked recipe(s) are written to a file called `recipe-unpack.json`, which lives next to `composer.json`. You should commit it to your repository.
 
 ## Cases Where Recipes Will Not Be Unpacked
 
