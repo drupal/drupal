@@ -10,6 +10,7 @@ use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\Query\QueryInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
+use Drupal\Core\Http\Exception\CacheableBadRequestHttpException;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\TypedData\DataReferenceDefinitionInterface;
 use Drupal\jsonapi\JsonApiFilter;
@@ -37,6 +38,13 @@ use Drupal\jsonapi\Query\Filter;
  * @see jsonapi.api.php
  */
 class TemporaryQueryGuard {
+
+  /**
+   * The maximum number of AND groups the filter conditions may be repeated in.
+   *
+   * @see ::secureConditionGroup()
+   */
+  private const MAX_ALTERNATIVES = 64;
 
   /**
    * The entity field manager.
@@ -77,23 +85,310 @@ class TemporaryQueryGuard {
   }
 
   /**
-   * Applies access controls to an entity query.
+   * Applies a filter and access controls to an entity query.
    *
-   * @param \Drupal\jsonapi\Query\Filter $filter
-   *   The filters applicable to the query.
+   * The filter conditions are applied together with the access conditions of
+   * the entities that they reach through entity references. See
+   * ::secureConditionGroup().
+   *
+   * Config entity queries perform no access checking, so view access is
+   * checked on each entity up front. See ::secureConfigEntityQuery().
+   *
+   * @param \Drupal\jsonapi\Query\Filter|null $filter
+   *   The filters applicable to the query, if any.
    * @param \Drupal\Core\Entity\Query\QueryInterface $query
-   *   The query to which access controls should be applied.
+   *   The query to which the filter and access controls should be applied.
    * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
    *   Collects cacheability for the query.
+   * @param string[] $sort_fields
+   *   (optional) The internal field names the query is sorted by.
    */
-  public static function applyAccessControls(Filter $filter, QueryInterface $query, CacheableMetadata $cacheability) {
+  public static function applyAccessControls(?Filter $filter, QueryInterface $query, CacheableMetadata $cacheability, array $sort_fields = []) {
     assert(static::$fieldManager !== NULL);
     assert(static::$moduleHandler !== NULL);
-    $filtered_fields = static::collectFilteredFields($filter->root());
+    $entity_type_id = $query->getEntityTypeId();
+    if ($filter) {
+      $secured_filter = new Filter(self::secureConditionGroup($filter->root(), $entity_type_id, $cacheability));
+      $query->condition($secured_filter->queryCondition($query));
+    }
+    $filtered_fields = $filter ? static::collectFilteredFields($filter->root()) : [];
+    $entity_type = \Drupal::entityTypeManager()->getDefinition($entity_type_id);
+    if ($entity_type instanceof ConfigEntityTypeInterface) {
+      static::secureConfigEntityQuery($query, $entity_type, array_merge($filtered_fields, $sort_fields), $cacheability);
+      return;
+    }
     $field_specifiers = array_map(function ($field) {
       return explode('.', $field);
     }, $filtered_fields);
-    static::secureQuery($query, $query->getEntityTypeId(), static::buildTree($field_specifiers), $cacheability);
+    static::secureQuery($query, $entity_type_id, static::buildTree($field_specifiers), $cacheability);
+
+    // ::secureQuery() only applies the access condition of the queried entity
+    // type to filtered queries. Inaccessible entities are left out after
+    // loading, but they still take up a position in a sorted list, which
+    // discloses how their sort field values compare to those of accessible
+    // entities. So apply the access condition to sorted queries too, unless
+    // they are only sorted by ID or UUID.
+    $default_order_fields = array_filter([
+      $entity_type->getKey('id'),
+      $entity_type->getKey('uuid'),
+    ]);
+    $sorted_by_non_default_field = (bool) array_diff($sort_fields, $default_order_fields);
+    if (!$filtered_fields && $sorted_by_non_default_field) {
+      // An always FALSE condition would leave out all entities, but the user
+      // may be able to view some of them. Leave those to the access check
+      // after loading.
+      $known_subsets = static::getAccessConditionForKnownSubsets($entity_type, \Drupal::currentUser(), $cacheability);
+      if ($known_subsets != static::alwaysFalse($entity_type)) {
+        static::applyAccessConditions($query, $entity_type_id, NULL, $cacheability);
+      }
+    }
+  }
+
+  /**
+   * Adds the access conditions of the entities that filter conditions reach.
+   *
+   * The filter condition field_tags.entity.name = 'Alpaca' reaches the terms
+   * referenced by field_tags. The term that matches must be one the user may
+   * view. So the filter condition and the term's access condition,
+   * field_tags.entity.status = 1, must be checked against the same term.
+   *
+   * An entity query joins a multi-value field again for each group that is a
+   * member of an AND group. The fields after it in the path, such as the term
+   * name, are joined again too. Members of an OR group share its joins. Take a
+   * node that references a published term "Llama" and an unpublished term
+   * "Alpaca". If the access condition were in a group of its own, "Alpaca"
+   * could match the filter and "Llama" the access condition. So the access
+   * condition is added to the filter condition's group:
+   * @code
+   * AND(field_tags.entity.name = 'Alpaca', field_tags.entity.status = 1)
+   * @endcode
+   *
+   * Some access conditions are groups. A user may view a node that is
+   * published or that they own: OR(status = 1, uid = <current user>). As a
+   * nested group, this would get joins of its own. So the filter conditions are
+   * repeated for each way the access condition can be met. For the filter
+   * field_related.entity.title = 'Draft', where field_related is a multi-value
+   * node reference:
+   * @code
+   * OR(
+   *   AND(
+   *     field_related.entity.title = 'Draft',
+   *     field_related.entity.status = 1,
+   *   ),
+   *   AND(
+   *     field_related.entity.title = 'Draft',
+   *     field_related.entity.uid = <current user>,
+   *   ),
+   * )
+   * @endcode
+   * Each reference that a filter goes through multiplies the number of AND
+   * groups, so their number is limited by self::MAX_ALTERNATIVES.
+   *
+   * A single-value field, such as uid, is joined only once for the whole query,
+   * as long as no field before it in the path is multi-value. The access
+   * condition of such a reference is nested as it is. It is combined with the
+   * conditions that go through the reference:
+   * @code
+   * OR(
+   *   AND(uid.entity.name = 'Alpaca', <access condition of the user>),
+   *   title = 'Llama',
+   * )
+   * @endcode
+   *
+   * @param \Drupal\jsonapi\Query\EntityConditionGroup $group
+   *   The condition group to secure.
+   * @param string $entity_type_id
+   *   The entity type ID of the query.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects cacheability for the query.
+   *
+   * @return \Drupal\jsonapi\Query\EntityConditionGroup
+   *   The secured condition group.
+   *
+   * @throws \Drupal\Core\Http\Exception\CacheableBadRequestHttpException
+   *   Thrown when the filter conditions would be repeated too many times.
+   */
+  private static function secureConditionGroup(EntityConditionGroup $group, string $entity_type_id, CacheableMetadata $cacheability): EntityConditionGroup {
+    $is_and_group = $group->conjunction() === 'AND';
+    $condition_sets = [];
+    $subgroups = [];
+    foreach ($group->members() as $key => $member) {
+      if ($member instanceof EntityConditionGroup) {
+        $subgroups[] = self::secureConditionGroup($member, $entity_type_id, $cacheability);
+      }
+      else {
+        // In an AND group, conditions on the same field are kept together, so
+        // they are checked against the same field item. In an OR group, each
+        // condition is handled on its own.
+        $set_key = $is_and_group ? explode('.', $member->field(), 2)[0] : $key;
+        $condition_sets[$set_key][] = $member;
+      }
+    }
+
+    $members = [];
+    foreach ($condition_sets as $conditions) {
+      $access_conditions = [];
+      foreach ($conditions as $condition) {
+        // The access conditions are keyed by the path of their reference, so
+        // += adds each one only once, even when several conditions go through
+        // the same reference.
+        $access_conditions += self::getReferenceAccessConditions($entity_type_id, $condition->field(), $cacheability);
+      }
+      if (!$access_conditions) {
+        array_push($members, ...$conditions);
+        continue;
+      }
+      // Each alternative is a list of conditions that must all be met.
+      $alternatives = [$conditions];
+      foreach ($access_conditions as [$access_condition, $is_multiple]) {
+        // A reference with no multi-value field in its path is joined only
+        // once, so its access condition can be nested as it is.
+        $access_alternatives = $is_multiple ? self::getAlternatives($access_condition) : [[$access_condition]];
+        $alternatives = self::combineAlternatives($alternatives, $access_alternatives);
+        // The client decides how many references the filter goes through, and
+        // each one multiplies the number of alternatives.
+        if (count($alternatives) > self::MAX_ALTERNATIVES) {
+          $cacheability->addCacheContexts(['url.query_args:filter']);
+          throw new CacheableBadRequestHttpException($cacheability, 'Invalid nested filtering. The filter follows too many relationships.');
+        }
+      }
+      // The AND groups are members of one OR group, so they share its joins.
+      $alternatives = array_map(function (array $alternative) {
+        return new EntityConditionGroup('AND', $alternative);
+      }, $alternatives);
+      $members[] = count($alternatives) === 1 ? $alternatives[0] : new EntityConditionGroup('OR', $alternatives);
+    }
+    return new EntityConditionGroup($group->conjunction(), array_merge($members, $subgroups));
+  }
+
+  /**
+   * Gets the access conditions of the references in a condition field path.
+   *
+   * @param string $entity_type_id
+   *   The entity type ID of the query.
+   * @param string $field
+   *   An entity query condition field.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects cacheability for the query.
+   *
+   * @return array{\Drupal\jsonapi\Query\EntityConditionGroup, bool}[]
+   *   Pairs of an access condition and whether the path up to and including
+   *   the reference field has a multi-value field. The fields of the access
+   *   condition are prefixed with the path up to the reference. The pairs are
+   *   keyed by that path.
+   */
+  private static function getReferenceAccessConditions(string $entity_type_id, string $field, CacheableMetadata $cacheability): array {
+    $access_conditions = [];
+    $field_prefix = NULL;
+    $field_storage_definition = NULL;
+    $is_multiple = FALSE;
+    foreach (explode('.', $field) as $specifier) {
+      $field_prefix = is_null($field_prefix) ? $specifier : "$field_prefix.$specifier";
+      if (is_null($field_storage_definition)) {
+        // Either this is the first specifier, or the previous specifier was a
+        // data reference, so the specifier must be a field name. Config entity
+        // types are not fieldable.
+        // @see ::secureQuery()
+        if (\Drupal::entityTypeManager()->getDefinition($entity_type_id) instanceof ConfigEntityTypeInterface) {
+          break;
+        }
+        $field_storage_definition = static::$fieldManager->getFieldStorageDefinitions($entity_type_id)[$specifier];
+        $is_multiple = $is_multiple || $field_storage_definition->isMultiple();
+        continue;
+      }
+      $split_specifier = explode(':', $specifier, 2);
+      [$property_name, $target_entity_type_id] = array_merge($split_specifier, count($split_specifier) === 2 ? [] : [NULL]);
+      $property_definition = $field_storage_definition->getPropertyDefinition($property_name);
+      if ($property_definition instanceof DataReferenceDefinitionInterface) {
+        $entity_type_id = $target_entity_type_id ?: $field_storage_definition->getSetting('target_type');
+        if ($access_condition = static::getAccessCondition($entity_type_id, $cacheability)) {
+          $access_conditions[$field_prefix] = [
+            static::addConditionFieldPrefix($access_condition, $field_prefix),
+            $is_multiple,
+          ];
+        }
+        $field_storage_definition = NULL;
+      }
+      // Otherwise, the specifier is a delta or a field property, and the next
+      // specifier, if any, belongs to the same field.
+    }
+    return $access_conditions;
+  }
+
+  /**
+   * Gets the alternative ways in which a condition group can be satisfied.
+   *
+   * @param \Drupal\jsonapi\Query\EntityConditionGroup $group
+   *   The condition group.
+   *
+   * @return \Drupal\jsonapi\Query\EntityCondition[][]
+   *   A list of alternatives. The group is satisfied when all of the conditions
+   *   of at least one alternative are satisfied.
+   */
+  private static function getAlternatives(EntityConditionGroup $group): array {
+    $is_and_group = $group->conjunction() === 'AND';
+    $alternatives = $is_and_group ? [[]] : [];
+    foreach ($group->members() as $member) {
+      $member_alternatives = $member instanceof EntityConditionGroup ? self::getAlternatives($member) : [[$member]];
+      $alternatives = $is_and_group
+        ? self::combineAlternatives($alternatives, $member_alternatives)
+        : array_merge($alternatives, $member_alternatives);
+    }
+    // Like in an entity query, a group without conditions restricts nothing.
+    return $alternatives ?: [[]];
+  }
+
+  /**
+   * Combines two lists of alternatives that must both be satisfied.
+   *
+   * @param array<array<\Drupal\jsonapi\Query\EntityCondition|\Drupal\jsonapi\Query\EntityConditionGroup>> $alternatives
+   *   A list of alternatives.
+   * @param array<array<\Drupal\jsonapi\Query\EntityCondition|\Drupal\jsonapi\Query\EntityConditionGroup>> $other_alternatives
+   *   Another list of alternatives.
+   *
+   * @return array<array<\Drupal\jsonapi\Query\EntityCondition|\Drupal\jsonapi\Query\EntityConditionGroup>>
+   *   Each alternative of the first list merged with each alternative of the
+   *   second list.
+   */
+  private static function combineAlternatives(array $alternatives, array $other_alternatives): array {
+    $combined = [];
+    foreach ($alternatives as $alternative) {
+      foreach ($other_alternatives as $other_alternative) {
+        $combined[] = array_merge($alternative, $other_alternative);
+      }
+    }
+    return $combined;
+  }
+
+  /**
+   * Restricts a config entity query to the entities the user may view.
+   *
+   * Entities of which the user may only view the label are excluded if the
+   * query filters or sorts on anything other than the label or the UUID, as
+   * those are the only values such entities disclose.
+   *
+   * @param \Drupal\Core\Entity\Query\QueryInterface $query
+   *   A config entity query.
+   * @param \Drupal\Core\Config\Entity\ConfigEntityTypeInterface $entity_type
+   *   The query's config entity type.
+   * @param string[] $fields
+   *   The internal field names that the query filters or sorts by.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects cacheability for the query.
+   *
+   * @see \Drupal\jsonapi\JsonApiResource\LabelOnlyResourceObject
+   */
+  protected static function secureConfigEntityQuery(QueryInterface $query, ConfigEntityTypeInterface $entity_type, array $fields, CacheableMetadata $cacheability): void {
+    $label_key = $entity_type->getKey('label');
+    $include_label_only = $label_key && !array_diff($fields, array_filter([$label_key, $entity_type->getKey('uuid')]));
+    $accessible_ids = static::getAccessibleConfigEntityIds($entity_type, \Drupal::currentUser(), $cacheability, $include_label_only);
+    if ($accessible_ids !== NULL) {
+      // A top-level ID condition lets the config entity query read only the
+      // matching config records. Unlike in content entity queries, an empty
+      // $accessible_ids array matches no entities.
+      // @see \Drupal\Core\Config\Entity\Query\Query::loadRecords()
+      $query->condition($entity_type->getKey('id'), $accessible_ids, 'IN');
+    }
   }
 
   /**
@@ -161,11 +456,12 @@ class TemporaryQueryGuard {
         if ($property_definition instanceof DataReferenceDefinitionInterface) {
           // Because the filter is following an entity reference, ensure
           // access is respected on those targeted entities.
+          // ::secureConditionGroup() adds the access conditions next to the
+          // filter conditions. The query tags invoke the query alter hooks.
           // Examples:
           // - node_query_node_access_alter()
           $target_entity_type_id = $target_entity_type_id ?: $field_storage_definition->getSetting('target_type');
           $query->addTag("{$target_entity_type_id}_access");
-          static::applyAccessConditions($query, $target_entity_type_id, $child_prefix, $cacheability);
           // Keep descending the tree.
           static::secureQuery($query, $target_entity_type_id, $children, $cacheability, $child_prefix);
         }
@@ -401,6 +697,54 @@ class TemporaryQueryGuard {
 
     // Otherwise return the single condition.
     return $conditions[0];
+  }
+
+  /**
+   * Gets the IDs of the config entities that a user may view.
+   *
+   * Config entity queries perform no access checking, so access is checked on
+   * each entity up front.
+   *
+   * @param \Drupal\Core\Config\Entity\ConfigEntityTypeInterface $entity_type
+   *   The config entity type.
+   * @param \Drupal\Core\Session\AccountInterface $account
+   *   The account for which to check access.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects cacheability for the query.
+   * @param bool $include_label_only
+   *   Whether to include entities of which the user may only view the label.
+   *
+   * @return string[]|null
+   *   The IDs of the accessible config entities, or NULL if the user may filter
+   *   among all of them, so the query does not need to be restricted.
+   */
+  protected static function getAccessibleConfigEntityIds(ConfigEntityTypeInterface $entity_type, AccountInterface $account, CacheableMetadata $cacheability, bool $include_label_only): ?array {
+    // No restriction is needed if access is allowed for all entities.
+    $access_results = static::getAccessResultsFromEntityFilterHook($entity_type, $account);
+    $cacheability->addCacheableDependency($access_results[JsonApiFilter::AMONG_ALL]);
+    if ($access_results[JsonApiFilter::AMONG_ALL]->isAllowed()) {
+      return NULL;
+    }
+
+    // Otherwise, only allow the entities the user may view, and optionally
+    // those of which the user may view the label.
+    // @see \Drupal\jsonapi\Access\EntityAccessChecker::getAccessCheckedResourceObject()
+    $accessible_ids = [];
+    $entities = \Drupal::entityTypeManager()->getStorage($entity_type->id())->loadMultiple();
+    foreach ($entities as $id => $entity) {
+      $access = $entity->access('view', $account, TRUE);
+      $cacheability->addCacheableDependency($access);
+      if (!$access->isAllowed() && $include_label_only) {
+        $access = $entity->access('view label', $account, TRUE);
+        $cacheability->addCacheableDependency($access);
+      }
+      if ($access->isAllowed()) {
+        // PHP converts numeric string array keys, such as '1', to integers.
+        $accessible_ids[] = (string) $id;
+      }
+    }
+    $cacheability->addCacheTags($entity_type->getListCacheTags());
+    return $accessible_ids;
   }
 
   /**

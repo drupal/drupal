@@ -215,8 +215,10 @@ class Tables implements TablesInterface {
             $relationship_specifier = $specifiers[$key + 1];
             $propertyDefinitions = $field_storage->getPropertyDefinitions();
 
-            // Prepare the next index prefix.
-            $next_index_prefix = "$relationship_specifier.$column";
+            // Prepare the next index prefix. Include the field name, so that
+            // relationships followed through different fields do not share
+            // the tables joined after them.
+            $next_index_prefix = "$specifier.$relationship_specifier.$column";
           }
         }
         if ($index_prefix === '' && $field_storage->isMultiple()) {
@@ -323,7 +325,9 @@ class Tables implements TablesInterface {
         if (!$propertyDefinitions) {
           $propertyDefinitions = $field_storage->getPropertyDefinitions();
           $relationship_specifier = $specifiers[$key + 1];
-          $next_index_prefix = $relationship_specifier;
+          // Include the field name, so that relationships followed through
+          // different fields do not share the tables joined after them.
+          $next_index_prefix = "$specifier.$relationship_specifier";
         }
         $entity_type_id = NULL;
         // Relationship specifier can also contain the entity type ID, i.e.

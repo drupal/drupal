@@ -971,23 +971,27 @@ class EntityResource {
     // Ensure that access checking is performed on the query.
     $query->accessCheck(TRUE);
 
-    // Compute and apply an entity query condition from the filter parameter.
-    if (isset($params[Filter::KEY_NAME]) && $filter = $params[Filter::KEY_NAME]) {
-      $query->condition($filter->queryCondition($query));
-      TemporaryQueryGuard::setFieldManager($this->fieldManager);
-      TemporaryQueryGuard::setModuleHandler(\Drupal::moduleHandler());
-      TemporaryQueryGuard::applyAccessControls($filter, $query, $query_cacheability);
-    }
+    // The filter parameter is applied by the access controls below, together
+    // with the access conditions it requires.
+    $filter = $params[Filter::KEY_NAME] ?? NULL;
 
     // Apply any sorts to the entity query.
+    $sort_fields = [];
     if (isset($params[Sort::KEY_NAME]) && $sort = $params[Sort::KEY_NAME]) {
       foreach ($sort->fields() as $field) {
         $path = $this->fieldResolver->resolveInternalEntityQueryPath($resource_type, $field[Sort::PATH_KEY]);
         $direction = $field[Sort::DIRECTION_KEY] ?? 'ASC';
         $langcode = $field[Sort::LANGUAGE_KEY] ?? NULL;
         $query->sort($path, $direction, $langcode);
+        $sort_fields[] = $path;
       }
     }
+
+    // Ensure that filtering does not disclose inaccessible entities. For config
+    // entity types, sorting is also taken into account.
+    TemporaryQueryGuard::setFieldManager($this->fieldManager);
+    TemporaryQueryGuard::setModuleHandler(\Drupal::moduleHandler());
+    TemporaryQueryGuard::applyAccessControls($filter, $query, $query_cacheability, $sort_fields);
 
     // Apply any pagination options to the query.
     if (isset($params[OffsetPage::KEY_NAME])) {
@@ -1113,6 +1117,9 @@ class EntityResource {
       'url.query_args:fields',
       // Make sure that different sets of includes are cached differently.
       'url.query_args:include',
+      // Make sure that responses vary by permissions, whether or not any entity
+      // was left out.
+      'user.permissions',
     ]);
     $response->addCacheableDependency($cacheability);
     return $response;

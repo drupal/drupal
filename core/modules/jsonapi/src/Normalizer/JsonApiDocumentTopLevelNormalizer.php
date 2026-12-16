@@ -23,6 +23,7 @@ use Drupal\jsonapi\Normalizer\Value\CacheableNormalization;
 use Drupal\jsonapi\ResourceType\ResourceType;
 use Drupal\serialization\Normalizer\SchematicNormalizerTrait;
 use Drupal\serialization\Serializer\JsonSchemaProviderSerializerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -67,8 +68,16 @@ class JsonApiDocumentTopLevelNormalizer extends NormalizerBase implements Denorm
    *   The entity type manager.
    * @param \Drupal\jsonapi\ResourceType\ResourceTypeRepositoryInterface $resource_type_repository
    *   The JSON:API resource type repository.
+   * @param bool $debug
+   *   Whether to list resources omitted for access reasons in 'meta.omitted'.
+   *   Defaults to the 'jsonapi.debug' container parameter.
    */
-  public function __construct(EntityTypeManagerInterface $entity_type_manager, ResourceTypeRepositoryInterface $resource_type_repository) {
+  public function __construct(
+    EntityTypeManagerInterface $entity_type_manager,
+    ResourceTypeRepositoryInterface $resource_type_repository,
+    #[Autowire(param: 'jsonapi.debug')]
+    protected bool $debug = FALSE,
+  ) {
     $this->entityTypeManager = $entity_type_manager;
     $this->resourceTypeRepository = $resource_type_repository;
   }
@@ -210,8 +219,12 @@ class JsonApiDocumentTopLevelNormalizer extends NormalizerBase implements Denorm
       $document['data'] = $this->serializer->normalize($data, $format, $context);
       // Add includes.
       $document['included'] = $this->serializer->normalize($object->getIncludes(), $format, $context)->omitIfEmpty();
-      // Add omissions and metadata.
-      $normalized_omissions = $this->normalizeOmissionsLinks($object->getOmissions(), $format, $context);
+      // Add omissions and metadata. Only expose omitted resources in debug
+      // mode. Otherwise, keep only their cacheability, which the response needs
+      // to vary correctly.
+      $normalized_omissions = $this->debug
+        ? $this->normalizeOmissionsLinks($object->getOmissions(), $format, $context)
+        : $this->getOmissionsCacheability($object->getOmissions());
       $meta = !$normalized_omissions instanceof CacheableOmission
         ? array_merge($object->getMeta(), ['omitted' => $normalized_omissions->getNormalization()])
         : $object->getMeta();
@@ -305,6 +318,23 @@ class JsonApiDocumentTopLevelNormalizer extends NormalizerBase implements Denorm
       }
     }
     return new CacheableNormalization($cacheability, $omission_links);
+  }
+
+  /**
+   * Gets the cacheability of omitted data without normalizing it.
+   *
+   * @param \Drupal\jsonapi\JsonApiResource\OmittedData $omissions
+   *   The omitted response data.
+   *
+   * @return \Drupal\jsonapi\Normalizer\Value\CacheableOmission
+   *   An omission carrying the cacheability of the omitted data.
+   */
+  protected function getOmissionsCacheability(OmittedData $omissions): CacheableOmission {
+    $cacheability = new CacheableMetadata();
+    foreach ($omissions as $omission) {
+      $cacheability->addCacheableDependency($omission);
+    }
+    return new CacheableOmission($cacheability);
   }
 
   /**
