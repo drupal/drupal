@@ -222,10 +222,25 @@ abstract class ResourceTestBase extends BrowserTestBase {
   protected $serializer;
 
   /**
+   * Whether config entities of which only the label is viewable are listed.
+   *
+   * Set by ::getExpectedCollectionResponse() for
+   * ::getExpectedCollectionCacheability().
+   *
+   * @var bool
+   */
+  protected static bool $labelOnlyConfigEntitiesListed = TRUE;
+
+  /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     parent::setUp();
+
+    // Enable JSON:API debug output so that responses list resources omitted
+    // for access reasons in 'meta.omitted', which these tests assert on.
+    $this->setContainerParameter('jsonapi.debug', TRUE);
+    $this->rebuildContainer();
 
     $this->serializer = $this->container->get('jsonapi.serializer');
 
@@ -570,7 +585,9 @@ abstract class ResourceTestBase extends BrowserTestBase {
   protected static function getExpectedCollectionCacheability(AccountInterface $account, array $collection, ?array $sparse_fieldset = NULL, $filtered = FALSE) {
     $cacheability = array_reduce($collection, function (CacheableMetadata $cacheability, EntityInterface $entity) use ($sparse_fieldset, $account) {
       $access_result = static::entityAccess($entity, 'view', $account);
-      if (!$access_result->isAllowed()) {
+      // @see ::getExpectedCollectionResponse()
+      $label_only_listed = !$entity instanceof ConfigEntityInterface || static::$labelOnlyConfigEntitiesListed;
+      if (!$access_result->isAllowed() && $label_only_listed) {
         $access_result = static::entityAccess($entity, 'view label', $account)->addCacheableDependency($access_result);
       }
       $cacheability->addCacheableDependency($access_result);
@@ -1302,16 +1319,55 @@ abstract class ResourceTestBase extends BrowserTestBase {
    * @see \GuzzleHttp\ClientInterface::request()
    */
   protected function getExpectedCollectionResponse(array $collection, $self_link, array $request_options, ?array $included_paths = NULL, $filtered = FALSE) {
-    $resource_identifiers = array_map([static::class, 'toResourceIdentifier'], $collection);
-    $individual_responses = static::toResourceResponses($this->getResponses(static::getResourceLinks($resource_identifiers), $request_options));
-    $merged_response = static::toCollectionResourceResponse($individual_responses, $self_link, TRUE);
+    // Inaccessible config entities are excluded from the query, so they are
+    // not listed in 'meta.omitted'. Label-only entities are also excluded when
+    // filtering or sorting on anything other than label or UUID. These tests
+    // always sort filtered collections by ID, so they are only listed with no
+    // filter or sort.
+    // Reload the entities, as access may have changed since they were loaded.
+    // @see \Drupal\jsonapi\Access\TemporaryQueryGuard::applyAccessControls()
+    parse_str((string) parse_url($self_link, PHP_URL_QUERY), $query);
+    static::$labelOnlyConfigEntitiesListed = !isset($query['filter']) && !isset($query['sort']);
+    $listed = $this->entity instanceof ConfigEntityInterface
+      ? array_filter(
+        $this->entityStorage->loadMultiple(array_map(fn (EntityInterface $entity) => $entity->id(), $collection)),
+        fn (EntityInterface $entity) => static::entityAccess($entity, 'view', $this->account)->isAllowed()
+          || (static::$labelOnlyConfigEntitiesListed && static::entityAccess($entity, 'view label', $this->account)->isAllowed())
+      )
+      : $collection;
+    if ($listed) {
+      $resource_identifiers = array_map([static::class, 'toResourceIdentifier'], $listed);
+      $individual_responses = static::toResourceResponses($this->getResponses(static::getResourceLinks($resource_identifiers), $request_options));
+      $merged_response = static::toCollectionResourceResponse($individual_responses, $self_link, TRUE);
+    }
+    else {
+      $merged_response = new CacheableResourceResponse([
+        'data' => [],
+        'jsonapi' => [
+          'meta' => [
+            'links' => [
+              'self' => ['href' => JsonApiSpec::SUPPORTED_SPECIFICATION_PERMALINK],
+            ],
+          ],
+          'version' => JsonApiSpec::SUPPORTED_SPECIFICATION_VERSION,
+        ],
+        'links' => [
+          'self' => ['href' => $self_link],
+        ],
+      ]);
+    }
 
     $merged_document = $merged_response->getResponseData();
     if (!isset($merged_document['data'])) {
       $merged_document['data'] = [];
     }
 
-    $cacheability = static::getExpectedCollectionCacheability($this->account, $collection, NULL, $filtered);
+    try {
+      $cacheability = static::getExpectedCollectionCacheability($this->account, $collection, NULL, $filtered);
+    }
+    finally {
+      static::$labelOnlyConfigEntitiesListed = TRUE;
+    }
     $cacheability->setCacheMaxAge($merged_response->getCacheableMetadata()->getCacheMaxAge());
 
     $collection_response = new CacheableResourceResponse($merged_document);

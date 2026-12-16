@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\search\Functional\Jsonapi;
 
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
 use Drupal\jsonapi\JsonApiSpec;
 use Drupal\search\Entity\SearchPage;
@@ -149,6 +150,23 @@ class SearchPageTest extends ConfigEntityResourceTestBase {
     // @see \Drupal\search\SearchPageAccessControlHandler::checkAccess()
     return parent::getExpectedUnauthorizedAccessCacheability()
       ->addCacheTags(['config:search.page.hinode_search']);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected static function getExpectedCollectionCacheability(AccountInterface $account, array $collection, ?array $sparse_fieldset = NULL, $filtered = FALSE) {
+    $cacheability = parent::getExpectedCollectionCacheability($account, $collection, $sparse_fieldset, $filtered);
+    // Without the 'administer search' permission, the query is restricted to
+    // the search pages the user may view. View access is checked on every
+    // search page, including those that a filter leaves out, and the access
+    // result depends on the search page.
+    // @see \Drupal\jsonapi\Access\TemporaryQueryGuard::getAccessibleConfigEntityIds()
+    // @see \Drupal\search\SearchPageAccessControlHandler::checkAccess()
+    foreach (SearchPage::loadMultiple() as $search_page) {
+      $cacheability->addCacheableDependency(static::entityAccess($search_page, 'view', $account));
+    }
+    return $cacheability;
   }
 
 }

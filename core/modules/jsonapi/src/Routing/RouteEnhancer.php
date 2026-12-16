@@ -2,7 +2,9 @@
 
 namespace Drupal\jsonapi\Routing;
 
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Routing\EnhancerInterface;
+use Drupal\jsonapi\ResourceType\ResourceType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -26,13 +28,16 @@ class RouteEnhancer implements EnhancerInterface {
     }
 
     $resource_type = Routes::getResourceTypeNameFromParameters($defaults);
-    $entity_type_id = $resource_type->getEntityTypeId();
-    if (!isset($defaults[$entity_type_id]) || !($entity = $defaults[$entity_type_id])) {
+    $entity = $defaults['entity'] ?? NULL;
+    if (!$resource_type instanceof ResourceType || !$entity instanceof EntityInterface) {
       return $defaults;
     }
     $retrieved_bundle = $entity->bundle();
     $configured_bundle = $resource_type->getBundle();
-    if ($retrieved_bundle != $configured_bundle) {
+    // A NULL bundle means the resource type spans all bundles of the entity
+    // type (as provided by e.g. jsonapi_cross_bundles); core's own resource
+    // types always have a bundle.
+    if ($configured_bundle !== NULL && $retrieved_bundle != $configured_bundle) {
       // If the bundle in the loaded entity does not match the bundle in the
       // route (which is set based on the corresponding ResourceType), then
       // throw an exception.

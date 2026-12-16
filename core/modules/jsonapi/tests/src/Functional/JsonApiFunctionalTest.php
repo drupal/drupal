@@ -370,14 +370,16 @@ class JsonApiFunctionalTest extends JsonApiFunctionalTestBase {
     $output_uuids = array_map(function ($result) {
       return $result['id'];
     }, $output['data']);
-    $this->assertCount(5, $output_uuids);
-    $this->assertCount(2, $output['meta']['omitted']['links']);
+    // The unpublished node 61 would be first, but is excluded from the query.
+    $this->assertCount(6, $output_uuids);
+    $this->assertArrayNotHasKey('omitted', $output['meta'] ?? []);
     $this->assertSame([
       Node::load(60)->uuid(),
       Node::load(59)->uuid(),
       Node::load(58)->uuid(),
       Node::load(57)->uuid(),
       Node::load(56)->uuid(),
+      Node::load(55)->uuid(),
     ], $output_uuids);
     // 25. Test sort criteria on multiple fields: both DESC.
     $output = Json::decode($this->drupalGet('/jsonapi/node/article', [
@@ -389,14 +391,16 @@ class JsonApiFunctionalTest extends JsonApiFunctionalTestBase {
     $output_uuids = array_map(function ($result) {
       return $result['id'];
     }, $output['data']);
-    $this->assertCount(5, $output_uuids);
-    $this->assertCount(2, $output['meta']['omitted']['links']);
+    // The unpublished node 61 would be first, but is excluded from the query.
+    $this->assertCount(6, $output_uuids);
+    $this->assertArrayNotHasKey('omitted', $output['meta'] ?? []);
     $this->assertSame([
       Node::load(56)->uuid(),
       Node::load(57)->uuid(),
       Node::load(58)->uuid(),
       Node::load(59)->uuid(),
       Node::load(60)->uuid(),
+      Node::load(51)->uuid(),
     ], $output_uuids);
     // 25. Test collection count.
     $this->container->get('module_installer')->install(['jsonapi_test_collection_count']);
