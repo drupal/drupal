@@ -1,5 +1,8 @@
 parameters:
   jsonapi.base_path: /jsonapi
+  # Lists resources omitted for access reasons in 'meta.omitted'. Do not enable
+  # on production sites: it discloses information about inaccessible resources.
+  jsonapi.debug: false
   jsonapi.skip_procedural_hook_scan: true
 
 services:
@@ -71,7 +74,7 @@ services:
       - { name: jsonapi_normalizer }
   serializer.normalizer.jsonapi_document_toplevel.jsonapi:
     class: Drupal\jsonapi\Normalizer\JsonApiDocumentTopLevelNormalizer
-    arguments: ['@entity_type.manager', '@jsonapi.resource_type.repository']
+    arguments: ['@entity_type.manager', '@jsonapi.resource_type.repository', '%jsonapi.debug%']
     tags:
       - { name: jsonapi_normalizer }
   serializer.normalizer.link_collection.jsonapi:
