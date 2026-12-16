@@ -7,6 +7,7 @@ use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Http\Exception\CacheableBadRequestHttpException;
 use Drupal\Core\Http\Exception\CacheableHttpException;
 use Drupal\Core\Routing\EnhancerInterface;
+use Drupal\jsonapi\ResourceType\ResourceType;
 use Drupal\jsonapi\Routing\Routes;
 use Drupal\Core\Routing\RouteObjectInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -77,7 +78,9 @@ final class ResourceVersionRouteEnhancer implements EnhancerInterface {
    * {@inheritdoc}
    */
   public function enhance(array $defaults, Request $request) {
-    if (!Routes::isJsonApiRequest($defaults) || !($resource_type = Routes::getResourceTypeNameFromParameters($defaults))) {
+    // Routes added by other modules can specify a resource type route default
+    // that is not a ResourceType object, for example a plain string.
+    if (!Routes::isJsonApiRequest($defaults) || !(($resource_type = Routes::getResourceTypeNameFromParameters($defaults)) instanceof ResourceType)) {
       return $defaults;
     }
 
@@ -150,6 +153,12 @@ final class ResourceVersionRouteEnhancer implements EnhancerInterface {
       }
       // Whether the collection to be loaded should include only working copies.
       $defaults[static::WORKING_COPIES_REQUESTED] = $resource_version_identifier === $working_copy_identifier;
+      return $defaults;
+    }
+
+    // Routes added by other modules can be flagged as JSON:API routes without
+    // having an entity parameter.
+    if (!isset($defaults['entity'])) {
       return $defaults;
     }
 

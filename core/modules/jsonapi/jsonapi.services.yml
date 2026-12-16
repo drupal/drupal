@@ -1,5 +1,8 @@
 parameters:
   jsonapi.base_path: /jsonapi
+  # Lists resources omitted for access reasons in 'meta.omitted'. Do not enable
+  # on production sites: it discloses information about inaccessible resources.
+  jsonapi.debug: false
   jsonapi.skip_procedural_hook_scan: true
 
 services:
