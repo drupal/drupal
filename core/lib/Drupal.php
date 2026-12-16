@@ -76,7 +76,7 @@ class Drupal {
   /**
    * The current system version.
    */
-  const VERSION = '12.0.1';
+  const VERSION = '12.0.2-dev';
 
   /**
    * Core API compatibility.
