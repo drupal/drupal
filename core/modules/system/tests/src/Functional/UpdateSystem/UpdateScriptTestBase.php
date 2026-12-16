@@ -86,7 +86,7 @@ abstract class UpdateScriptTestBase extends BrowserTestBase {
     elseif ($extension_type === 'theme') {
       $this->drupalGet('admin/appearance');
       foreach ($extension_names as $extension_name) {
-        $this->click("a[title~=\"$extension_name\"]");
+        $this->click("a[title*=\"$extension_name\"]");
       }
     }
   }
@@ -115,7 +115,7 @@ abstract class UpdateScriptTestBase extends BrowserTestBase {
       $this->drupalGet('admin/appearance');
       foreach ($extension_info as $info) {
         if ($info['type' === 'theme']) {
-          $this->click('a[title~="' . $info['name'] . '"]');
+          $this->click('a[title*="' . $info['name'] . '"]');
         }
       }
     }
