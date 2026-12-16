@@ -8,7 +8,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Theme\Icon\Exception\IconDefinitionInvalidDataException;
 use Drupal\Core\Theme\Icon\IconDefinition;
 use Drupal\Tests\UnitTestCase;
-// cspell:ignore corge grault quux
+// cspell:ignore corge grault quux çuneb
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -200,7 +200,7 @@ class IconDefinitionTest extends UnitTestCase {
       ],
       'special characters' => [
         'j([{Fh- x1|_e$0__--Zr|7]ç$U_nE -B',
-        'J Fh X1 E0 Zr7 Ç Un Eb',
+        'J Fh X1 E0 Zr7 Çuneb',
       ],
     ];
   }
