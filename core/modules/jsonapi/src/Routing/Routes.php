@@ -260,8 +260,9 @@ class Routes implements ContainerInjectionInterface {
    *   Whether the request targets a generated route.
    */
   public static function isJsonApiRequest(array $defaults) {
-    return isset($defaults[RouteObjectInterface::CONTROLLER_NAME])
-      && str_starts_with($defaults[RouteObjectInterface::CONTROLLER_NAME], static::CONTROLLER_SERVICE_NAME);
+    // The entry point is flagged too, but has no resource type.
+    return !empty($defaults[static::JSON_API_ROUTE_FLAG_KEY])
+      && isset($defaults[static::RESOURCE_TYPE_KEY]);
   }
 
   /**

@@ -375,8 +375,8 @@ class FieldResolver {
         $reference_breadcrumbs[] = static::getDataReferencePropertyName($candidate_definitions, $parts, $unresolved_path_parts);
       }
       else {
-        // If the property is not a reference property, then all
-        // remaining parts must be further property specifiers.
+        // If the property is not a reference property, then it must be the
+        // last part of the path.
         if (!static::isCandidateDefinitionReferenceProperty($parts[0], $candidate_definitions)) {
           // If a field property is specified on a field with only one property
           // defined, throw an error because in the JSON:API output, it does not
@@ -388,7 +388,25 @@ class FieldResolver {
           elseif (!in_array($parts[0], $candidate_property_names, TRUE)) {
             throw new CacheableBadRequestHttpException($cacheability, sprintf('Invalid nested filtering. The property `%s`, given in the path `%s`, does not exist. Must be one of the following property names: `%s`.', $parts[0], $external_field_name, implode('`, `', $candidate_property_names)));
           }
+          // Without this, the entity query system would follow a relationship
+          // after a field column (e.g. `uid.target_id.entity.name`) without
+          // validating the remaining parts.
+          elseif (count($parts) > 1) {
+            throw new CacheableBadRequestHttpException($cacheability, sprintf('Invalid nested filtering. The property `%s`, given in the path `%s`, is not a reference property and must be the last part of the path.', $parts[0], $external_field_name));
+          }
           return $this->constructInternalPath($reference_breadcrumbs, $parts);
+        }
+        // An explicit `entity:<type>` makes the entity query resolve the
+        // remaining parts against that type regardless of what the field
+        // references, so restrict the relatable resource types to it.
+        if (str_contains($parts[0], ':')) {
+          $target_entity_type_id = explode(':', $parts[0], 2)[1];
+          $resource_types = array_filter($resource_types, function (ResourceType $resource_type) use ($target_entity_type_id) {
+            return $resource_type->getEntityTypeId() === $target_entity_type_id;
+          });
+          if (empty($resource_types)) {
+            throw new CacheableBadRequestHttpException($cacheability, sprintf('Invalid nested filtering. The field `%s`, given in the path `%s`, does not reference the entity type specified by `%s`.', $part, $external_field_name, $parts[0]));
+          }
         }
         // The property is a reference, so add it to the breadcrumbs and
         // continue resolving fields.

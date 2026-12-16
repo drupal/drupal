@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\jsonapi\Functional;
 
 use Drupal\block\Entity\Block;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
 use Drupal\jsonapi\JsonApiSpec;
@@ -52,6 +53,15 @@ class BlockTest extends ConfigEntityResourceTestBase {
     switch ($method) {
       case 'GET':
         $this->entity->setVisibilityConfig('user_role', [])->save();
+        // Collections leave out the blocks the user may not view. Make the
+        // other blocks viewable, so the filtered collection is not empty.
+        // @see \Drupal\jsonapi\Access\TemporaryQueryGuard::applyAccessControls()
+        foreach (Block::loadMultiple() as $block) {
+          if ($block->id() !== $this->entity->id()) {
+            $block->getVisibilityConditions()->removeInstanceId('user_role');
+            $block->save();
+          }
+        }
         break;
     }
   }
@@ -147,23 +157,6 @@ class BlockTest extends ConfigEntityResourceTestBase {
   /**
    * {@inheritdoc}
    */
-  protected function getExpectedCacheContexts(?array $sparse_fieldset = NULL): array {
-    // @see ::createEntity()
-    return array_values(array_diff(parent::getExpectedCacheContexts(), ['user.permissions']));
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  protected function getExpectedCacheTags(?array $sparse_fieldset = NULL): array {
-    // Because the 'user.permissions' cache context is missing, the cache tag
-    // for the anonymous user role is never added automatically.
-    return array_values(array_diff(parent::getExpectedCacheTags(), ['config:user.role.anonymous']));
-  }
-
-  /**
-   * {@inheritdoc}
-   */
   protected function getExpectedUnauthorizedAccessMessage($method) {
     switch ($method) {
       case 'GET':
@@ -193,9 +186,13 @@ class BlockTest extends ConfigEntityResourceTestBase {
    * {@inheritdoc}
    */
   protected static function getExpectedCollectionCacheability(AccountInterface $account, array $collection, ?array $sparse_fieldset = NULL, $filtered = FALSE) {
-    return parent::getExpectedCollectionCacheability($account, $collection, $sparse_fieldset, $filtered)
-      ->addCacheTags(['user:2'])
-      ->addCacheContexts(['user.roles']);
+    // Block access depends on the stored visibility conditions, which
+    // ::setUpAuthorization() changes after the collection was loaded.
+    $collection = Block::loadMultiple(array_map(fn (EntityInterface $block) => $block->id(), $collection));
+    // The response always varies by permissions, because config entity
+    // collection queries are restricted to the entities the user may view.
+    // @see \Drupal\jsonapi\Access\TemporaryQueryGuard::applyAccessControls()
+    return parent::getExpectedCollectionCacheability($account, $collection, $sparse_fieldset, $filtered);
   }
 
 }
