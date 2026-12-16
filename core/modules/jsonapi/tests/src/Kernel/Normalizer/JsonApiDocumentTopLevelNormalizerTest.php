@@ -17,6 +17,7 @@ use Drupal\jsonapi\JsonApiResource\NullIncludedData;
 use Drupal\jsonapi\JsonApiResource\ResourceObject;
 use Drupal\jsonapi\JsonApiResource\JsonApiDocumentTopLevel;
 use Drupal\jsonapi\JsonApiResource\ResourceObjectData;
+use Drupal\jsonapi\Normalizer\JsonApiDocumentTopLevelNormalizer;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\taxonomy\Entity\Term;
@@ -454,7 +455,7 @@ class JsonApiDocumentTopLevelNormalizerTest extends JsonapiKernelTestBase {
 
     /** @var \Drupal\jsonapi\Normalizer\Value\CacheableNormalization $jsonapi_doc_object */
     $jsonapi_doc_object = $this
-      ->getNormalizer()
+      ->getNormalizer(TRUE)
       ->normalize(
         new JsonApiDocumentTopLevel(new ResourceObjectData([$resource_object, $resource_object_user], 2), $includes, new LinkCollection([])),
         'api_json',
@@ -793,8 +794,10 @@ class JsonApiDocumentTopLevelNormalizerTest extends JsonapiKernelTestBase {
   /**
    * Helper to load the normalizer.
    */
-  protected function getNormalizer() {
-    $normalizer_service = $this->container->get('jsonapi_test_normalizers_kernel.jsonapi_document_toplevel');
+  protected function getNormalizer(bool $debug = FALSE) {
+    $normalizer_service = $debug
+      ? new JsonApiDocumentTopLevelNormalizer($this->container->get('entity_type.manager'), $this->resourceTypeRepository, TRUE)
+      : $this->container->get('jsonapi_test_normalizers_kernel.jsonapi_document_toplevel');
     // Simulate what happens when this normalizer service is used via the
     // serializer service, as it is meant to be used.
     $normalizer_service->setSerializer($this->container->get('jsonapi.serializer'));

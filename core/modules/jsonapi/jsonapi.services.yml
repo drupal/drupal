@@ -1,5 +1,6 @@
 parameters:
   jsonapi.base_path: /jsonapi
+  jsonapi.debug: false
 
 services:
   _defaults:
@@ -66,7 +67,7 @@ services:
       - { name: jsonapi_normalizer }
   serializer.normalizer.jsonapi_document_toplevel.jsonapi:
     class: Drupal\jsonapi\Normalizer\JsonApiDocumentTopLevelNormalizer
-    arguments: ['@entity_type.manager', '@jsonapi.resource_type.repository']
+    arguments: ['@entity_type.manager', '@jsonapi.resource_type.repository', '%jsonapi.debug%']
     tags:
       - { name: jsonapi_normalizer }
   serializer.normalizer.link_collection.jsonapi:
