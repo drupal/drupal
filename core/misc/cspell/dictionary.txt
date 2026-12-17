@@ -215,6 +215,7 @@ kinberg
 kolkata
 lamoids
 libc
+libgd
 lified
 linkability
 linkback

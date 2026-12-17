@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\Stub;
+use Symfony\Component\HttpFoundation\Session\Storage\Handler\AbstractSessionHandler;
 
 /**
  * Tests \Drupal\Core\Session\WriteSafeSessionHandler.
@@ -36,7 +37,7 @@ class WriteSafeSessionHandlerTest extends UnitTestCase {
   protected function setUp(): void {
     parent::setUp();
 
-    $this->wrappedSessionHandler = $this->createStub('SessionHandlerInterface');
+    $this->wrappedSessionHandler = $this->createStub(AbstractSessionHandler::class);
     $this->sessionHandler = new WriteSafeSessionHandler($this->wrappedSessionHandler);
   }
 
@@ -44,7 +45,7 @@ class WriteSafeSessionHandlerTest extends UnitTestCase {
    * Reinitializes the wrapped session handler as a mock object.
    */
   protected function setUpMockWrappedSessionHandler(): void {
-    $this->wrappedSessionHandler = $this->createMock(\SessionHandlerInterface::class);
+    $this->wrappedSessionHandler = $this->createMock(AbstractSessionHandler::class);
     $this->sessionHandler = new WriteSafeSessionHandler($this->wrappedSessionHandler);
   }
 

@@ -7,7 +7,7 @@ namespace Drupal\session_test\Session;
 /**
  * Provides a test session handler proxy.
  */
-class TestSessionHandlerProxy implements \SessionHandlerInterface, \SessionUpdateTimestampHandlerInterface {
+class TestSessionHandlerProxy implements \SessionHandlerInterface, \SessionUpdateTimestampHandlerInterface, \SessionIdInterface {
 
   /**
    * The decorated session handler.
@@ -92,6 +92,19 @@ class TestSessionHandlerProxy implements \SessionHandlerInterface, \SessionUpdat
    */
   public function gc($max_lifetime): int|FALSE {
     return $this->sessionHandler->gc($max_lifetime);
+  }
+
+  /**
+   * Returns a new session ID.
+   *
+   * Required by \SessionHandlerInterface since PHP 8.6, mandatory in PHP 9.
+   *
+   * @return string
+   *   A new session ID.
+   */
+  // phpcs:ignore Drupal.NamingConventions.ValidFunctionName.ScopeNotCamelCaps
+  public function create_sid(): string {
+    return session_create_id() ?: throw new \RuntimeException('Unable to create a session ID.');
   }
 
   /**
