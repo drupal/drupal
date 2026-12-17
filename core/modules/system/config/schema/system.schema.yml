@@ -251,6 +251,7 @@ system.performance.fast_404.1:
     exclude_paths:
       type: regex
       label: 'Regular expression of paths to NOT match'
+      deprecated: "The 'fast_404.exclude_paths' config is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. Use the fast_404.paths config instead. See https://www.drupal.org/node/3643962."
     html:
       # @see \Drupal\Core\EventSubscriber\Fast404ExceptionHtmlSubscriber
       type: html_document
@@ -271,6 +272,7 @@ system.performance.fast_404.0:
       requiredKey: false
       type: regex
       label: 'Regular expression of paths to NOT match'
+      deprecated: "The 'fast_404.exclude_paths' config is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. Use the fast_404.paths config instead. See https://www.drupal.org/node/3643962."
     html:
       # @see \Drupal\Core\EventSubscriber\Fast404ExceptionHtmlSubscriber
       requiredKey: false

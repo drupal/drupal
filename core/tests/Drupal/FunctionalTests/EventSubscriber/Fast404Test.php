@@ -105,10 +105,6 @@ class Fast404Test extends BrowserTestBase {
    * Tests fast 404s for routes whose parameters cannot be converted.
    */
   public function testFast404ParamNotConverted(): void {
-    // Image style paths are excluded from fast 404s by default.
-    // @see https://www.drupal.org/project/drupal/issues/3216687
-    $this->config('system.performance')->set('fast_404.exclude_paths', '/\/imagecache\//')->save();
-
     // An unknown image style fails parameter conversion on a path that
     // matches fast_404.paths.
     $style = ImageStyle::create(['name' => 'does_not_exist', 'label' => 'Does not exist']);

@@ -5,6 +5,8 @@
  * Post update functions for System.
  */
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+
 /**
  * Implements hook_removed_post_updates().
  */
@@ -103,4 +105,23 @@ function system_post_update_mark_installation_finished(): void {
   if (!$state->get('install_time')) {
     $state->set('install_time', \Drupal::time()->getRequestTime());
   }
+}
+
+/**
+ * Removes the deprecated fast_404.exclude_paths setting.
+ */
+function system_post_update_remove_fast_404_exclude_paths(): ?TranslatableMarkup {
+  $config = \Drupal::configFactory()->getEditable('system.performance');
+  $exclude_paths = $config->get('fast_404.exclude_paths');
+  if ($exclude_paths === NULL) {
+    return NULL;
+  }
+  // Only remove the default value. A custom value is kept, so the site
+  // behavior does not change, until support is removed in Drupal 13.
+  if ($exclude_paths !== '/\/(?:styles|imagecache)\//') {
+    return t('The configuration system.performance:fast_404.exclude_paths is deprecated and is set to a non-default value. Support for it will be removed in Drupal 13.0.0. Use fast_404.paths instead. See https://www.drupal.org/node/3643962.');
+  }
+  $config->clear('fast_404.exclude_paths');
+  $config->save();
+  return NULL;
 }
