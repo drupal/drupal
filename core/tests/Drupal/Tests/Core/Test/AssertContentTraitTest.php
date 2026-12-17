@@ -40,4 +40,51 @@ EOT;
     $this->assertStringContainsString('bar', $this->getTextContent());
   }
 
+  /**
+   * Tests ::getRawContent without initialization.
+   */
+  public function testGetRawContentWithoutInitialization(): void {
+    $this->expectException(\LogicException::class);
+    $this->expectExceptionMessageIs('The content property has not been initialized. Ensure that a request has been performed before making content assertions.');
+    $this->getRawContent();
+  }
+
+  /**
+   * Tests ::getRawContent with empty content.
+   */
+  public function testGetRawContentWithEmptyContent(): void {
+    $this->setRawContent('');
+    self::assertSame('', $this->getRawContent());
+  }
+
+  /**
+   * Tests ::getDrupalSettings without initialization.
+   */
+  public function testGetDrupalSettingsWithoutInitialization(): void {
+    $this->expectException(\LogicException::class);
+    $this->expectExceptionMessageIs('The Drupal settings have not been initialized. Ensure that a request has been performed before accessing Drupal settings.');
+    $this->getDrupalSettings();
+  }
+
+  /**
+   * Tests ::getDrupalSettings with empty settings.
+   */
+  public function testGetDrupalSettingsWithEmptySettings(): void {
+    $this->setDrupalSettings([]);
+    self::assertSame([], $this->getDrupalSettings());
+  }
+
+  /**
+   * Tests ::getDrupalSettings.
+   */
+  public function testGetDrupalSettingsWithInitializedSettings(): void {
+    $settings = [
+      'path' => [
+        'baseUrl' => '/',
+      ],
+    ];
+    $this->setDrupalSettings($settings);
+    self::assertSame($settings, $this->getDrupalSettings());
+  }
+
 }
