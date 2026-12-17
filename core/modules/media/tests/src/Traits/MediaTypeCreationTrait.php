@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\media\Traits;
 
 use Drupal\media\Entity\MediaType;
+use Drupal\media\MediaTypeInterface;
 
 /**
  * Provides methods to create a media type from given values.
@@ -33,7 +34,7 @@ trait MediaTypeCreationTrait {
    * @see \Drupal\media\MediaTypeInterface
    * @see \Drupal\media\Entity\MediaType
    */
-  protected function createMediaType($source_plugin_id, array $values = []) {
+  protected function createMediaType($source_plugin_id, array $values = []): MediaTypeInterface {
     $values += [
       'id' => $this->randomMachineName(),
       'label' => $this->randomString(),

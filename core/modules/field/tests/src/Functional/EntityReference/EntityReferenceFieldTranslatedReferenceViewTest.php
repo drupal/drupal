@@ -53,14 +53,14 @@ class EntityReferenceFieldTranslatedReferenceViewTest extends BrowserTestBase {
   /**
    * Entity type which have the entity reference field.
    *
-   * @var \Drupal\node\Entity\NodeType
+   * @var \Drupal\node\NodeTypeInterface
    */
   protected $referrerType;
 
   /**
    * Entity type which can be referenced.
    *
-   * @var \Drupal\node\Entity\NodeType
+   * @var \Drupal\node\NodeTypeInterface
    */
   protected $referencedType;
 

@@ -46,7 +46,7 @@ class ConfigExportImportUITest extends BrowserTestBase {
   /**
    * Holds a content type.
    *
-   * @var \Drupal\node\NodeInterface
+   * @var \Drupal\node\NodeTypeInterface
    */
   protected $contentType;
 

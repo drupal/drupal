@@ -6,6 +6,7 @@ namespace Drupal\Tests\menu_ui\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\NodeType;
+use Drupal\node\NodeTypeInterface;
 use Drupal\system\Entity\Menu;
 use Drupal\Tests\node\Traits\ContentTypeCreationTrait;
 use Drupal\TestTools\Attribute\ShareEnvironment;
@@ -38,10 +39,10 @@ class MenuUiNodeTypeTest extends KernelTestBase {
   /**
    * Asserts that the available menu names are sorted alphabetically by label.
    *
-   * @param \Drupal\node\Entity\NodeType $node_type
+   * @param \Drupal\node\NodeTypeInterface $node_type
    *   The node type under test.
    */
-  private function assertMenuNamesAreSorted(NodeType $node_type): void {
+  private function assertMenuNamesAreSorted(NodeTypeInterface $node_type): void {
     // The available menus should be sorted by label, not machine name.
     $expected_options = [
       'b' => 'X',

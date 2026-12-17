@@ -7,6 +7,7 @@ namespace Drupal\Tests\content_moderation\Kernel;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\entity_test\Entity\EntityTestMulRevPub;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeTypeInterface;
 use Drupal\Tests\content_moderation\Traits\ContentModerationTestTrait;
 use Drupal\Tests\node\Traits\ContentTypeCreationTrait;
 use Drupal\Tests\user\Traits\UserCreationTrait;
@@ -345,8 +346,8 @@ class WorkspacesContentModerationStateTest extends ContentModerationStateTest {
   /**
    * {@inheritdoc}
    */
-  protected function createContentType(array $values = [], bool $create_body = TRUE) {
-    return $this->workspaceManager->executeOutsideWorkspace(function () use ($values, $create_body) {
+  protected function createContentType(array $values = [], bool $create_body = TRUE): NodeTypeInterface {
+    return $this->workspaceManager->executeOutsideWorkspace(function () use ($values, $create_body): NodeTypeInterface {
       return $this->traitCreateContentType($values, $create_body);
     });
   }

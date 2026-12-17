@@ -113,7 +113,6 @@ class EntityLinkSuggestionsTest extends CKEditor5TestBase {
     $page = $session->getPage();
 
     // Create a test entity.
-    /** @var \Drupal\Core\Entity\EntityInterface $entity */
     $entity = $this->drupalCreateNode(['type' => 'page', 'title' => 'Foo']);
 
     $this->drupalGet('node/add/page');

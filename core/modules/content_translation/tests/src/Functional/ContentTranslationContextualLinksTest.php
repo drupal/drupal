@@ -35,7 +35,7 @@ class ContentTranslationContextualLinksTest extends BrowserTestBase {
   /**
    * The content type being tested.
    *
-   * @var \Drupal\node\Entity\NodeType
+   * @var \Drupal\node\NodeTypeInterface
    */
   protected $contentType;
 

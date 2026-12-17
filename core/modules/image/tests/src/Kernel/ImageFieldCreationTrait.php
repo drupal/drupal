@@ -6,6 +6,7 @@ namespace Drupal\Tests\image\Kernel;
 
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\Core\Field\FieldConfigInterface;
 
 /**
  * Provides a helper method for creating Image fields.
@@ -35,7 +36,7 @@ trait ImageFieldCreationTrait {
    * @param string $description
    *   (optional) A description for the field. Defaults to ''.
    */
-  protected function createImageField($field_name, $entity_type, $bundle, array $storage_settings = [], array $field_settings = [], $widget_settings = [], $formatter_settings = [], $description = '') {
+  protected function createImageField($field_name, $entity_type, $bundle, array $storage_settings = [], array $field_settings = [], $widget_settings = [], $formatter_settings = [], $description = ''): FieldConfigInterface {
     FieldStorageConfig::create([
       'field_name' => $field_name,
       'entity_type' => $entity_type,

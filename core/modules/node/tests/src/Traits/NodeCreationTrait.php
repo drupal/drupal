@@ -6,6 +6,7 @@ namespace Drupal\Tests\node\Traits;
 
 use Drupal\filter\FilterFormatRepositoryInterface;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
 use Drupal\user\Entity\User;
 
 /**
@@ -26,7 +27,7 @@ trait NodeCreationTrait {
    * @return \Drupal\node\NodeInterface|false
    *   A node entity matching $title, FALSE when node with $title is not found.
    */
-  public function getNodeByTitle($title, $reset = FALSE) {
+  public function getNodeByTitle($title, $reset = FALSE): NodeInterface|false {
     if ($reset) {
       \Drupal::entityTypeManager()->getStorage('node')->resetCache();
     }
@@ -70,7 +71,7 @@ trait NodeCreationTrait {
    * @return \Drupal\node\NodeInterface
    *   The created node entity.
    */
-  protected function createNode(array $values = []) {
+  protected function createNode(array $values = []): NodeInterface {
     // Populate defaults array.
     $values += [
       'title' => $this->randomMachineName(8),

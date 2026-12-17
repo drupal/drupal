@@ -147,7 +147,9 @@ class ContentPreviewToggleTest extends WebDriverTestBase {
       ]
     );
     $section->appendComponent($component);
-    $node->get(OverridesSectionStorage::FIELD_NAME)->appendSection($section);
+    /** @var \Drupal\layout_builder\Field\LayoutSectionItemList $section_storage */
+    $section_storage = $node->get(OverridesSectionStorage::FIELD_NAME);
+    $section_storage->appendSection($section);
     $node->save();
 
     $this->drupalGet('node/1/layout');

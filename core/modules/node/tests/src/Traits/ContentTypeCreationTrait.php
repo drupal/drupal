@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\node\Traits;
 
 use Drupal\node\Entity\NodeType;
+use Drupal\node\NodeTypeInterface;
 use Drupal\Tests\field\Traits\BodyFieldCreationTrait;
 
 /**
@@ -25,10 +26,10 @@ trait ContentTypeCreationTrait {
    * @param bool $create_body
    *   Whether to create the body field.
    *
-   * @return \Drupal\node\Entity\NodeType
-   *   Created content type.
+   * @return \Drupal\node\NodeTypeInterface
+   *   The node type entity.
    */
-  protected function createContentType(array $values = [], bool $create_body = TRUE) {
+  protected function createContentType(array $values = [], bool $create_body = TRUE): NodeTypeInterface {
     // Find a non-existent random type name.
     if (!isset($values['type'])) {
       do {

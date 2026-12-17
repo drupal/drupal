@@ -78,7 +78,7 @@ abstract class JsonApiFunctionalTestBase extends BrowserTestBase {
   /**
    * Test nodes.
    *
-   * @var \Drupal\node\Entity\Node[]
+   * @var \Drupal\node\NodeInterface[]
    */
   protected $nodes = [];
 

@@ -99,6 +99,7 @@ class ImageFieldDefaultImagesTest extends ImageFieldTestBase {
     // Also test \Drupal\field\Entity\FieldConfig::getSettings().
     $this->assertEquals($default_images['field']->uuid(), $field->getSettings()['default_image']['uuid']);
 
+    /** @var \Drupal\field\Entity\FieldStorageConfig $field_storage */
     $field_storage = $field->getFieldStorageDefinition();
 
     // The field storage default image id should be 1.
