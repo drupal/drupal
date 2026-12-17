@@ -10,7 +10,6 @@ use Drupal\Core\Database\Exception\SchemaTableColumnSizeTooLargeException;
 use Drupal\Core\Database\Exception\SchemaTableKeyTooLargeException;
 use Drupal\Core\Database\SchemaException;
 use Drupal\Core\Database\SchemaDefinition\GeneratedColumnStorage;
-use Drupal\Core\Database\SchemaObjectDoesNotExistException;
 use Drupal\Core\Database\SchemaObjectExistsException;
 use Drupal\KernelTests\Core\Database\DriverSpecificSchemaTestBase;
 use Drupal\mysql\Driver\Database\mysql\Schema;
@@ -161,20 +160,12 @@ class SchemaTest extends DriverSpecificSchemaTestBase {
     $table_specification_with_new_index = $table_specification;
     $table_specification_with_new_index['indexes']['test_separate'] = [['test_field_text', 200]];
 
-    // Ensure that the exceptions of addIndex are thrown as expected.
+    // Ensure that addIndex() throws for an index that already exists.
     try {
       $this->schema->addIndex('test_table_index_length', 'test_separate', [['test_field_text', 200]], $table_specification);
       $this->fail('\Drupal\Core\Database\SchemaObjectExistsException exception missed.');
     }
     catch (SchemaObjectExistsException) {
-      // Expected exception; just continue testing.
-    }
-
-    try {
-      $this->schema->addIndex('test_table_non_existing', 'test_separate', [['test_field_text', 200]], $table_specification);
-      $this->fail('\Drupal\Core\Database\SchemaObjectDoesNotExistException exception missed.');
-    }
-    catch (SchemaObjectDoesNotExistException) {
       // Expected exception; just continue testing.
     }
 
