@@ -674,7 +674,7 @@ EOD;
    */
   public function addField($table, $field, $spec, $new_keys = []) {
     if (!$this->tableExists($table)) {
-      throw new SchemaObjectDoesNotExistException("Cannot add field '$table.$field': table doesn't exist.");
+      throw new SchemaTableDoesNotExistException("Cannot add field '$table.$field': table doesn't exist.");
     }
     if ($this->fieldExists($table, $field)) {
       throw new SchemaObjectExistsException("Cannot add field '$table.$field': field already exists.");
@@ -756,8 +756,12 @@ EOD;
   public function fieldExists($table, $column) {
     $prefixInfo = $this->getPrefixInfo($table);
 
-    return (bool) $this->connection->query("SELECT 1 FROM pg_attribute WHERE attrelid = :key::regclass AND attname = :column AND NOT attisdropped AND attnum > 0", [
-      ':key' => $prefixInfo['schema'] . '.' . $prefixInfo['table'],
+    // Quote the schema and table names, because PostgreSQL lowercases unquoted
+    // names and Drupal creates its tables with quoted names. Unquoted, a table
+    // named 'Users' would be looked up as 'users' and not found.
+    return (bool) $this->connection->query("SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass(format('%I.%I', :schema, :table)) AND attname = :column AND NOT attisdropped AND attnum > 0", [
+      ':schema' => $prefixInfo['schema'],
+      ':table' => $prefixInfo['table'],
       ':column' => $column,
     ])->fetchField();
   }
@@ -816,7 +820,7 @@ EOD;
    */
   public function addPrimaryKey($table, $fields) {
     if (!$this->tableExists($table)) {
-      throw new SchemaObjectDoesNotExistException("Cannot add primary key to table '$table': table doesn't exist.");
+      throw new SchemaTableDoesNotExistException("Cannot add primary key to table '$table': table doesn't exist.");
     }
     if ($this->constraintExists($table, 'pkey')) {
       throw new SchemaObjectExistsException("Cannot add primary key to table '$table': primary key already exists.");
@@ -854,7 +858,7 @@ EOD;
    */
   public function addUniqueKey($table, $name, $fields) {
     if (!$this->tableExists($table)) {
-      throw new SchemaObjectDoesNotExistException("Cannot add unique key '$name' to table '$table': table doesn't exist.");
+      throw new SchemaTableDoesNotExistException("Cannot add unique key '$name' to table '$table': table doesn't exist.");
     }
     if ($this->constraintExists($table, $name . '__key')) {
       throw new SchemaObjectExistsException("Cannot add unique key '$name' to table '$table': unique key already exists.");
@@ -885,7 +889,7 @@ EOD;
    */
   public function addIndex($table, $name, $fields, array $spec) {
     if (!$this->tableExists($table)) {
-      throw new SchemaObjectDoesNotExistException("Cannot add index '$name' to table '$table': table doesn't exist.");
+      throw new SchemaTableDoesNotExistException("Cannot add index '$name' to table '$table': table doesn't exist.");
     }
     if ($this->indexExists($table, $name)) {
       throw new SchemaObjectExistsException("Cannot add index '$name' to table '$table': index already exists.");
@@ -946,6 +950,9 @@ EOD;
    * {@inheritdoc}
    */
   public function changeField($table, $field, $field_new, $spec, $new_keys = []) {
+    if (!$this->tableExists($table)) {
+      throw new SchemaTableDoesNotExistException("Cannot change the definition of field '$table.$field': table doesn't exist.");
+    }
     if (!$this->fieldExists($table, $field)) {
       throw new SchemaObjectDoesNotExistException("Cannot change the definition of field '$table.$field': field doesn't exist.");
     }
