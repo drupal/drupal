@@ -12,11 +12,15 @@ interface PoStreamInterface {
 
   /**
    * Open the stream. Set the URI for the stream earlier with setURI().
+   *
+   * @return void
    */
   public function open();
 
   /**
    * Close the stream.
+   *
+   * @return void
    */
   public function close();
 
@@ -33,6 +37,8 @@ interface PoStreamInterface {
    *
    * @param string $uri
    *   URI string to set for this stream.
+   *
+   * @return void
    */
   public function setURI($uri);
 

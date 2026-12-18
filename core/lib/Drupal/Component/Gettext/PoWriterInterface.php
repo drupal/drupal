@@ -12,6 +12,8 @@ interface PoWriterInterface extends PoMetadataInterface {
    *
    * @param PoItem $item
    *   One specific item to write.
+   *
+   * @return void
    */
   public function writeItem(PoItem $item);
 
@@ -23,6 +25,8 @@ interface PoWriterInterface extends PoMetadataInterface {
    * @param int $count
    *   Amount of items to read from $reader to write. If -1, all items are
    *   read from $reader.
+   *
+   * @return void
    */
   public function writeItems(PoReaderInterface $reader, $count = -1);
 

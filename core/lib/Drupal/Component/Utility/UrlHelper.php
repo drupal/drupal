@@ -365,6 +365,8 @@ class UrlHelper {
    *
    * @param array $protocols
    *   An array of protocols, for example http, https and irc.
+   *
+   * @return void
    */
   public static function setAllowedProtocols(array $protocols = []) {
     static::$allowedProtocols = $protocols;

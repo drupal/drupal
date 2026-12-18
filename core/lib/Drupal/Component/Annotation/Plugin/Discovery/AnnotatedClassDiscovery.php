@@ -149,6 +149,8 @@ class AnnotatedClassDiscovery implements DiscoveryInterface {
    *   The annotation derived from the plugin.
    * @param string $class
    *   The class used for the plugin.
+   *
+   * @return void
    */
   protected function prepareAnnotationDefinition(AnnotationInterface $annotation, $class) {
     $annotation->setClass($class);

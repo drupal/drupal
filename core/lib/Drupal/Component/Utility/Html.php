@@ -143,6 +143,8 @@ class Html {
    *
    * @param bool $is_ajax
    *   TRUE if this request is an Ajax request, FALSE otherwise.
+   *
+   * @return void
    */
   public static function setIsAjax($is_ajax) {
     static::$isAjax = $is_ajax;
@@ -241,6 +243,8 @@ class Html {
 
   /**
    * Resets the list of seen IDs.
+   *
+   * @return void
    */
   public static function resetSeenIds() {
     static::$seenIds = NULL;
@@ -352,6 +356,8 @@ class Html {
    * @param string $comment_end
    *   (optional) A string to use as a comment end marker to escape the CDATA
    *   declaration. Defaults to an empty string.
+   *
+   * @return void
    */
   public static function escapeCdataElement(\DOMNode $node, $comment_start = '//', $comment_end = '') {
     foreach ($node->childNodes as $child_node) {

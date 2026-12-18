@@ -73,6 +73,8 @@ class Constraint {
    * @param string $core_compatibility
    *   Core compatibility declared for the current version of Drupal core.
    *   Normally this is set to \Drupal::CORE_COMPATIBILITY by the caller.
+   *
+   * @return void
    */
   private function parseConstraint($constraint_string, $core_compatibility) {
     // We use named sub-patterns and support every op that version_compare

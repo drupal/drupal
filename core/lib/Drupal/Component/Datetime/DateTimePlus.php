@@ -415,6 +415,8 @@ class DateTimePlus implements \Stringable {
    * PHP creates a valid date from invalid data with only a warning,
    * 2011-02-30 becomes 2011-03-03, for instance, but we don't want that.
    *
+   * @return void
+   *
    * @see http://php.net/manual/time.getlasterrors.php
    */
   public function checkErrors() {
@@ -645,6 +647,8 @@ class DateTimePlus implements \Stringable {
    * The default time for a date without time can be anything, so long as it is
    * consistently applied. If we use noon, dates in most timezones will have the
    * same value for in both the local timezone and UTC.
+   *
+   * @return void
    */
   public function setDefaultDateTime() {
     $this->dateTimeObject->setTime(12, 0, 0);

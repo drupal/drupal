@@ -12,6 +12,8 @@ interface PluginAwareInterface {
    *
    * @param \Drupal\Component\Plugin\PluginInspectionInterface $plugin
    *   The plugin.
+   *
+   * @return void
    */
   public function setPlugin(PluginInspectionInterface $plugin);
 

@@ -57,6 +57,8 @@ class PoMemoryWriter implements PoWriterInterface {
    * Implements Drupal\Component\Gettext\PoMetadataInterface:setLangcode().
    *
    * Not implemented. Not relevant for the MemoryWriter.
+   *
+   * @return void
    */
   public function setLangcode($langcode) {
   }
@@ -82,6 +84,8 @@ class PoMemoryWriter implements PoWriterInterface {
    * Implements Drupal\Component\Gettext\PoMetadataInterface:setHeader().
    *
    * Not implemented. Not relevant for the MemoryWriter.
+   *
+   * @return void
    */
   public function setHeader(PoHeader $header) {
   }

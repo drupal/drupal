@@ -25,6 +25,8 @@ interface AnnotationInterface {
    *
    * @param string $provider
    *   The provider of the annotated class.
+   *
+   * @return void
    */
   public function setProvider($provider);
 
@@ -49,6 +51,8 @@ interface AnnotationInterface {
    *
    * @param string $class
    *   The class of the annotated class.
+   *
+   * @return void
    */
   public function setClass($class);
 

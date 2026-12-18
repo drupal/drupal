@@ -21,6 +21,8 @@ class StaticDiscovery implements DiscoveryInterface {
 
   /**
    * Sets a plugin definition.
+   *
+   * @return void
    */
   public function setDefinition($plugin, $definition) {
     $this->definitions[$plugin] = $definition;
@@ -28,6 +30,8 @@ class StaticDiscovery implements DiscoveryInterface {
 
   /**
    * Deletes a plugin definition.
+   *
+   * @return void
    */
   public function deleteDefinition($plugin) {
     unset($this->definitions[$plugin]);

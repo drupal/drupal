@@ -54,6 +54,8 @@ abstract class LazyPluginCollection implements \IteratorAggregate, \Countable {
 
   /**
    * Clears all instantiated plugins.
+   *
+   * @return void
    */
   public function clear() {
     $this->pluginInstances = [];
@@ -92,6 +94,8 @@ abstract class LazyPluginCollection implements \IteratorAggregate, \Countable {
    *   The ID of the plugin instance being stored.
    * @param mixed $value
    *   An instantiated plugin.
+   *
+   * @return void
    */
   public function set($instance_id, $value) {
     $this->pluginInstances[$instance_id] = $value;
@@ -105,6 +109,8 @@ abstract class LazyPluginCollection implements \IteratorAggregate, \Countable {
    *
    * @param string $instance_id
    *   The ID of the plugin instance to remove.
+   *
+   * @return void
    */
   public function remove($instance_id) {
     unset($this->pluginInstances[$instance_id]);
@@ -117,6 +123,8 @@ abstract class LazyPluginCollection implements \IteratorAggregate, \Countable {
    *   The ID of the plugin instance to add.
    * @param array|null $configuration
    *   (optional) The configuration used by this instance. Defaults to NULL.
+   *
+   * @return void
    */
   public function addInstanceId($id, $configuration = NULL) {
     if (!isset($this->instanceIds[$id])) {

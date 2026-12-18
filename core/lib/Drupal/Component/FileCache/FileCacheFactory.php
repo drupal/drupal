@@ -89,6 +89,8 @@ class FileCacheFactory {
    *
    * @param array $configuration
    *   The configuration to use.
+   *
+   * @return void
    */
   public static function setConfiguration($configuration) {
     static::$configuration = $configuration;
@@ -112,6 +114,8 @@ class FileCacheFactory {
    *
    * @param string $prefix
    *   The cache prefix.
+   *
+   * @return void
    */
   public static function setPrefix($prefix) {
     static::$prefix = $prefix;

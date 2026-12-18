@@ -15,6 +15,8 @@ interface PoMetadataInterface {
    *
    * @param string $langcode
    *   Language code string.
+   *
+   * @return void
    */
   public function setLangcode($langcode);
 
@@ -31,6 +33,8 @@ interface PoMetadataInterface {
    *
    * @param \Drupal\Component\Gettext\PoHeader $header
    *   Header object representing metadata in a PO header.
+   *
+   * @return void
    */
   public function setHeader(PoHeader $header);
 

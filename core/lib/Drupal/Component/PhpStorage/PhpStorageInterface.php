@@ -91,6 +91,8 @@ interface PhpStorageInterface {
    * Performs garbage collection on the storage.
    *
    * The storage may choose to delete expired or invalidated items.
+   *
+   * @return void
    */
   public function garbageCollection();
 

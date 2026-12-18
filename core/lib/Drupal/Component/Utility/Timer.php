@@ -24,6 +24,8 @@ class Timer {
    *
    * @param string $name
    *   The name of the timer.
+   *
+   * @return void
    */
   public static function start($name) {
     static::$timers[$name]['start'] = microtime(TRUE);

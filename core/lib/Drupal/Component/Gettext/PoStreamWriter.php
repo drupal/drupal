@@ -50,6 +50,8 @@ class PoStreamWriter implements PoWriterInterface, PoStreamInterface {
    *
    * @param \Drupal\Component\Gettext\PoHeader $header
    *   The Gettext PO header to set.
+   *
+   * @return void
    */
   public function setHeader(PoHeader $header) {
     $this->header = $header;
@@ -70,6 +72,8 @@ class PoStreamWriter implements PoWriterInterface, PoStreamInterface {
    *
    * @param string $langcode
    *   The language code.
+   *
+   * @return void
    */
   public function setLangcode($langcode) {
     $this->langcode = $langcode;
@@ -87,6 +91,8 @@ class PoStreamWriter implements PoWriterInterface, PoStreamInterface {
 
   /**
    * Implements Drupal\Component\Gettext\PoStreamInterface::close().
+   *
+   * @return void
    *
    * @throws \Exception
    *   If the stream is not open.
@@ -107,6 +113,8 @@ class PoStreamWriter implements PoWriterInterface, PoStreamInterface {
    *   Piece of string to write to the stream. If the value is not directly a
    *   string, casting will happen in writing.
    *
+   * @return void
+   *
    * @throws \Exception
    *   If writing the data is not possible.
    */
@@ -119,6 +127,8 @@ class PoStreamWriter implements PoWriterInterface, PoStreamInterface {
 
   /**
    * Write the PO header to the stream.
+   *
+   * @return void
    */
   private function writeHeader() {
     $this->write($this->header);

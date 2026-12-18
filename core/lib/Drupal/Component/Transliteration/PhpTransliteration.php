@@ -279,6 +279,8 @@ class PhpTransliteration implements TransliterationInterface {
    *
    * @param string $langcode
    *   Code for the language to read.
+   *
+   * @return void
    */
   protected function readLanguageOverrides($langcode) {
     // Figure out the file name to use by sanitizing the language code,
@@ -306,6 +308,8 @@ class PhpTransliteration implements TransliterationInterface {
    *
    * @param int $bank
    *   First two bytes of the Unicode character, or 0 for the ASCII range.
+   *
+   * @return void
    */
   protected function readGenericData($bank) {
     // Figure out the file name.

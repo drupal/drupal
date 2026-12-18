@@ -26,6 +26,8 @@ interface CachedDiscoveryInterface extends DiscoveryInterface {
    *
    * @param bool $use_caches
    *   FALSE to not use any caches.
+   *
+   * @return void
    */
   public function useCaches($use_caches = FALSE);
 

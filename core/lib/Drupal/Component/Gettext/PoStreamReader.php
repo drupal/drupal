@@ -122,6 +122,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
    * Implements Drupal\Component\Gettext\PoMetadataInterface::setHeader().
    *
    * Not applicable to stream reading and therefore not implemented.
+   *
+   * @return void
    */
   public function setHeader(PoHeader $header) {
   }
@@ -146,6 +148,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
    * Opens the stream and reads the header. The stream is ready for reading
    * items after.
    *
+   * @return void
+   *
    * @throws \Exception
    *   If the URI is not yet set.
    */
@@ -162,6 +166,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
 
   /**
    * Implements Drupal\Component\Gettext\PoStreamInterface::close().
+   *
+   * @return void
    *
    * @throws \Exception
    *   If the stream is not open.
@@ -195,6 +201,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
    *
    * @param int $seek
    *   The new seek position to set.
+   *
+   * @return void
    */
   public function setSeek($seek) {
     fseek($this->fd, $seek);
@@ -213,6 +221,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
    * The header is a special case PoItem, using the empty string as source and
    * key-value pairs as translation. We just reuse the item reader logic to
    * read the header.
+   *
+   * @return void
    */
   private function readHeader() {
     $item = $this->readItem();
@@ -513,6 +523,8 @@ class PoStreamReader implements PoStreamInterface, PoReaderInterface {
 
   /**
    * Store the parsed values as a PoItem object.
+   *
+   * @return void
    */
   public function setItemFromArray($value) {
     $plural = FALSE;

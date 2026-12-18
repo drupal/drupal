@@ -91,6 +91,8 @@ interface ContextAwarePluginInterface extends PluginInspectionInterface {
    *   The name of the context in the plugin configuration.
    * @param \Drupal\Component\Plugin\Context\ContextInterface $context
    *   The context object to set.
+   *
+   * @return void
    */
   public function setContext($name, ContextInterface $context);
 

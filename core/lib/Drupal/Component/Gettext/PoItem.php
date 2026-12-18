@@ -79,6 +79,8 @@ class PoItem {
    *
    * @param string $langcode
    *   The language code of the current language.
+   *
+   * @return void
    */
   public function setLangcode($langcode) {
     $this->langcode = $langcode;
@@ -99,6 +101,8 @@ class PoItem {
    *
    * @param string $context
    *   The context this translation belongs to.
+   *
+   * @return void
    */
   public function setContext($context) {
     $this->context = $context;
@@ -119,6 +123,8 @@ class PoItem {
    *
    * @param string|array $source
    *   The source string or the array of strings if the translation has plurals.
+   *
+   * @return void
    */
   public function setSource($source) {
     $this->source = $source;
@@ -140,6 +146,8 @@ class PoItem {
    * @param string|array $translation
    *   The translation string or the array of strings if the translation has
    *   plurals.
+   *
+   * @return void
    */
   public function setTranslation($translation) {
     $this->translation = $translation;
@@ -150,6 +158,8 @@ class PoItem {
    *
    * @param bool $plural
    *   TRUE, if the translation has plural values. FALSE otherwise.
+   *
+   * @return void
    */
   public function setPlural($plural) {
     $this->plural = $plural;
@@ -180,6 +190,8 @@ class PoItem {
    *
    * @param string $comment
    *   The comment of this translation.
+   *
+   * @return void
    */
   public function setComment($comment) {
     $this->comment = $comment;
@@ -190,6 +202,8 @@ class PoItem {
    *
    * @param array $values
    *   A structured array to create the PoItem from.
+   *
+   * @return void
    */
   public function setFromArray(array $values = []) {
     if (isset($values['context'])) {

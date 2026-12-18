@@ -68,6 +68,8 @@ class FileStorage implements PhpStorageInterface {
    *   The directory path.
    * @param int $mode
    *   The mode, permissions, the directory should have.
+   *
+   * @return void
    */
   protected function ensureDirectory($directory, $mode = 0777) {
     if ($this->createDirectory($directory, $mode)) {

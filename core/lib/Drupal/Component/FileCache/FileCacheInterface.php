@@ -45,6 +45,8 @@ interface FileCacheInterface {
    *   Path of the file that the cached data is based on.
    * @param mixed $data
    *   The data that should be cached.
+   *
+   * @return void
    */
   public function set($filepath, $data);
 
@@ -53,6 +55,8 @@ interface FileCacheInterface {
    *
    * @param string $filepath
    *   Path of the file that the cached data is based on.
+   *
+   * @return void
    */
   public function delete($filepath);
 

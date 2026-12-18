@@ -25,6 +25,8 @@ interface FileCacheBackendInterface {
    *   The cache ID to store data to.
    * @param mixed $data
    *   The data to store.
+   *
+   * @return void
    */
   public function store($cid, $data);
 
@@ -33,6 +35,8 @@ interface FileCacheBackendInterface {
    *
    * @param string $cid
    *   The cache ID to delete.
+   *
+   * @return void
    */
   public function delete($cid);
 

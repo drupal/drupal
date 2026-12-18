@@ -88,6 +88,8 @@ class PoHeader {
    *
    * @param string $languageName
    *   Human readable language name.
+   *
+   * @return void
    */
   public function setLanguageName($languageName) {
     $this->languageName = $languageName;
@@ -108,6 +110,8 @@ class PoHeader {
    *
    * @param string $projectName
    *   Human readable project name.
+   *
+   * @return void
    */
   public function setProjectName($projectName) {
     $this->projectName = $projectName;
@@ -128,6 +132,8 @@ class PoHeader {
    *
    * @param string $header
    *   Full header string with key-value pairs.
+   *
+   * @return void
    */
   public function setFromString($header) {
     // Get an array of all header values for processing.

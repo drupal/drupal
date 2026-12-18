@@ -37,6 +37,8 @@ abstract class SecuredRedirectResponse extends RedirectResponse {
    *
    * @param \Symfony\Component\HttpFoundation\RedirectResponse $response
    *   The redirect response object.
+   *
+   * @return void
    */
   protected function fromResponse(RedirectResponse $response) {
     $this->setProtocolVersion($response->getProtocolVersion());

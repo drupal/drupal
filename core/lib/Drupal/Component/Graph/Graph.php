@@ -96,6 +96,8 @@ class Graph {
    * @param string|int|null $component
    *   The component of the last vertex.
    *
+   * @return void
+   *
    * @see \Drupal\Component\Graph\Graph::searchAndSort()
    */
   protected function depthFirstSearch(&$state, $start, &$component = NULL) {

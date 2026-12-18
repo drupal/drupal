@@ -27,6 +27,8 @@ class OpCodeCache {
    *
    * @param string $pathname
    *   The absolute pathname of the PHP file to invalidate.
+   *
+   * @return void
    */
   public static function invalidate($pathname) {
     clearstatcache(TRUE, $pathname);

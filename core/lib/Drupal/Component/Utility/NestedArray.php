@@ -141,6 +141,8 @@ class NestedArray {
    *   FALSE, throws an exception if trying to add into a value that is not an
    *   array. Defaults to FALSE.
    *
+   * @return void
+   *
    * @see NestedArray::unsetValue()
    * @see NestedArray::getValue()
    */
@@ -215,6 +217,8 @@ class NestedArray {
    * @param bool $key_existed
    *   (optional) If given, an already defined variable that is altered by
    *   reference.
+   *
+   * @return void
    *
    * @see NestedArray::setValue()
    * @see NestedArray::getValue()
