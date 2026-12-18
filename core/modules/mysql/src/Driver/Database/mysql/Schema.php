@@ -417,7 +417,7 @@ class Schema extends DatabaseSchema {
    */
   public function addField($table, $field, $spec, $keys_new = []) {
     if (!$this->tableExists($table)) {
-      throw new SchemaTableDoesNotExistException("Cannot add field '$table.$field': table doesn't exist.");
+      throw new SchemaObjectDoesNotExistException("Cannot add field '$table.$field': table doesn't exist.");
     }
     if ($this->fieldExists($table, $field)) {
       throw new SchemaObjectExistsException("Cannot add field '$table.$field': field already exists.");
@@ -513,16 +513,10 @@ class Schema extends DatabaseSchema {
    * {@inheritdoc}
    */
   public function indexExists($table, $name) {
-    // information_schema.statistics has a row for each column of each index.
-    // Details at
-    // https://dev.mysql.com/doc/refman/8.4/en/information-schema-statistics-table.html
-    // select() does not prefix a table name that contains a dot.
-    $query = $this->connection->select('information_schema.statistics', 's')
-      ->condition($this->buildTableNameCondition($table))
-      ->condition('index_name', $name)
-      ->range(0, 1);
-    $query->addExpression('1');
-    return (bool) $query->execute()->fetchField();
+    // Returns one row for each column in the index. Result is string or FALSE.
+    // Details at http://dev.mysql.com/doc/refman/5.0/en/show-index.html
+    $row = $this->connection->query('SHOW INDEX FROM {' . $table . '} WHERE key_name = ' . $this->connection->quote($name))->fetchAssoc();
+    return isset($row['Key_name']);
   }
 
   /**
@@ -530,7 +524,7 @@ class Schema extends DatabaseSchema {
    */
   public function addPrimaryKey($table, $fields) {
     if (!$this->tableExists($table)) {
-      throw new SchemaTableDoesNotExistException("Cannot add primary key to table '$table': table doesn't exist.");
+      throw new SchemaObjectDoesNotExistException("Cannot add primary key to table '$table': table doesn't exist.");
     }
     if ($this->indexExists($table, 'PRIMARY')) {
       throw new SchemaObjectExistsException("Cannot add primary key to table '$table': primary key already exists.");
@@ -567,7 +561,7 @@ class Schema extends DatabaseSchema {
    */
   public function addUniqueKey($table, $name, $fields) {
     if (!$this->tableExists($table)) {
-      throw new SchemaTableDoesNotExistException("Cannot add unique key '$name' to table '$table': table doesn't exist.");
+      throw new SchemaObjectDoesNotExistException("Cannot add unique key '$name' to table '$table': table doesn't exist.");
     }
     if ($this->indexExists($table, $name)) {
       throw new SchemaObjectExistsException("Cannot add unique key '$name' to table '$table': unique key already exists.");
@@ -593,7 +587,7 @@ class Schema extends DatabaseSchema {
    */
   public function addIndex($table, $name, $fields, array $spec) {
     if (!$this->tableExists($table)) {
-      throw new SchemaTableDoesNotExistException("Cannot add index '$name' to table '$table': table doesn't exist.");
+      throw new SchemaObjectDoesNotExistException("Cannot add index '$name' to table '$table': table doesn't exist.");
     }
     if ($this->indexExists($table, $name)) {
       throw new SchemaObjectExistsException("Cannot add index '$name' to table '$table': index already exists.");
@@ -651,9 +645,6 @@ class Schema extends DatabaseSchema {
    * {@inheritdoc}
    */
   public function changeField($table, $field, $field_new, $spec, $keys_new = []) {
-    if (!$this->tableExists($table)) {
-      throw new SchemaTableDoesNotExistException("Cannot change the definition of field '$table.$field': table doesn't exist.");
-    }
     if (!$this->fieldExists($table, $field)) {
       throw new SchemaObjectDoesNotExistException("Cannot change the definition of field '$table.$field': field doesn't exist.");
     }
