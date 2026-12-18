@@ -350,7 +350,7 @@ abstract class Schema implements PlaceholderInterface {
    *   or index including it in this array. See ::changeField() for more
    *   explanation why.
    *
-   * @throws \Drupal\Core\Database\Exception\SchemaTableDoesNotExistException
+   * @throws \Drupal\Core\Database\SchemaObjectDoesNotExistException
    *   If the specified table doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectExistsException
    *   If the specified table already has a field by that name.
@@ -392,7 +392,7 @@ abstract class Schema implements PlaceholderInterface {
    * @param array $fields
    *   Fields for the primary key.
    *
-   * @throws \Drupal\Core\Database\Exception\SchemaTableDoesNotExistException
+   * @throws \Drupal\Core\Database\SchemaObjectDoesNotExistException
    *   If the specified table doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectExistsException
    *   If the specified table already has a primary key.
@@ -441,7 +441,7 @@ abstract class Schema implements PlaceholderInterface {
    * @param array $fields
    *   An array of field names.
    *
-   * @throws \Drupal\Core\Database\Exception\SchemaTableDoesNotExistException
+   * @throws \Drupal\Core\Database\SchemaObjectDoesNotExistException
    *   If the specified table doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectExistsException
    *   If the specified table already has a key by that name.
@@ -515,7 +515,7 @@ abstract class Schema implements PlaceholderInterface {
    * @see schemaapi
    * @see hook_schema()
    *
-   * @throws \Drupal\Core\Database\Exception\SchemaTableDoesNotExistException
+   * @throws \Drupal\Core\Database\SchemaObjectDoesNotExistException
    *   If the specified table doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectExistsException
    *   If the specified table already has an index by that name.
@@ -623,10 +623,8 @@ abstract class Schema implements PlaceholderInterface {
    *   table along with changing the field. The format is the same as a
    *   table specification but without the 'fields' element.
    *
-   * @throws \Drupal\Core\Database\Exception\SchemaTableDoesNotExistException
-   *   If the specified table doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectDoesNotExistException
-   *   If the specified source field doesn't exist.
+   *   If the specified table or source field doesn't exist.
    * @throws \Drupal\Core\Database\SchemaObjectExistsException
    *   If the specified destination field already exists.
    */
