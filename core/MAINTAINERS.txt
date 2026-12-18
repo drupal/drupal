@@ -304,7 +304,6 @@ Navigation
 - Ivan Berdinsky 'finnsky' (finnsky) https://www.drupal.org/u/finnsky
 - Matthew Oliveira 'm4olivei' (m4olivei) https://www.drupal.org/u/m4olivei
 - Théodore Biadala 'nod_' (nod_) https://www.drupal.org/u/nod_
-- Pablo López 'plopesc' (plopesc) https://www.drupal.org/u/plopesc
 
 Node
 - Adam Bramley 'acbramley' (acbramley) https://www.drupal.org/u/acbramley
