@@ -33,7 +33,7 @@ class LibraryDiscoveryParser {
     protected ?YamlCacheCollector $yamlCacheCollector = NULL,
   ) {
     if (!isset($yamlCacheCollector)) {
-      $this->yamlCacheCollector = \Drupal::service('libraries.parsing_cache');
+      $this->yamlCacheCollector = \Drupal::service('library.parsing_cache');
       @trigger_error('Calling ' . __METHOD__ . '() without the $yamlCacheCollector argument is deprecated in drupal:11.4.0 and it will be required in drupal:12.0.0. See https://www.drupal.org/node/3593451', E_USER_DEPRECATED);
     }
   }
