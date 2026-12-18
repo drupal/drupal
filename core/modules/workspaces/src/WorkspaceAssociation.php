@@ -19,7 +19,7 @@ class WorkspaceAssociation implements WorkspaceAssociationInterface, EventSubscr
     protected $workspaceTracker,
   ) {
     if (!$this->workspaceTracker instanceof WorkspaceTrackerInterface) {
-      $this->workspaceTracker = \Drupal::service('workspace.tracker');
+      $this->workspaceTracker = \Drupal::service('workspaces.tracker');
     }
   }
 

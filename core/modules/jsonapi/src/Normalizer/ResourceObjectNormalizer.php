@@ -81,13 +81,13 @@ class ResourceObjectNormalizer extends NormalizerBase {
 
     if ($entity_field_manager === NULL) {
       @trigger_error('Calling ' . __METHOD__ . '() without the $entity_field_manager argument is deprecated in drupal:11.2.0 and will be required in drupal:12.0.0. See https://www.drupal.org/node/3031367', E_USER_DEPRECATED);
-      $entity_field_manager = \Drupal::service('entity_field_manager');
+      $entity_field_manager = \Drupal::service('entity_field.manager');
     }
     $this->entityFieldManager = $entity_field_manager;
 
     if ($entity_type_manager === NULL) {
       @trigger_error('Calling ' . __METHOD__ . '() without the $entity_type_manager argument is deprecated in drupal:11.2.0 and will be required in drupal:12.0.0. See https://www.drupal.org/node/3031367', E_USER_DEPRECATED);
-      $entity_type_manager = \Drupal::service('entity_type_manager');
+      $entity_type_manager = \Drupal::service('entity_type.manager');
     }
     $this->entityTypeManager = $entity_type_manager;
   }
