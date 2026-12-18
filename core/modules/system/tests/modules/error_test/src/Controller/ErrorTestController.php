@@ -36,11 +36,13 @@ class ErrorTestController extends ControllerBase {
   /**
    * Generate warnings to test the error handler.
    */
-  public function generateWarnings($collect_errors = FALSE) {
+  public function generateWarnings($collect_errors = FALSE): array {
     // Tell Drupal error reporter to collect test errors or not.
     define('SIMPLETEST_COLLECT_ERRORS', $collect_errors);
     // This will generate a notice.
     $notice = new \stdClass();
+    // Generate a notice by comparing an object to an integer.
+    // @phpstan-ignore equal.invalid
     $notice == 1 ? 1 : 0;
     // This will generate a warning.
     $obj = new \stdClass();
@@ -54,10 +56,11 @@ class ErrorTestController extends ControllerBase {
   /**
    * Generate fatal errors to test the error handler.
    */
-  public function generateFatalErrors() {
+  public function generateFatalErrors() : array {
     $function = function (array $test) {
     };
     // Use an incorrect parameter type, string, for testing a fatal error.
+    // @phpstan-ignore argument.type
     $function("test-string");
     return [];
   }
@@ -91,7 +94,7 @@ class ErrorTestController extends ControllerBase {
   /**
    * Trigger an exception during rendering.
    */
-  public function triggerRendererException() {
+  public function triggerRendererException(): array {
     return [
       '#type' => 'page',
       '#post_render' => [

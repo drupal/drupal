@@ -17,6 +17,8 @@ class DeprecatedController {
    */
   public function deprecatedMethod() {
     return [
+      // Call a deprecated method to test that the deprecation is logged.
+      // @phpstan-ignore staticMethod.deprecated
       '#markup' => static::testDeprecation(),
     ];
   }

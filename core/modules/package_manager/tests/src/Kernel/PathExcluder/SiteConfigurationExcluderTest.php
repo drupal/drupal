@@ -51,6 +51,8 @@ class SiteConfigurationExcluderTest extends PackageManagerKernelTestBase {
 
     // Update the event subscribers' dependencies.
     $site_configuration_excluder = $this->container->get(SiteConfigurationExcluder::class);
+    // In this test we want to use a non-default site path, so we need to override it.
+    // @phpstan-ignore property.protected
     $site_configuration_excluder->sitePath = $site_path;
 
     $stage = $this->createStage();

@@ -95,7 +95,7 @@ class UncaughtExceptionTest extends BrowserTestBase {
   public function testUncaughtFatalError(): void {
     $this->drupalGet('error-test/generate-fatal-errors');
     $this->assertSession()->statusCodeEquals(500);
-    $message = '@<em class="placeholder">TypeError</em>: Drupal\\\error_test\\\Controller\\\ErrorTestController::{closure:Drupal\\\error_test\\\Controller\\\ErrorTestController::generateFatalErrors\(\):58}\(\): Argument #1 \(\$test\) must be of type array, string given, called in .*core/modules/system/tests/modules/error_test/src/Controller/ErrorTestController.php on line 61 in <em class="placeholder">Drupal\\\error_test\\\Controller\\\ErrorTestController-&gt;{closure:Drupal\\\error_test\\\Controller\\\ErrorTestController::generateFatalErrors\(\):58}\(\)</em>@';
+    $message = '@<em class="placeholder">TypeError</em>: Drupal\\\error_test\\\Controller\\\ErrorTestController::{closure:Drupal\\\error_test\\\Controller\\\ErrorTestController::generateFatalErrors\(\):60}\(\): Argument #1 \(\$test\) must be of type array, string given, called in .*core/modules/system/tests/modules/error_test/src/Controller/ErrorTestController.php on line 64 in <em class="placeholder">Drupal\\\error_test\\\Controller\\\ErrorTestController-&gt;{closure:Drupal\\\error_test\\\Controller\\\ErrorTestController::generateFatalErrors\(\):60}\(\)</em>@';
     $this->drupalGet('error-test/generate-fatal-errors');
     $this->assertSession()->responseMatches($message);
     $this->assertSession()->responseContains('<pre class="backtrace">');
@@ -152,7 +152,7 @@ class UncaughtExceptionTest extends BrowserTestBase {
     $this->writeSettings($settings);
     \Drupal::service('kernel')->invalidateContainer();
 
-    $this->expectedExceptionMessage = 'Drupal\FunctionalTests\Bootstrap\ErrorContainer::{closure:Drupal\FunctionalTests\Bootstrap\ErrorContainer::get():21}(): Argument #1 ($container) must be of type Drupal\FunctionalTests\Bootstrap\ErrorContainer';
+    $this->expectedExceptionMessage = 'Drupal\FunctionalTests\Bootstrap\ErrorContainer::{closure:Drupal\FunctionalTests\Bootstrap\ErrorContainer::get():20}(): Argument #1 ($container) must be of type Drupal\FunctionalTests\Bootstrap\ErrorContainer';
     $this->drupalGet('');
     $this->assertSession()->statusCodeEquals(500);
 

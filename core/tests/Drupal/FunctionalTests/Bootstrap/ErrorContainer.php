@@ -17,10 +17,11 @@ class ErrorContainer extends Container {
    */
   public function get(string $id, int $invalidBehavior = ContainerInterface::EXCEPTION_ON_INVALID_REFERENCE): ?object {
     if ($id === 'http_kernel') {
-      // Enforce a recoverable error.
       $callable = function (ErrorContainer $container): void {
       };
-      return $callable(1);
+      // We pass an incorrect argument type to trigger a recoverable error.
+      // @phpstan-ignore argument.type
+      $callable(1);
     }
     return parent::get($id, $invalidBehavior);
   }
