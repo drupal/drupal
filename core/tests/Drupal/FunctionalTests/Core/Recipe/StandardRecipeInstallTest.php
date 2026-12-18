@@ -124,7 +124,6 @@ class StandardRecipeInstallTest extends InstallerTestBase {
    */
   protected function setUpSite(): void {
     $services_file = DRUPAL_ROOT . '/' . $this->siteDirectory . '/services.yml';
-    // $content = file_get_contents($services_file);
 
     // Disable the super user access.
     $yaml = new SymfonyYaml();
