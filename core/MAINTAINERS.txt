@@ -298,7 +298,6 @@ Migrate
 - Benji Fisher 'benjifisher' (benjifisher) https://www.drupal.org/u/benjifisher
 - Lucas Hedding 'heddn' (lucashedding) https://www.drupal.org/u/heddn
 - Michael Lutz 'mikelutz' (mdlutz) https://www.drupal.org/u/mikelutz
-- Victoria Spagnolo 'quietone' (quietone) https://www.drupal.org/u/quietone
 
 Navigation
 - Cristina Chumillas 'ckrina' (ckrina) https://www.drupal.org/u/ckrina
