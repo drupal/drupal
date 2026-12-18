@@ -63,12 +63,6 @@ class DefaultViewsTest extends UITestBase {
     $this->assertSession()->addressEquals('admin/structure/views');
     $this->assertSession()->linkByHrefExists('admin/structure/views/view/promoted_content');
 
-    // It should not be possible to revert the view yet.
-    // @todo Figure out how to handle this with the new configuration system.
-    // $this->assertSession()->linkNotExists('Revert');
-    // $revert_href = 'admin/structure/views/view/glossary/revert';
-    // $this->assertSession()->linkByHrefNotExists($revert_href);
-
     // Edit the view and change the title. Make sure that the new title is
     // displayed.
     $new_title = $this->randomMachineName(16);

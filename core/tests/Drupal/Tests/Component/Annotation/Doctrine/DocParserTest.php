@@ -1146,10 +1146,6 @@ class A {
 }
 DOCBLOCK;
 
-        //$lexer = new \Doctrine\Common\Annotations\Lexer();
-        //$lexer->setInput(trim($docblock, '/ *'));
-        //var_dump($lexer);
-
         try {
             $parser = $this->createTestParser();
             $result = $parser->parse($docblock);
