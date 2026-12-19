@@ -186,6 +186,7 @@ abstract class CommentTestBase extends BrowserTestBase {
     if (isset($match[1])) {
       return Comment::load($match[1]);
     }
+    return NULL;
   }
 
   /**
