@@ -300,6 +300,7 @@ class IconPackManagerKernelTest extends KernelTestBase {
       'label' => 'Foo',
       'provider' => 'icon_test',
       'extractor' => 'test',
+      'template' => '',
     ];
 
     $this->pluginManagerIconPack->processDefinition($definition, 'foo');
@@ -374,7 +375,6 @@ class IconPackManagerKernelTest extends KernelTestBase {
       'id' => 'foo',
       'provider' => 'icon_test',
     ];
-    $this->pluginManagerIconPack->setValidator();
     $this->expectException(IconPackConfigErrorException::class);
     $this->expectExceptionMessageIs('icon_test:foo Error in definition `foo`:[extractor] The property extractor is required, [template] The property template is required');
     $this->pluginManagerIconPack->processDefinition($definition, 'foo');
