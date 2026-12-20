@@ -1,9 +1,5 @@
 @import "../base/media-queries.pcss.css";
 
-:root {
-  --admin-toolbar-top-bar-height: var(-admin-toolbar-space-64);
-}
-
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) {
   &.admin-toolbar-control-bar {
     position: relative;
