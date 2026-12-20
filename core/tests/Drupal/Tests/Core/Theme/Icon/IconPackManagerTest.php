@@ -73,8 +73,6 @@ class IconPackManagerTest extends UnitTestCase {
       $this->root,
     );
 
-    $iconPackManager->setValidator();
-
     $reflection = new \ReflectionClass($iconPackManager);
     $method = $reflection->getMethod('validateDefinition');
 

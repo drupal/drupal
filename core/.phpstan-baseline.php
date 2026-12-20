@@ -57786,19 +57786,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/Icon/IconPackManagerKernelTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Theme\\\\Icon\\\\Plugin\\\\IconPackManagerInterface\\:\\:setValidator\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/Icon/IconPackManagerKernelTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'absolute_path\' does not exist on array\\{id\\: \'foo\', label\\: \'Foo\', provider\\: \'icon_test\', extractor\\: \'test\'\\}\\.$#',
+	'message' => '#^Offset \'absolute_path\' does not exist on array\\{id\\: \'foo\', label\\: \'Foo\', provider\\: \'icon_test\', extractor\\: \'test\', template\\: \'\'\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/Icon/IconPackManagerKernelTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'relative_path\' does not exist on array\\{id\\: \'foo\', label\\: \'Foo\', provider\\: \'icon_test\', extractor\\: \'test\'\\}\\.$#',
+	'message' => '#^Offset \'relative_path\' does not exist on array\\{id\\: \'foo\', label\\: \'Foo\', provider\\: \'icon_test\', extractor\\: \'test\', template\\: \'\'\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Theme/Icon/IconPackManagerKernelTest.php',

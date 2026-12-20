@@ -149,12 +149,8 @@ class IconPackManager extends DefaultPluginManager implements IconPackManagerInt
 
   /**
    * The schema validator.
-   *
-   * This property will only be set if the validator library is available.
-   *
-   * @var \JsonSchema\Validator|null
    */
-  private ?Validator $validator = NULL;
+  private Validator $validator;
 
   /**
    * Constructs the IconPackPluginManager object.
@@ -184,22 +180,17 @@ class IconPackManager extends DefaultPluginManager implements IconPackManagerInt
     $this->factory = new ContainerFactory($this);
     $this->alterInfo('icon_pack');
     $this->setCacheBackend($cacheBackend, 'icon_pack', ['icon_pack_plugin', 'icon_pack_collector']);
+    $this->validator = new Validator();
   }
 
   /**
-   * Sets the validator service if available.
+   * Sets the schema validator.
    *
    * @param \JsonSchema\Validator|null $validator
    *   The JSON Validator class.
    */
   public function setValidator(?Validator $validator = NULL): void {
-    if (NULL !== $validator) {
-      $this->validator = $validator;
-      return;
-    }
-    if (class_exists(Validator::class)) {
-      $this->validator = new Validator();
-    }
+    $this->validator = $validator ?? new Validator();
   }
 
   /**
@@ -401,11 +392,6 @@ class IconPackManager extends DefaultPluginManager implements IconPackManagerInt
    *   Thrown when the definition is not valid.
    */
   private function validateDefinition(array $definition): bool {
-    // If the validator isn't set, then the validation library is not installed.
-    if (!$this->validator) {
-      return TRUE;
-    }
-
     $schema_ref = sprintf(
       'file://%s/%s',
       $this->appRoot,
