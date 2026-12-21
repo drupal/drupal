@@ -21,6 +21,7 @@ use Drupal\Core\Database\SchemaDefinition\SchemaDefinitionType;
 use Drupal\Core\Database\SchemaDefinition\StringValue;
 use Drupal\Core\Database\SchemaDefinition\Table;
 use Drupal\Core\Database\SchemaException;
+use Drupal\Core\Database\SchemaObjectDoesNotExistException;
 use Drupal\Tests\Core\Database\SchemaIntrospectionTestTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -1099,6 +1100,67 @@ abstract class DriverSpecificSchemaTestBase extends DriverSpecificKernelTestBase
   }
 
   /**
+   * Tests field, index and key exists and drop methods on a missing table.
+   *
+   * Each must return FALSE rather than throw an exception, as its docblock in
+   * \Drupal\Core\Database\Schema promises.
+   *
+   * @param string $method
+   *   The schema method to call.
+   * @param mixed ...$arguments
+   *   The arguments after the table name.
+   */
+  #[DataProvider('providerExistsAndDropMethods')]
+  public function testMissingTable(string $method, mixed ...$arguments): void {
+    $this->assertFalse($this->schema->$method('non_existing_table', ...$arguments));
+  }
+
+  /**
+   * Tests exists and drop methods on a table without that field, index or key.
+   *
+   * Each must return FALSE, as on a table that does not exist.
+   *
+   * @param string $method
+   *   The schema method to call.
+   * @param mixed ...$arguments
+   *   The arguments after the table name.
+   */
+  #[DataProvider('providerExistsAndDropMethods')]
+  public function testMissingFieldOrIndex(string $method, mixed ...$arguments): void {
+    $this->schema->createTable('table_without_keys', [
+      'fields' => [
+        'id' => ['type' => 'int'],
+      ],
+    ]);
+    $this->assertFalse($this->schema->$method('table_without_keys', ...$arguments));
+  }
+
+  /**
+   * Provides exists and drop methods with a missing field, index or key.
+   *
+   * @return array<string, list<mixed>>
+   *   The method name, then the arguments after the table name.
+   */
+  public static function providerExistsAndDropMethods(): array {
+    return [
+      'fieldExists' => ['fieldExists', 'non_existing_field'],
+      'indexExists' => ['indexExists', 'non_existing_index'],
+      'dropField' => ['dropField', 'non_existing_field'],
+      'dropIndex' => ['dropIndex', 'non_existing_index'],
+      'dropUniqueKey' => ['dropUniqueKey', 'non_existing_key'],
+      'dropPrimaryKey' => ['dropPrimaryKey'],
+    ];
+  }
+
+  /**
+   * Tests that changeField() throws the schema exception for a missing table.
+   */
+  public function testChangeFieldOnMissingTable(): void {
+    $this->expectException(SchemaObjectDoesNotExistException::class);
+    $this->schema->changeField('non_existing_table', 'id', 'id', ['type' => 'int']);
+  }
+
+  /**
    * Tests the findTables() method.
    */
   public function testFindTables(): void {
@@ -1220,6 +1282,7 @@ abstract class DriverSpecificSchemaTestBase extends DriverSpecificKernelTestBase
 
     $this->assertTrue($this->schema->tableExists($table_name), 'Table with uppercase table name exists');
     $this->assertContains($table_name, $this->schema->findTables('%'));
+    $this->assertTrue($this->schema->fieldExists($table_name, 'id'));
     $this->assertTrue($this->schema->dropTable($table_name), 'Table with uppercase table name dropped');
   }
 

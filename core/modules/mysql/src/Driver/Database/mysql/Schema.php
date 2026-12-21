@@ -513,10 +513,16 @@ class Schema extends DatabaseSchema {
    * {@inheritdoc}
    */
   public function indexExists($table, $name) {
-    // Returns one row for each column in the index. Result is string or FALSE.
-    // Details at http://dev.mysql.com/doc/refman/5.0/en/show-index.html
-    $row = $this->connection->query('SHOW INDEX FROM {' . $table . '} WHERE key_name = ' . $this->connection->quote($name))->fetchAssoc();
-    return isset($row['Key_name']);
+    // information_schema.statistics has a row for each column of each index.
+    // Details at
+    // https://dev.mysql.com/doc/refman/8.4/en/information-schema-statistics-table.html
+    // select() does not prefix a table name that contains a dot.
+    $query = $this->connection->select('information_schema.statistics', 's')
+      ->condition($this->buildTableNameCondition($table))
+      ->condition('index_name', $name)
+      ->range(0, 1);
+    $query->addExpression('1');
+    return (bool) $query->execute()->fetchField();
   }
 
   /**
