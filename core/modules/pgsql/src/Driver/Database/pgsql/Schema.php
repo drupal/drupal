@@ -751,8 +751,12 @@ EOD;
   public function fieldExists($table, $column) {
     $prefixInfo = $this->getPrefixInfo($table);
 
-    return (bool) $this->connection->query("SELECT 1 FROM pg_attribute WHERE attrelid = :key::regclass AND attname = :column AND NOT attisdropped AND attnum > 0", [
-      ':key' => $prefixInfo['schema'] . '.' . $prefixInfo['table'],
+    // Quote the schema and table names, because PostgreSQL lowercases unquoted
+    // names and Drupal creates its tables with quoted names. Unquoted, a table
+    // named 'Users' would be looked up as 'users' and not found.
+    return (bool) $this->connection->query("SELECT 1 FROM pg_attribute WHERE attrelid = to_regclass(format('%I.%I', :schema, :table)) AND attname = :column AND NOT attisdropped AND attnum > 0", [
+      ':schema' => $prefixInfo['schema'],
+      ':table' => $prefixInfo['table'],
       ':column' => $column,
     ])->fetchField();
   }
