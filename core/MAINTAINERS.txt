@@ -35,6 +35,7 @@ Framework managers
   - Nathaniel Catchpole 'catch' (catch) https://www.drupal.org/u/catch
   - Alex Pott 'alexpott' (alexpott) https://www.drupal.org/u/alexpott
   - Lee Rowlands 'larowlan' (larowlan) https://www.drupal.org/u/larowlan
+  - (provisional) Nic Laflin 'nicxvan' (nicxvan) https://www.drupal.org/u/nicxvan
 
   Frontend
   - Théodore Biadala 'nod_' (nod_) https://www.drupal.org/u/nod_
