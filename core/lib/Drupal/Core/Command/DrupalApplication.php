@@ -108,8 +108,7 @@ class DrupalApplication extends Application {
       // @see https://www.drupal.org/node/2690035
       // Define the DRUPAL_TEST_IN_CHILD_SITE based on if we're inside a test.
       DrupalKernel::setupDrupalTestInChildSite($kernel->getAppRoot());
-      $sitePath = getenv('DRUPAL_DEV_SITE_PATH') ?: DrupalKernel::findSitePath($request, TRUE);
-      $kernel->setSitePath($sitePath);
+      $kernel->setSitePath($this->getSitePath());
       Settings::initialize($kernel->getAppRoot(), $kernel->getSitePath(), $this->classloader);
       $kernel->boot();
 
@@ -142,7 +141,28 @@ class DrupalApplication extends Application {
    */
   public function getUri(): string {
     $argv = new ArgvInput();
-    return $argv->getParameterOption('--url') ?: $this->context['DRUPAL_URI'] ?? 'http://localhost';
+    $uri = $argv->getParameterOption('--url') ?: $this->context['DRUPAL_URI'] ?? 'http://localhost';
+    // Without a scheme, the host would be parsed as a path.
+    return str_contains($uri, '://') ? $uri : 'http://' . $uri;
+  }
+
+  /**
+   * Gets the site path for the request.
+   *
+   * @param string|null $app_root
+   *   (optional) The path to the application root. Defaults to the Drupal root.
+   *
+   * @return string
+   *   The site path, relative to the Drupal root. For example, 'sites/default'.
+   */
+  public function getSitePath(?string $app_root = NULL): string {
+    if ($site_path = getenv('DRUPAL_DEV_SITE_PATH')) {
+      return $site_path;
+    }
+    $uri = $this->getUri();
+    // DrupalKernel::findSitePath() matches on the host and the script path.
+    $script_name = rtrim((string) parse_url($uri, PHP_URL_PATH), '/') . '/index.php';
+    return DrupalKernel::findSitePath(Request::create($uri, server: ['SCRIPT_NAME' => $script_name]), TRUE, $app_root);
   }
 
   /**

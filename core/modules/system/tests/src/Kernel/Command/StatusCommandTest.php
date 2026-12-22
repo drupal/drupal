@@ -43,6 +43,11 @@ class StatusCommandTest extends KernelTestBase {
     $this->assertEquals(Command::SUCCESS, $tester->run(['command' => 'system:status']));
     $this->assertStringContainsStringNoWhitespace('Site URL : https://example.com', $tester->getDisplay());
 
+    // Without a scheme, http is used.
+    $tester = $this->applicationTester(['DRUPAL_URI' => 'example.com']);
+    $this->assertEquals(Command::SUCCESS, $tester->run(['command' => 'system:status']));
+    $this->assertStringContainsStringNoWhitespace('Site URL : http://example.com', $tester->getDisplay());
+
     // Test when a different port is present in generated URLs.
     $tester = $this->applicationTester(['DRUPAL_URI' => 'https://example.com:3333']);
     $this->assertEquals(Command::SUCCESS, $tester->run(['command' => 'system:status']));
