@@ -23,6 +23,7 @@ use Symfony\Component\Filesystem\Path;
   name: 'system:status',
   description: 'Show system status.',
   aliases: [
+    'st',
     'status',
   ],
 )]
