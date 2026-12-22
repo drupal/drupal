@@ -16,10 +16,12 @@ use Symfony\Component\HttpFoundation\Request;
  *   front controller, but may also be decorated.
  * @param \Symfony\Component\HttpFoundation\Request $request
  *   The current request.
+ * @param string|null $site_path
+ *   (optional) The site path. Defaults to the site path found for the request.
  *
  * @see rebuild.php
  */
-function drupal_rebuild($class_loader, Request $request): void {
+function drupal_rebuild($class_loader, Request $request, ?string $site_path = NULL): void {
   // Remove Drupal's error and exception handlers; they rely on a working
   // service container and other subsystems and will only cause a fatal error
   // that hides the actual error.
@@ -29,7 +31,7 @@ function drupal_rebuild($class_loader, Request $request): void {
   // Invalidate the container.
   // Bootstrap up to where caches exist and clear them.
   $kernel = new DrupalKernel('prod', $class_loader);
-  $kernel->setSitePath(DrupalKernel::findSitePath($request));
+  $kernel->setSitePath($site_path ?? DrupalKernel::findSitePath($request));
   $kernel->invalidateContainer();
   $kernel->boot();
   $kernel->preHandle($request);
