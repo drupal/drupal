@@ -2068,9 +2068,7 @@ class SqlContentEntityStorage extends ContentEntityStorageBase implements SqlEnt
       }
     }
     elseif ($table_mapping->allowsSharedTableStorage($storage_definition)) {
-      // Ascertain the table this field is mapped too.
-      $field_name = $storage_definition->getName();
-      $table_name = $table_mapping->getFieldTableName($field_name);
+      $table_name = $this->getAllRevisionsFieldTableName($table_mapping, $storage_definition->getName());
       $query = $this->database->select($table_name, 't');
       $or = $query->orConditionGroup();
       foreach (array_keys($storage_definition->getColumns()) as $property_name) {
@@ -2102,6 +2100,26 @@ class SqlContentEntityStorage extends ContentEntityStorageBase implements SqlEnt
       $count = $query->execute()->fetchField();
     }
     return $as_bool ? (bool) $count : (int) $count;
+  }
+
+  /**
+   * Gets the table that stores a field's values for all revisions.
+   *
+   * This only works for fields in shared tables, not in dedicated tables.
+   *
+   * @param \Drupal\Core\Entity\Sql\TableMappingInterface $table_mapping
+   *   The table mapping.
+   * @param string $field_name
+   *   The field name.
+   *
+   * @return string
+   *   The table name.
+   */
+  private function getAllRevisionsFieldTableName(TableMappingInterface $table_mapping, string $field_name): string {
+    // getAllFieldTableNames() returns a field's tables in the order base, data,
+    // revision, revision data. For a revisionable field, the last one stores
+    // the value of every revision.
+    return array_last($table_mapping->getAllFieldTableNames($field_name));
   }
 
   /**

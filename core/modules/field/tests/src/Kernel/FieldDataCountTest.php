@@ -8,9 +8,12 @@ use Drupal\Core\Database\Database;
 use Drupal\Core\Entity\Sql\SqlContentEntityStorage;
 use Drupal\Core\Field\FieldPurger;
 use Drupal\entity_test\Entity\EntityTest;
+use Drupal\entity_test\Entity\EntityTestMulRev;
+use Drupal\entity_test\Entity\EntityTestRev;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\TestTools\Attribute\ShareEnvironment;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -185,6 +188,46 @@ class FieldDataCountTest extends FieldKernelTestBase {
     // Test dedicated table storage.
     $storage = $user->getFieldDefinition('field_int')->getFieldStorageDefinition();
     $this->assertTrue($this->storageUser->countFieldData($storage, TRUE));
+  }
+
+  /**
+   * Tests counting entities with base field values across revisions.
+   *
+   * Schema updates use this count to decide whether they may drop columns.
+   */
+  #[DataProvider('providerBaseFieldCountAcrossRevisions')]
+  public function testBaseFieldCountAcrossRevisions(string $entity_class, ?string $past_value, ?string $current_value, int $expected_count): void {
+    $entity = $entity_class::create(['name' => $past_value]);
+    $entity_type_id = $entity->getEntityTypeId();
+    $this->installEntitySchema($entity_type_id);
+    $entity->save();
+    $entity->set('name', $current_value);
+    $entity->setNewRevision();
+    $entity->save();
+
+    /** @var \Drupal\Core\Entity\Sql\SqlContentEntityStorage $storage */
+    $storage = $this->container->get('entity_type.manager')->getStorage($entity_type_id);
+    $name_storage_definition = $entity->getFieldDefinition('name')->getFieldStorageDefinition();
+    $this->assertSame($expected_count, $storage->countFieldData($name_storage_definition));
+  }
+
+  /**
+   * Data provider for testBaseFieldCountAcrossRevisions().
+   */
+  public static function providerBaseFieldCountAcrossRevisions(): \Iterator {
+    // Each revision's value of the name field is in the revision table.
+    // On a translatable entity type, it is in the revision data table, as for
+    // nodes and taxonomy terms.
+    $entity_types = [
+      'Revisionable, non-translatable entity type' => EntityTestRev::class,
+      'Revisionable, translatable entity type' => EntityTestMulRev::class,
+    ];
+    foreach ($entity_types as $label => $entity_class) {
+      yield "$label, value only in latest revision" => [$entity_class, NULL, 'new value', 1];
+      yield "$label, value only in a past revision" => [$entity_class, 'old value', NULL, 1];
+      yield "$label, value in every revision" => [$entity_class, 'old value', 'new value', 1];
+      yield "$label, no value in any revision" => [$entity_class, NULL, NULL, 0];
+    }
   }
 
 }

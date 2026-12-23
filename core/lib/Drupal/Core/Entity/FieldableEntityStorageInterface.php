@@ -13,6 +13,9 @@ interface FieldableEntityStorageInterface extends EntityStorageInterface {
   /**
    * Determines the number of entities with values for a given field.
    *
+   * An entity is counted if any of its revisions has a value for the field,
+   * even if the default revision does not.
+   *
    * @param \Drupal\Core\Field\FieldStorageDefinitionInterface $storage_definition
    *   The field for which to count data records.
    * @param bool $as_bool
