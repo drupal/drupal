@@ -6,6 +6,7 @@ use Drupal\Core\Config\Action\Attribute\ActionMethod;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
 use Drupal\Core\Entity\Attribute\ConfigEntityType;
 use Drupal\Core\Entity\EntityStorageInterface;
+use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManager;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\language\ConfigurableLanguageManager;
@@ -203,10 +204,14 @@ class ConfigurableLanguage extends ConfigEntityBase implements ConfigurableLangu
       ConfigurableLanguageManager::rebuildServices();
     }
 
-    // Remove language from language prefix and domain list.
+    // Remove language from language prefix and domain list, and reset the
+    // selected langcode if it matches the language being removed.
     $config = \Drupal::configFactory()->getEditable('language.negotiation');
     $config->clear('url.prefixes.' . $entity->id());
     $config->clear('url.domains.' . $entity->id());
+    if ($config->get('selected_langcode') === $entity->id()) {
+      $config->set('selected_langcode', LanguageInterface::LANGCODE_SITE_DEFAULT);
+    }
     $config->save();
   }
 
