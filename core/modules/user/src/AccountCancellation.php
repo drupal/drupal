@@ -116,6 +116,13 @@ class AccountCancellation {
    * @internal
    */
   public function cancelAccount(array $edit, UserInterface $account, string $method): void {
+    // Blocking an account deletes all of its sessions. If users are cancelling
+    // their own account, the current session is still needed to finish the
+    // batch and to display messages, so detach it from the account first.
+    if ($account->id() == $this->currentUser->id()) {
+      $this->detachSession();
+    }
+
     switch ($method) {
       case 'user_cancel_block':
       case 'user_cancel_block_unpublish':
@@ -148,12 +155,29 @@ class AccountCancellation {
         break;
     }
 
-    // After cancelling account, ensure that user is logged out. We can't
-    // destroy their session though, as we might have information in it, and we
-    // can't regenerate it because batch API uses the session ID, we will
-    // regenerate it in static::regenerateSession().
+    // After cancelling account, ensure that user is logged out. The session has
+    // been detached from the account in static::detachSession(). We can't
+    // destroy it, as we might have information in it, and we can't regenerate
+    // it because that would invalidate the batch token. It is regenerated in
+    // static::regenerateSession().
     if ($account->id() == $this->currentUser->id()) {
       $this->currentUser->setAccount(new AnonymousUserSession());
+    }
+  }
+
+  /**
+   * Turns the current session into an anonymous session, keeping its data.
+   *
+   * The session ID and the CSRF token seed must not change, because they are
+   * needed to access the batch that is being processed.
+   */
+  protected function detachSession(): void {
+    if ($this->session->isStarted()) {
+      $this->session->remove('uid');
+      // Write the session now, so that the stored session no longer belongs to
+      // the account when the sessions of the account are deleted.
+      $this->session->save();
+      $this->session->start();
     }
   }
 
