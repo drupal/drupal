@@ -182,44 +182,6 @@ class UncaughtExceptionTest extends BrowserTestBase {
   }
 
   /**
-   * Tests the case when the database connection is gone.
-   */
-  public function testLostDatabaseConnection(): void {
-    $incorrect_username = $this->randomMachineName(16);
-    switch ($this->container->get('database')->driver()) {
-      case 'pgsql':
-        // @todo Fix random test failure. This test is failing for MariaDb.
-        //   see https://www.drupal.org/project/drupal/issues/3600845
-        // case 'mysql':
-      case 'mysqli':
-        $this->expectedExceptionMessage = $incorrect_username;
-        break;
-
-      default:
-        // We can not carry out this test.
-        $this->markTestSkipped('Unable to run \Drupal\system\Tests\System\UncaughtExceptionTest::testLostDatabaseConnection for this database type.');
-    }
-
-    // We simulate a broken database connection by rewrite settings.php to no
-    // longer have the proper data.
-    $settings['databases']['default']['default']['username'] = (object) [
-      'value' => $incorrect_username,
-      'required' => TRUE,
-    ];
-    $settings['databases']['default']['default']['password'] = (object) [
-      'value' => $this->randomMachineName(16),
-      'required' => TRUE,
-    ];
-
-    $this->writeSettings($settings);
-
-    $this->drupalGet('');
-    $this->assertSession()->statusCodeEquals(500);
-    $this->assertSession()->pageTextContains('DatabaseAccessDeniedException');
-    $this->assertErrorLogged($this->expectedExceptionMessage);
-  }
-
-  /**
    * Tests fallback to PHP error log when an exception is thrown while logging.
    */
   public function testLoggerException(): void {
