@@ -162,7 +162,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   #[DataProvider('providerTestSetRouteOptionsWithEntityTypeNoUpcasting')]
@@ -194,7 +193,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   #[DataProvider('providerTestSetRouteOptionsWithEntityTypeUpcasting')]
@@ -227,7 +225,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   #[DataProvider('providerTestSetRouteOptionsWithUnionEntityType')]
@@ -261,7 +258,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   public function testSetRouteOptionsWithEntityFormUpcasting(): void {
@@ -283,7 +279,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   public function testSetRouteOptionsWithEntityUpcastingNoCreate(): void {
@@ -305,7 +300,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    */
   public function testSetRouteOptionsWithEntityFormNoUpcasting(): void {
@@ -326,7 +320,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -358,7 +351,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -380,7 +372,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -402,7 +393,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -427,7 +417,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -456,7 +445,6 @@ class EntityResolverManagerTest extends UnitTestCase {
    *
    * @see ::setRouteOptions
    * @see ::getControllerClass
-   * @see ::getEntityTypes
    * @see ::setParametersFromReflection
    * @see ::setParametersFromEntityInformation
    */
@@ -470,6 +458,33 @@ class EntityResolverManagerTest extends UnitTestCase {
     $this->entityResolverManager->setRouteOptions($route);
     $this->assertEquals($defaults, $route->getDefaults());
     $this->assertFalse($route->hasOption('parameters'));
+  }
+
+  /**
+   * Tests setRouteOptions() with an entity type added after a previous call.
+   *
+   * @see \Drupal\Core\Entity\EntityTypeManager::clearCachedDefinitions()
+   */
+  public function testSetRouteOptionsWithEntityTypeAddedLater(): void {
+    $definitions = ['entity_test' => $this->createStub(EntityTypeInterface::class)];
+    $this->entityTypeManager
+      ->method('getDefinitions')
+      ->willReturnCallback(function () use (&$definitions): array {
+        return $definitions;
+      });
+
+    $route = new Route('/example/{entity_test}', [
+      '_entity_form' => 'entity_test.edit',
+    ]);
+    $this->entityResolverManager->setRouteOptions($route);
+    $this->assertEquals(['entity_test' => ['type' => 'entity:entity_test']], $route->getOption('parameters'));
+
+    $definitions['entity_test_rev'] = $this->createStub(EntityTypeInterface::class);
+    $route = new Route('/example/{entity_test_rev}', [
+      '_entity_form' => 'entity_test_rev.edit',
+    ]);
+    $this->entityResolverManager->setRouteOptions($route);
+    $this->assertEquals(['entity_test_rev' => ['type' => 'entity:entity_test_rev']], $route->getOption('parameters'));
   }
 
   /**

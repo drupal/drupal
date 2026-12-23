@@ -16,13 +16,6 @@ use Symfony\Component\Routing\Route;
 class EntityResolverManager {
 
   /**
-   * The list of all entity types.
-   *
-   * @var \Drupal\Core\Entity\EntityTypeInterface[]
-   */
-  protected ?array $entityTypes;
-
-  /**
    * Constructs a new EntityRouteAlterSubscriber.
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
@@ -113,7 +106,7 @@ class EntityResolverManager {
    *   Returns TRUE if the upcasting parameters could be set, FALSE otherwise.
    */
   protected function setParametersFromReflection($controller, Route $route) {
-    $entity_types = $this->getEntityTypes();
+    $entity_types = $this->entityTypeManager->getDefinitions();
     $parameter_definitions = $route->getOption('parameters') ?: [];
 
     $result = FALSE;
@@ -170,7 +163,7 @@ class EntityResolverManager {
     // Do not add parameter information if the route does not declare a
     // parameter in the first place. This is the case for add forms, for
     // example.
-    if (isset($entity_type) && isset($this->getEntityTypes()[$entity_type]) && str_contains($route->getPath(), '{' . $entity_type . '}')) {
+    if (isset($entity_type) && isset($this->entityTypeManager->getDefinitions()[$entity_type]) && str_contains($route->getPath(), '{' . $entity_type . '}')) {
       $parameter_definitions = $route->getOption('parameters') ?: [];
 
       // First try to figure out whether there is already a parameter upcasting
@@ -213,19 +206,6 @@ class EntityResolverManager {
 
     // Try to use _entity_* information on the route.
     $this->setParametersFromEntityInformation($route);
-  }
-
-  /**
-   * Gets the list of all entity types.
-   *
-   * @return \Drupal\Core\Entity\EntityTypeInterface[]
-   *   An array of the entity types.
-   */
-  protected function getEntityTypes() {
-    if (!isset($this->entityTypes)) {
-      $this->entityTypes = $this->entityTypeManager->getDefinitions();
-    }
-    return $this->entityTypes;
   }
 
 }
