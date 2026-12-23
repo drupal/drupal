@@ -706,4 +706,25 @@ class MediaSourceTest extends MediaKernelTestBase {
     $this->assertArrayHasKey($field_name, $fields);
   }
 
+  /**
+   * Tests the fallback name when media source metadata is unavailable.
+   */
+  public function testDefaultNameWhenMetadataIsUnavailable(): void {
+    \Drupal::state()->set('media_source_test_definition', [
+      'default_name_metadata_attribute' => 'non_existing_attribute',
+    ]);
+
+    \Drupal::state()->set('media_source_test_attributes', []);
+
+    $media = Media::create([
+      'bundle' => $this->testMediaType->id(),
+      'mid' => 123,
+    ]);
+
+    $this->assertSame(
+      '123 (unable to get name from media source, check the logs)',
+      (string) $media->getName(),
+    );
+  }
+
 }
