@@ -18,6 +18,11 @@ class SessionHandler extends AbstractSessionHandler implements \SessionHandlerIn
   use DependencySerializationTrait;
 
   /**
+   * The ID of the session that existed when it was read, or NULL if none did.
+   */
+  protected ?string $existingSessionId = NULL;
+
+  /**
    * Constructs a new SessionHandler instance.
    *
    * @param \Symfony\Component\HttpFoundation\RequestStack $requestStack
@@ -46,6 +51,7 @@ class SessionHandler extends AbstractSessionHandler implements \SessionHandlerIn
    */
   public function doRead(#[\SensitiveParameter] string $sessionId): string {
     $data = '';
+    $this->existingSessionId = NULL;
     if (!empty($sessionId)) {
       try {
         // Read the session data from the database.
@@ -55,6 +61,10 @@ class SessionHandler extends AbstractSessionHandler implements \SessionHandlerIn
       }
       // Swallow the error if the table hasn't been created yet.
       catch (\Exception) {
+      }
+
+      if ($data !== '') {
+        $this->existingSessionId = $sessionId;
       }
     }
     return $data;
@@ -66,17 +76,27 @@ class SessionHandler extends AbstractSessionHandler implements \SessionHandlerIn
   public function doWrite(#[\SensitiveParameter] string $sessionId, string $data): bool {
     $try_again = FALSE;
     $request = $this->requestStack->getCurrentRequest();
-    $doWrite = fn() =>
-      $this->connection->upsert('sessions')
+    $sid = Crypt::hashBase64($sessionId);
+    $fields = [
+      'uid' => $request->getSession()->get('uid', 0),
+      'hostname' => $request->getClientIP(),
+      'session' => $data,
+      'timestamp' => $this->time->getRequestTime(),
+    ];
+
+    // A session destroyed after it was read, for example by a concurrent
+    // logout, must not be recreated. Use an update rather than an upsert, so
+    // that nothing is written if the session no longer exists.
+    $doWrite = $sessionId === $this->existingSessionId
+      ? fn() => $this->connection->update('sessions')
+        ->condition('sid', $sid)
+        ->fields($fields)
+        ->execute()
+      : fn() => $this->connection->upsert('sessions')
         ->key('sid')
-        ->fields([
-          'sid' => Crypt::hashBase64($sessionId),
-          'uid' => $request->getSession()->get('uid', 0),
-          'hostname' => $request->getClientIP(),
-          'session' => $data,
-          'timestamp' => $this->time->getRequestTime(),
-        ])
+        ->fields(['sid' => $sid] + $fields)
         ->execute();
+
     try {
       $doWrite();
     }
@@ -114,6 +134,9 @@ class SessionHandler extends AbstractSessionHandler implements \SessionHandlerIn
    * {@inheritdoc}
    */
   protected function doDestroy(#[\SensitiveParameter] string $sessionId): bool {
+    if ($sessionId === $this->existingSessionId) {
+      $this->existingSessionId = NULL;
+    }
     try {
       // Delete session data.
       $this->connection->delete('sessions')
