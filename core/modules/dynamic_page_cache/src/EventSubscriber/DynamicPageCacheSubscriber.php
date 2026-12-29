@@ -109,6 +109,8 @@ class DynamicPageCacheSubscriber implements EventSubscriberInterface {
     if ($cached) {
       $response = $cached->data;
       $response->headers->set(self::HEADER, 'HIT');
+      // Send the time of this request, not the time the response was cached.
+      $response->setDate(\DateTimeImmutable::createFromTimestamp($request->server->get('REQUEST_TIME')));
       $event->setResponse($response);
     }
   }

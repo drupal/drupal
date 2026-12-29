@@ -106,6 +106,8 @@ class PageCache implements HttpKernelInterface {
   protected function lookup(Request $request, $type = self::MAIN_REQUEST, $catch = TRUE) {
     if ($response = $this->get($request)) {
       $response->headers->set(static::HEADER, 'HIT');
+      // Send the time of this request, not the time the response was cached.
+      $response->setDate(\DateTimeImmutable::createFromTimestamp($request->server->get('REQUEST_TIME')));
     }
     else {
       $response = $this->fetch($request, $type, $catch);
