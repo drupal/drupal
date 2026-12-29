@@ -2,7 +2,9 @@
 
 namespace Drupal\Core\Plugin\Context;
 
+use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Contracts\Service\ServiceCollectionInterface;
 
 /**
  * Provides a context repository which uses context provider services.
@@ -19,15 +21,21 @@ class LazyContextRepository implements ContextRepositoryInterface {
   /**
    * Constructs a LazyContextRepository object.
    *
-   * @param \Symfony\Component\DependencyInjection\ContainerInterface $container
-   *   The current service container.
-   * @param string[] $contextProviderServiceIDs
-   *   The set of the available context provider service IDs.
+   * @param \Symfony\Contracts\Service\ServiceCollectionInterface|\Symfony\Component\DependencyInjection\ContainerInterface $contextProviders
+   *   A service locator containing the services tagged 'context_provider',
+   *   keyed by service ID. Passing the service container is deprecated.
+   * @param string[]|null $contextProviderServiceIDs
+   *   (deprecated) The context provider service IDs. Only used when the
+   *   service container is passed as $contextProviders.
    */
   public function __construct(
-    protected ContainerInterface $container,
-    protected array $contextProviderServiceIDs,
+    #[AutowireLocator('context_provider')]
+    protected ServiceCollectionInterface|ContainerInterface $contextProviders,
+    protected ?array $contextProviderServiceIDs = NULL,
   ) {
+    if ($contextProviders instanceof ContainerInterface) {
+      @trigger_error('Passing the service container and a list of service IDs to ' . __METHOD__ . '() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. Pass a service locator of context providers instead. See https://www.drupal.org/node/3642971', E_USER_DEPRECATED);
+    }
   }
 
   /**
@@ -54,7 +62,7 @@ class LazyContextRepository implements ContextRepositoryInterface {
     // Iterate over all missing context providers (services), gather the
     // runtime contexts and assign them as requested.
     foreach ($context_ids_by_service as $service_id => $unqualified_context_ids) {
-      $contexts_by_service = $this->container->get($service_id)->getRuntimeContexts($unqualified_context_ids);
+      $contexts_by_service = $this->contextProviders->get($service_id)->getRuntimeContexts($unqualified_context_ids);
 
       $wanted_contexts = array_intersect_key($contexts_by_service, array_flip($unqualified_context_ids));
       foreach ($wanted_contexts as $unqualified_context_id => $context) {
@@ -71,8 +79,16 @@ class LazyContextRepository implements ContextRepositoryInterface {
    */
   public function getAvailableContexts() {
     $contexts = [];
-    foreach ($this->contextProviderServiceIDs as $service_id) {
-      $contexts_by_service = $this->container->get($service_id)->getAvailableContexts();
+    $context_providers = $this->contextProviders;
+    // The deprecated container cannot be iterated, so use the service IDs.
+    if ($context_providers instanceof ContainerInterface) {
+      $context_providers = [];
+      foreach ($this->contextProviderServiceIDs ?? [] as $service_id) {
+        $context_providers[$service_id] = $this->contextProviders->get($service_id);
+      }
+    }
+    foreach ($context_providers as $service_id => $context_provider) {
+      $contexts_by_service = $context_provider->getAvailableContexts();
       foreach ($contexts_by_service as $unqualified_context_id => $context) {
         $context_id = '@' . $service_id . ':' . $unqualified_context_id;
         $contexts[$context_id] = $context;
