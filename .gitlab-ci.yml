@@ -342,7 +342,7 @@ default:
   <<: [ *with-composer, *test-setup ]
   retry: 1
   variables:
-    KUBERNETES_CPU_REQUEST: "9"
+    KUBERNETES_CPU_REQUEST: "3"
   services:
     - <<: *with-database
     - <<: *with-selenium-chrome
@@ -392,8 +392,8 @@ default:
   retry: 1
   variables:
     TESTSUITE: build
-    KUBERNETES_CPU_REQUEST: "8"
-    CONCURRENCY: "6"
+    KUBERNETES_CPU_REQUEST: "4"
+    CONCURRENCY: "4"
     # No parallel for this job, setup manually the env variables that need to
     # be passed to run-tests.sh command line options.
     CI_NODE_INDEX: 1
