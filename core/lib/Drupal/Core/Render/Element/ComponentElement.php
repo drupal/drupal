@@ -6,7 +6,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Component\Exception\InvalidComponentDataException;
 use Drupal\Core\Render\Attribute\FormElement;
 use Drupal\Core\Render\Element;
-use Drupal\Core\Security\DoTrustedCallbackTrait;
+use Drupal\Core\Security\StaticTrustedCallbackHelper;
 use Drupal\Core\Template\Attribute;
 
 /**
@@ -45,8 +45,6 @@ use Drupal\Core\Template\Attribute;
 #[FormElement('component')]
 class ComponentElement extends RenderElementBase implements FormElementInterface {
 
-  use DoTrustedCallbackTrait;
-
   /**
    * Expands a component into an inline template with an attachment.
    *
@@ -58,8 +56,8 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
    *
    * @throws \Drupal\Core\Render\Component\Exception\InvalidComponentDataException
    */
-  public function preRenderComponent(array $element): array {
-    $this->mergeElementAttributesToPropAttributes($element);
+  public static function preRenderComponent(array $element): array {
+    static::mergeElementAttributesToPropAttributes($element);
 
     $props = $element['#props'];
     if (isset($element["#variant"]) && !isset($props['variant'])) {
@@ -71,7 +69,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
     // tokens in the props.
     $props = array_reduce(
       $props_alter_callbacks,
-      fn(array $carry, callable $callback) => $this->doTrustedCallback(
+      fn(array $carry, callable $callback) => StaticTrustedCallbackHelper::callback(
         $callback,
         [$carry],
         '%s is not trusted',
@@ -93,7 +91,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
       $props['form_state']['value']['required'] = $element['#required'] ?? FALSE;
     }
 
-    $inline_template = $this->generateComponentTemplate(
+    $inline_template = static::generateComponentTemplate(
       $element['#component'],
       $element['#slots'],
       $element['#slotsAlter'],
@@ -126,7 +124,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
    * @throws \Drupal\Core\Render\Component\Exception\InvalidComponentDataException
    *   When slots are not render arrays.
    */
-  private function generateComponentTemplate(
+  protected static function generateComponentTemplate(
     string $id,
     array $slots,
     array $slots_alter_callbacks,
@@ -151,7 +149,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
       }
       $context[$slot_name] = array_reduce(
         $slots_alter_callbacks,
-        fn(array $carry, callable $callback) => $this->doTrustedCallback(
+        fn(array $carry, callable $callback) => StaticTrustedCallbackHelper::callback(
           $callback,
           [$carry, $context],
           '%s is not trusted',
@@ -176,7 +174,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
    * @param array $element
    *   The render element.
    */
-  private function mergeElementAttributesToPropAttributes(array &$element): void {
+  protected static function mergeElementAttributesToPropAttributes(array &$element): void {
     // Prepare #props attributes to be both mergeable and renderable.
     $prop_attributes = $element['#props']['attributes'] ?? [];
     $prop_attributes = is_array($prop_attributes) ? new Attribute($prop_attributes) : $prop_attributes;
@@ -212,7 +210,7 @@ class ComponentElement extends RenderElementBase implements FormElementInterface
   public function getInfo(): array {
     return [
       '#pre_render' => [
-        [$this, 'preRenderComponent'],
+        [static::class, 'preRenderComponent'],
       ],
       '#component' => '',
       '#variant' => '',

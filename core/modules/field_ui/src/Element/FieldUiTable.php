@@ -21,7 +21,7 @@ class FieldUiTable extends Table {
     $info['#regions'] = ['' => []];
     $info['#theme'] = 'field_ui_table';
     // Prepend FieldUiTable's prerender callbacks.
-    array_unshift($info['#pre_render'], [$this, 'tablePreRender'], [$this, 'preRenderRegionRows']);
+    array_unshift($info['#pre_render'], [static::class, 'tablePreRender'], [static::class, 'preRenderRegionRows']);
     return $info;
   }
 
