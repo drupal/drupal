@@ -455,6 +455,12 @@ class XssTest extends TestCase {
         ['iframe'],
       ],
       [
+        '<a href="foo" ping="/entity/42/delete">Click me!</a>',
+        'ping',
+        'HTML filter attributes removal -- ping attribute.',
+        ['a'],
+      ],
+      [
         '<a href="foo" data-hx-on-click="alert(document.domain)">Click me!</a>',
         'alert',
         'HTML filter attributes removal -- data-hx-* attributes.',
