@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\link\Kernel;
 
+use Drupal\Core\DependencyInjection\ContainerBuilder;
+use Drupal\Core\Logger\RfcLogLevel;
 use Drupal\entity_test\Entity\EntityTest;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
@@ -14,6 +16,7 @@ use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\TestTools\Attribute\ShareEnvironment;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\ErrorHandler\BufferingLogger;
 
 /**
  * Tests link field widgets.
@@ -40,6 +43,16 @@ class LinkFieldWidgetTest extends FieldKernelTestBase {
    * Admin-defined help text used when configuring instances of Link fields.
    */
   protected string $fieldDescription = 'This is the link field description';
+
+  /**
+   * {@inheritdoc}
+   */
+  public function register(ContainerBuilder $container): void {
+    parent::register($container);
+    $container
+      ->register(BufferingLogger::class)
+      ->addTag('logger');
+  }
 
   /**
    * {@inheritdoc}
@@ -93,6 +106,16 @@ class LinkFieldWidgetTest extends FieldKernelTestBase {
     $this->drupalGet("/entity_test/manage/{$invalidLinkUrlEntity->id()}/edit");
     $this->assertSession()->statusCodeEquals(200);
     $this->assertSession()->fieldValueEquals("{$field_name}[0][uri]", $invalidUri);
+
+    $logs = array_filter(
+      \Drupal::service(BufferingLogger::class)->cleanLogs(),
+      fn($log) => $log[1] === 'The link field item contains an invalid URL: @uri'
+    );
+    $this->assertNotEmpty($logs);
+    $log_message = reset($logs);
+    $this->assertSame(RfcLogLevel::WARNING, $log_message[0]);
+    $this->assertSame($invalidUri, $log_message[2]['@uri']);
+    $this->assertSame('link', $log_message[2]['channel']);
   }
 
   /**

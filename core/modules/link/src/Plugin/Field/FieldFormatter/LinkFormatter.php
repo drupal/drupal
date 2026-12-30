@@ -13,6 +13,8 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\link\AttributeXss;
 use Drupal\link\LinkItemInterface;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the 'link' formatter.
@@ -27,25 +29,22 @@ use Drupal\link\LinkItemInterface;
 class LinkFormatter extends FormatterBase {
 
   /**
-   * Constructs a new LinkFormatter.
-   *
-   * @param string $plugin_id
-   *   The plugin ID for the formatter.
-   * @param mixed $plugin_definition
-   *   The plugin implementation definition.
-   * @param \Drupal\Core\Field\FieldDefinitionInterface $field_definition
-   *   The definition of the field to which the formatter is associated.
-   * @param array $settings
-   *   The formatter settings.
-   * @param string $label
-   *   The formatter label display setting.
-   * @param string $view_mode
-   *   The view mode.
-   * @param array $third_party_settings
-   *   Third party settings.
-   * @param \Drupal\Core\Path\PathValidatorInterface $pathValidator
-   *   The path validator service.
+   * {@inheritdoc}
    */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+    return new static(
+      $plugin_id,
+      $plugin_definition,
+      $configuration['field_definition'],
+      $configuration['settings'],
+      $configuration['label'],
+      $configuration['view_mode'],
+      $configuration['third_party_settings'],
+      $container->get('path.validator'),
+      $container->get('logger.channel.link')
+    );
+  }
+
   public function __construct(
     $plugin_id,
     $plugin_definition,
@@ -55,8 +54,13 @@ class LinkFormatter extends FormatterBase {
     $view_mode,
     array $third_party_settings,
     protected PathValidatorInterface $pathValidator,
+    protected ?LoggerInterface $logger = NULL,
   ) {
     parent::__construct($plugin_id, $plugin_definition, $field_definition, $settings, $label, $view_mode, $third_party_settings);
+    if ($this->logger === NULL) {
+      @trigger_error('Calling ' . __METHOD__ . '() without the $logger argument is deprecated in drupal:12.1.0 and will be required in drupal:13.0.0. See https://www.drupal.org/node/3642933', E_USER_DEPRECATED);
+      $this->logger = \Drupal::logger('link');
+    }
   }
 
   /**
@@ -230,7 +234,7 @@ class LinkFormatter extends FormatterBase {
       $url = $item->getUrl();
     }
     catch (\InvalidArgumentException) {
-      // @todo Add logging here in https://www.drupal.org/project/drupal/issues/3348020
+      $this->logger->warning('The link field item contains an invalid URL: @uri', ['@uri' => $item->get('uri')->getValue()]);
       $url = Url::fromRoute('<none>');
     }
 

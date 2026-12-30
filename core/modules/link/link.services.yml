@@ -2,6 +2,9 @@ parameters:
   link.skip_procedural_hook_scan: true
 
 services:
+  logger.channel.link:
+    parent: logger.channel_base
+    arguments: ['link']
   _defaults:
     autoconfigure: true
     autowire: true

@@ -10,12 +10,14 @@ use Drupal\Core\Field\FieldItemList;
 use Drupal\Core\Field\FieldTypePluginManagerInterface;
 use Drupal\Core\Path\PathValidatorInterface;
 use Drupal\Core\Routing\UrlGenerator;
+use Drupal\Core\TypedData\TypedDataInterface;
 use Drupal\Core\Url;
 use Drupal\link\LinkItemInterface;
 use Drupal\link\Plugin\Field\FieldFormatter\LinkFormatter;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use Psr\Log\LoggerInterface;
 
 /**
  * Tests the Field Formatter for the link field type.
@@ -30,6 +32,9 @@ class LinkFormatterTest extends UnitTestCase {
    */
   public function testFormatterLinkItemUrlMalformed(): void {
     $linkItem = $this->createMock(LinkItemInterface::class);
+    $uriProperty = $this->createStub(TypedDataInterface::class);
+    $uriProperty->method('getValue')->willReturn('https://example.com/invalid');
+    $linkItem->method('get')->with('uri')->willReturn($uriProperty);
     $linkItem->expects($this->once())
       ->method('getUrl')
       ->willThrowException(new \InvalidArgumentException());
@@ -51,8 +56,13 @@ class LinkFormatterTest extends UnitTestCase {
     \Drupal::setContainer($container);
     $fieldList->setValue([$linkItem]);
 
+    $logger = $this->createMock(LoggerInterface::class);
+    $logger->expects($this->once())
+      ->method('warning')
+      ->with('The link field item contains an invalid URL: @uri', ['@uri' => 'https://example.com/invalid']);
+
     $pathValidator = $this->createStub(PathValidatorInterface::class);
-    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator);
+    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator, $logger);
     $elements = $linkFormatter->viewElements($fieldList, 'es');
     $this->assertEquals('link', $elements[0]['#type']);
   }
@@ -78,7 +88,8 @@ class LinkFormatterTest extends UnitTestCase {
     $fieldList->setValue([$linkItem]);
 
     $pathValidator = $this->createStub(PathValidatorInterface::class);
-    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator);
+    $logger = $this->createStub(LoggerInterface::class);
+    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator, $logger);
     $this->expectException(\Exception::class);
     $this->expectExceptionMessageIs('Unexpected!!!');
     $linkFormatter->viewElements($fieldList, 'fr');
@@ -113,7 +124,8 @@ class LinkFormatterTest extends UnitTestCase {
     $fieldList->setValue([$linkItem]);
 
     $pathValidator = $this->createStub(PathValidatorInterface::class);
-    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator);
+    $logger = $this->createStub(LoggerInterface::class);
+    $linkFormatter = new LinkFormatter('', [], $fieldDefinition, [], '', '', [], $pathValidator, $logger);
     $elements = $linkFormatter->viewElements($fieldList, 'zh');
     $this->assertEquals([
       [
