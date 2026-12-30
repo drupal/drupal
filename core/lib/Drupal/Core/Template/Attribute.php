@@ -400,12 +400,7 @@ class Attribute implements \ArrayAccess, \IteratorAggregate, MarkupInterface {
    * @return $this
    */
   public function merge(Attribute $collection) {
-    $selfArray = $this->toArray();
-    $otherArray = $collection->toArray();
-
-    // Ensure arrays are preserved.
-    AttributeHelper::matchCollectionsTypes($selfArray, $otherArray);
-    $merged_attributes = NestedArray::mergeDeep($selfArray, $otherArray);
+    $merged_attributes = NestedArray::mergeDeep($this->toArray(), $collection->toArray());
     foreach ($merged_attributes as $name => $value) {
       $this->storage[$name] = $this->createAttributeValue($name, $value);
     }
