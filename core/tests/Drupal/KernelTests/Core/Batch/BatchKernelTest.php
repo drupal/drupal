@@ -7,6 +7,7 @@ namespace Drupal\KernelTests\Core\Batch;
 use Drupal\KernelTests\KernelTestBase;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Tests batch functionality.
@@ -14,6 +15,13 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('Batch')]
 #[RunTestsInSeparateProcesses]
 class BatchKernelTest extends KernelTestBase {
+
+  /**
+   * Values recorded by the batch operation callback.
+   *
+   * @var string[]
+   */
+  protected static array $processed = [];
 
   /**
    * {@inheritdoc}
@@ -39,6 +47,42 @@ class BatchKernelTest extends KernelTestBase {
     // Set the value to FALSE.
     $this->assertEquals(FALSE, _batch_needs_update(FALSE));
     $this->assertEquals(FALSE, _batch_needs_update());
+  }
+
+  /**
+   * Tests batch_process() when the current request has no matched route.
+   *
+   * This is the situation for console commands, which never route a request.
+   */
+  public function testProcessWithoutRoute(): void {
+    // KernelTestBase sets the '<none>' route on its request. Replace it with a
+    // request that has not been routed.
+    $request_stack = $this->container->get('request_stack');
+    $session = $request_stack->pop()->getSession();
+    $request = Request::create('/');
+    $request->setSession($session);
+    $request_stack->push($request);
+    $this->assertNull(\Drupal::routeMatch()->getRouteObject());
+
+    batch_set([
+      'operations' => [[[static::class, 'batchOperation'], ['foo']]],
+    ]);
+    $batch =& batch_get();
+    $batch['progressive'] = FALSE;
+    batch_process();
+
+    $this->assertSame(['foo'], static::$processed);
+    $this->assertNull(batch_get());
+  }
+
+  /**
+   * Batch operation callback that records its argument.
+   *
+   * @param string $value
+   *   The value to record.
+   */
+  public static function batchOperation(string $value): void {
+    static::$processed[] = $value;
   }
 
 }
