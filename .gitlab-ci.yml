@@ -743,10 +743,10 @@ default:
     # Revert back to the tip of the branch this MR started from.
     - git checkout -f $CI_MERGE_REQUEST_DIFF_BASE_SHA
     # Composer-install Drush & the Config Inspector module.
-    - composer require drush/drush drupal/config_inspector || exit 100
+    - composer require "drush/drush:<15" drupal/config_inspector || exit 100
     # Install Drupal's Standard install profile + all core modules (except obsolete ones) + the config inspector module.
     - vendor/bin/dr install standard
-    - ls core/modules | grep -v sdc | xargs vendor/bin/drush pm:install --yes
+    - "grep -L 'lifecycle: obsolete' core/modules/*/*.info.yml | xargs -n1 basename -s .info.yml | xargs vendor/bin/drush pm:install --yes"
     - vendor/bin/drush pm:install config_inspector --yes --quiet || exit 101
     # Compute statistics for coverage of validatable config for HEAD.
     - vendor/bin/drush config:inspect --statistics > HEAD.json
