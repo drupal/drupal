@@ -753,12 +753,18 @@ function batch_process($redirect = NULL, ?Url $url = NULL, $redirect_callback = 
   $batch =& batch_get();
 
   if (isset($batch)) {
+    // The request has no matched route when the batch is started outside of
+    // the routing system, for example from a console command. Use the '<none>'
+    // route in that case, so that 'source_url' is always a Url object.
+    $route_match = \Drupal::routeMatch();
+    $source_url = $route_match->getRouteObject() ? Url::fromRouteMatch($route_match) : Url::fromRoute('<none>');
+
     // Add process information.
     $process_info = [
       'current_set' => 0,
       'progressive' => TRUE,
       'url' => $url ?? Url::fromRoute('system.batch_page.html'),
-      'source_url' => Url::fromRouteMatch(\Drupal::routeMatch())->mergeOptions(['query' => \Drupal::request()->query->all()]),
+      'source_url' => $source_url->mergeOptions(['query' => \Drupal::request()->query->all()]),
       'batch_redirect' => $redirect,
       'theme' => \Drupal::theme()->getActiveTheme()->getName(),
       'redirect_callback' => $redirect_callback,
