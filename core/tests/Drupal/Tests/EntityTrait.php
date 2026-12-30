@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests;
 
+use Drupal\Core\Config\Entity\ConfigEntityInterface;
 use Drupal\Core\Entity\EntityInterface;
 
 /**
@@ -28,6 +29,9 @@ trait EntityTrait {
    *   The reloaded entity.
    */
   protected function reloadEntity(EntityInterface $entity): EntityInterface {
+    if ($entity instanceof ConfigEntityInterface) {
+      \Drupal::configFactory()->reset($entity->getConfigDependencyName());
+    }
     $controller = $this->entityTypeManager->getStorage($entity->getEntityTypeId());
     $controller->resetCache([$entity->id()]);
     return $controller->load($entity->id());
