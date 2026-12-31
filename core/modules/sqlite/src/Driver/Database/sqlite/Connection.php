@@ -215,8 +215,14 @@ class Connection extends DatabaseConnection implements SupportsTemporaryTablesIn
    *   An array of attached database names.
    *
    * @see \Drupal\sqlite\Driver\Database\sqlite\Connection::__construct()
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   public function getAttachedDatabases() {
+    @trigger_error(__METHOD__ . "() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3640258", E_USER_DEPRECATED);
     return $this->attachedDatabases;
   }
 

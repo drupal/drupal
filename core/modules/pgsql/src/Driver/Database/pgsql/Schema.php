@@ -536,51 +536,25 @@ EOD;
   /**
    * {@inheritdoc}
    */
-  public function tableExists($table, $add_prefix = TRUE) {
-    $prefixInfo = $this->getPrefixInfo($table, $add_prefix);
-
-    return (bool) $this->connection->query("SELECT 1 FROM pg_tables WHERE schemaname = :schema AND tablename = :table", [
-      ':schema' => $prefixInfo['schema'],
-      ':table' => $prefixInfo['table'],
-    ])->fetchField();
-  }
-
-  /**
-   * {@inheritdoc}
-   */
   public function findTables($table_expression) {
-    $prefix = $this->connection->getPrefix();
-    $prefix_length = strlen($prefix);
-    $tables = [];
-
-    // Load all the tables up front in order to take into account per-table
-    // prefixes. The actual matching is done at the bottom of the method.
-    $results = $this->connection->query("SELECT tablename FROM pg_tables WHERE schemaname = :schema", [':schema' => $this->defaultSchema]);
-    foreach ($results as $table) {
-      if ($prefix && substr($table->tablename, 0, $prefix_length) !== $prefix) {
-        // This table name does not start the default prefix, which means that
-        // it is not managed by Drupal so it should be excluded from the result.
-        continue;
-      }
-
-      // Remove the prefix from the returned tables.
-      $unprefixed_table_name = substr($table->tablename, $prefix_length);
-
-      // The pattern can match a table which is the same as the prefix. That
-      // will become an empty string when we remove the prefix, which will
-      // probably surprise the caller, besides not being a prefixed table. So
-      // remove it.
-      if (!empty($unprefixed_table_name)) {
-        $tables[$unprefixed_table_name] = $unprefixed_table_name;
-      }
+    // This overrides the base implementation as it is required to add ::text
+    // after the expression for the LIKE match.
+    if ($table_expression === '%') {
+      $table_expression = '_%';
     }
-
-    // Convert the table expression from its SQL LIKE syntax to a regular
-    // expression and escape the delimiter that will be used for matching.
-    $table_expression = str_replace(['%', '_'], ['.*?', '.'], preg_quote($table_expression, '/'));
-    $tables = preg_grep('/^' . $table_expression . '$/i', $tables);
-
-    return $tables;
+    $prefix = $this->connection->getPrefix();
+    $escapedPrefix = str_replace(['%', '_'], ['\\%', '\\_'], $prefix);
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->fields('t', ['table_name'])
+      ->condition('table_catalog', $this->connection->getConnectionOptions()['database'])
+      ->condition('table_schema', $this->defaultSchema)
+      ->condition('table_type', 'BASE TABLE');
+    $select->where(
+      'LOWER([table_name])::text LIKE :table_name_lower ESCAPE \'\\\'',
+      [':table_name_lower' => strtolower($escapedPrefix . $table_expression)],
+    );
+    $select->addExpression('SUBSTRING([table_name],' . (strlen($prefix) + 1) . ')', 'unprefixed_table_name');
+    return $select->execute()->fetchAllKeyed(1, 1);
   }
 
   /**

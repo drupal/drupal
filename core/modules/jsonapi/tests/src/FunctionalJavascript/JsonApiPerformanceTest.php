@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\jsonapi\FunctionalJavascript;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Url;
 use Drupal\FunctionalJavascriptTests\PerformanceTestBase;
 use PHPUnit\Framework\Attributes\Group;
@@ -38,6 +39,10 @@ class JsonApiPerformanceTest extends PerformanceTestBase {
    * Tests performance of the navigation toolbar.
    */
   public function testGetIndividual(): void {
+
+    foreach (Cache::getBins() as $bin) {
+      $bin->deleteAll();
+    }
 
     $this->drupalCreateContentType(['type' => 'article']);
     \Drupal::service('router.builder')->rebuildIfNeeded();

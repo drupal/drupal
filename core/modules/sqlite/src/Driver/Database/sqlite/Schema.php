@@ -33,13 +33,16 @@ class Schema extends DatabaseSchema {
    * {@inheritdoc}
    */
   public function tableExists($table, $add_prefix = TRUE) {
+    // When a prefix is defined, SQLite stores the tables in a separate
+    // attached database, named after the prefix, that coincides with the
+    // database 'schema'. If no prefix is defined, the schema of the tables is
+    // 'main'.
     $info = $this->getPrefixInfo($table, $add_prefix);
-
-    // Don't use {} around sqlite_master table.
-    return (bool) $this->connection->query('SELECT 1 FROM [' . $info['schema'] . '].sqlite_master WHERE type = :type AND name = :name', [
-      ':type' => 'table',
-      ':name' => $info['table'],
-    ])->fetchField();
+    $select = $this->connection->select("{$info['schema']}.sqlite_master", 'i')
+      ->condition('type', 'table')
+      ->condition('name', $info['table']);
+    $select->addExpression('1');
+    return (bool) $select->execute()->fetchField();
   }
 
   /**
@@ -1065,27 +1068,17 @@ class Schema extends DatabaseSchema {
    * {@inheritdoc}
    */
   public function findTables($table_expression) {
-    $tables = [];
-
-    // The SQLite implementation doesn't need to use the same filtering strategy
-    // as the parent one because individually prefixed tables live in their own
-    // schema (database), which means that neither the main database nor any
-    // attached one will contain a prefixed table name, so we just need to loop
-    // over all known schemas and filter by the user-supplied table expression.
-    $attached_dbs = $this->connection->getAttachedDatabases();
-    foreach ($attached_dbs as $schema) {
-      // Can't use query placeholders for the schema because the query would
-      // have to be :prefixsqlite_master, which does not work. We also need to
-      // ignore the internal SQLite tables.
-      $result = $this->connection->query("SELECT name FROM [" . $schema . "].sqlite_master WHERE type = :type AND name LIKE :table_name AND name NOT LIKE :pattern", [
-        ':type' => 'table',
-        ':table_name' => $table_expression,
-        ':pattern' => 'sqlite_%',
-      ]);
-      $tables += $result->fetchAllKeyed(0, 0);
-    }
-
-    return $tables;
+    // When a prefix is defined, SQLite stores the tables in a separate
+    // attached database, named after the prefix, that coincides with the
+    // database 'schema'. If no prefix is defined, the schema of the tables is
+    // 'main'.
+    $prefix = $this->connection->getPrefix();
+    $select = $this->connection->select("{$prefix}sqlite_master", 'i')
+      ->fields('i', ['name'])
+      ->condition('type', 'table')
+      ->condition('name', $table_expression, 'LIKE')
+      ->condition('name', 'sqlite\\_%', 'NOT LIKE');
+    return $select->execute()->fetchAllKeyed(0, 0);
   }
 
 }

@@ -4,7 +4,6 @@ namespace Drupal\Core\Database;
 
 use Drupal\Core\Database\Exception\SchemaTableAlreadyExistsException;
 use Drupal\Core\Database\Exception\SchemaTableDoesNotExistException;
-use Drupal\Core\Database\Query\PlaceholderInterface;
 use Drupal\Core\Database\SchemaDefinition\Schema as SchemaDefinition;
 use Drupal\Core\Database\SchemaDefinition\SchemaDefinitionType;
 use Drupal\Core\Database\SchemaDefinition\Table as TableDefinition;
@@ -28,12 +27,17 @@ use Drupal\Core\Database\SchemaDefinition\Table as TableDefinition;
  * @phpstan-type TableColumns array<string, TableColumnDefinition>
  * @phpstan-type KeyColumns array<string|array{0: string, 1: int}>
  */
-abstract class Schema implements PlaceholderInterface {
+abstract class Schema {
 
   /**
    * The placeholder counter.
    *
    * @var int
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   protected $placeholder = 0;
 
@@ -54,6 +58,11 @@ abstract class Schema implements PlaceholderInterface {
    * A unique identifier for this query object.
    *
    * @var string
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   protected $uniqueIdentifier;
 
@@ -66,27 +75,35 @@ abstract class Schema implements PlaceholderInterface {
   public function __construct(
     protected $connection,
   ) {
-    $this->uniqueIdentifier = bin2hex(random_bytes(12));
   }
 
   /**
-   * Implements the magic __clone function.
-   */
-  public function __clone() {
-    $this->uniqueIdentifier = bin2hex(random_bytes(12));
-  }
-
-  /**
-   * {@inheritdoc}
+   * Deprecated.
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   public function uniqueIdentifier() {
+    @trigger_error(__METHOD__ . "() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3640258", E_USER_DEPRECATED);
+    if (!isset($this->uniqueIdentifier)) {
+      $this->uniqueIdentifier = bin2hex(random_bytes(12));
+    }
     return $this->uniqueIdentifier;
   }
 
   /**
-   * {@inheritdoc}
+   * Deprecated.
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
+  // @phpstan-ignore missingType.return
   public function nextPlaceholder() {
+    @trigger_error(__METHOD__ . "() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3640258", E_USER_DEPRECATED);
     return $this->placeholder++;
   }
 
@@ -188,8 +205,14 @@ abstract class Schema implements PlaceholderInterface {
    *
    * @return \Drupal\Core\Database\Query\Condition
    *   A Condition object.
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   protected function buildTableNameCondition($table_name, $operator = '=', $add_prefix = TRUE) {
+    @trigger_error(__METHOD__ . "() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3640258", E_USER_DEPRECATED);
     $info = $this->connection->getConnectionOptions();
 
     // Retrieve the table name and schema.
@@ -214,15 +237,16 @@ abstract class Schema implements PlaceholderInterface {
    *   TRUE if the given table exists, otherwise FALSE.
    */
   public function tableExists($table, bool $add_prefix = TRUE) {
-    $condition = $this->buildTableNameCondition($table, '=', $add_prefix);
-    $condition->condition('table_type', 'BASE TABLE');
-    $condition->compile($this->connection, $this);
-    // Normally, we would heartily discourage the use of string
-    // concatenation for conditionals like this however, we
-    // couldn't use \Drupal::database()->select() here because it would prefix
-    // information_schema.tables and the query would fail.
-    // Don't use {} around information_schema.tables table.
-    return (bool) $this->connection->query("SELECT 1 FROM information_schema.tables WHERE " . (string) $condition, $condition->arguments())->fetchField();
+    // This is implementing the ANSI standard information_schema. Drivers
+    // should override this method where necessary.
+    $table_info = $this->getPrefixInfo($table, $add_prefix);
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->condition('table_catalog', $this->connection->getConnectionOptions()['database'])
+      ->condition('table_schema', $table_info['schema'])
+      ->condition('table_name', $table_info['table'])
+      ->condition('table_type', 'BASE TABLE');
+    $select->addExpression('1');
+    return (bool) $select->execute()->fetchField();
   }
 
   /**
@@ -240,46 +264,28 @@ abstract class Schema implements PlaceholderInterface {
    *   Both the keys and the values are the matching tables.
    */
   public function findTables($table_expression) {
-    // Load all the tables up front in order to take into account per-table
-    // prefixes. The actual matching is done at the bottom of the method.
-    $condition = $this->buildTableNameCondition('%', 'LIKE');
-    $condition->condition('table_type', 'BASE TABLE');
-    $condition->compile($this->connection, $this);
-
-    $prefix = $this->connection->getPrefix();
-    $prefix_length = strlen($prefix);
-    $tables = [];
-    // Normally, we would heartily discourage the use of string
-    // concatenation for conditionals like this however, we
-    // couldn't use \Drupal::database()->select() here because it would prefix
-    // information_schema.tables and the query would fail.
-    // Don't use {} around information_schema.tables table.
-    $results = $this->connection->query("SELECT table_name AS table_name FROM information_schema.tables WHERE " . (string) $condition, $condition->arguments());
-    foreach ($results as $table) {
-      if ($prefix && substr($table->table_name, 0, $prefix_length) !== $prefix) {
-        // This table name does not start the prefix, which means that it is
-        // not managed by Drupal so it should be excluded from the result.
-        continue;
-      }
-
-      // Remove the prefix from the returned tables.
-      $unprefixed_table_name = substr($table->table_name, $prefix_length);
-
-      // The pattern can match a table which is the same as the prefix. That
-      // will become an empty string when we remove the prefix, which will
-      // probably surprise the caller, besides not being a prefixed table. So
-      // remove it.
-      if (!empty($unprefixed_table_name)) {
-        $tables[$unprefixed_table_name] = $unprefixed_table_name;
-      }
+    // This is implementing the ANSI standard information_schema. Drivers
+    // should override this method where necessary.
+    //
+    // When $table_expression is '%', meaning we need to find all the tables,
+    // we prefix it with a '_' to avoid returning a no-name table with its real
+    // name equal to the prefix.
+    if ($table_expression === '%') {
+      $table_expression = '_%';
     }
-
-    // Convert the table expression from its SQL LIKE syntax to a regular
-    // expression and escape the delimiter that will be used for matching.
-    $table_expression = str_replace(['%', '_'], ['.*?', '.'], preg_quote($table_expression, '/'));
-    $tables = preg_grep('/^' . $table_expression . '$/i', $tables);
-
-    return $tables;
+    $prefix = $this->connection->getPrefix();
+    $escapedPrefix = str_replace(['%', '_'], ['\\%', '\\_'], $prefix);
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->fields('t', ['table_name'])
+      ->condition('table_catalog', $this->connection->getConnectionOptions()['database'])
+      ->condition('table_schema', $this->defaultSchema)
+      ->condition('table_type', 'BASE TABLE');
+    $select->where(
+      'LOWER([table_name]) LIKE :table_name_lower ESCAPE \'\\\'',
+      [':table_name_lower' => strtolower($escapedPrefix . $table_expression)],
+    );
+    $select->addExpression('SUBSTRING([table_name],' . (strlen($prefix) + 1) . ')', 'unprefixed_table_name');
+    return $select->execute()->fetchAllKeyed(1, 1);
   }
 
   /**
@@ -294,15 +300,16 @@ abstract class Schema implements PlaceholderInterface {
    *   TRUE if the given column exists, otherwise FALSE.
    */
   public function fieldExists($table, $column) {
-    $condition = $this->buildTableNameCondition($table);
-    $condition->condition('column_name', $column);
-    $condition->compile($this->connection, $this);
-    // Normally, we would heartily discourage the use of string
-    // concatenation for conditionals like this however, we
-    // couldn't use \Drupal::database()->select() here because it would prefix
-    // information_schema.tables and the query would fail.
-    // Don't use {} around information_schema.columns table.
-    return (bool) $this->connection->query("SELECT 1 FROM information_schema.columns WHERE " . (string) $condition, $condition->arguments())->fetchField();
+    // This is implementing the ANSI standard information_schema. Drivers
+    // should override this method where necessary.
+    $table_info = $this->getPrefixInfo($table);
+    $select = $this->connection->select('information_schema.columns', 'c')
+      ->condition('table_catalog', $this->connection->getConnectionOptions()['database'])
+      ->condition('table_schema', $table_info['schema'])
+      ->condition('table_name', $table_info['table'])
+      ->condition('column_name', $column);
+    $select->addExpression('1');
+    return (bool) $select->execute()->fetchField();
   }
 
   /**

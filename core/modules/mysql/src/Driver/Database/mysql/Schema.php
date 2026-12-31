@@ -76,14 +76,59 @@ class Schema extends DatabaseSchema {
    * condition to query the information_schema.tables, we set the default
    * database as the schema unless specified otherwise, and exclude
    * table_catalog from the condition criteria.
+   *
+   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no
+   *   replacement.
+   *
+   * @see https://www.drupal.org/node/3640258
    */
   protected function buildTableNameCondition($table_name, $operator = '=', $add_prefix = TRUE) {
+    @trigger_error(__METHOD__ . "() is deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. There is no replacement. See https://www.drupal.org/node/3640258", E_USER_DEPRECATED);
     $table_info = $this->getPrefixInfo($table_name, $add_prefix);
 
     $condition = $this->connection->condition('AND');
     $condition->condition('table_schema', $table_info['database']);
     $condition->condition('table_name', $table_info['table'], $operator);
     return $condition;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function tableExists($table, bool $add_prefix = TRUE) {
+    $table_info = $this->getPrefixInfo($table, $add_prefix);
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->condition('table_schema', $table_info['database'])
+      ->condition('table_name', $table_info['table'])
+      ->condition('table_type', 'BASE TABLE');
+    $select->addExpression('1');
+    return (bool) $select->execute()->fetchField();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function findTables($table_expression) {
+    assert($this->connection instanceof Connection);
+    $escape = $this->connection->noBackslashEscapes ? '\\' : '\\\\';
+    // When $table_expression is '%', meaning we need to find all the tables,
+    // we prefix it with a '_' to avoid returning a no-name table with its real
+    // name equal to the prefix.
+    if ($table_expression === '%') {
+      $table_expression = '_%';
+    }
+    $prefix = $this->connection->getPrefix();
+    $escapedPrefix = str_replace(['%', '_'], ['\\%', '\\_'], $prefix);
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->fields('t', ['table_name'])
+      ->condition('table_schema', $this->connection->getConnectionOptions()['database'])
+      ->condition('table_type', 'BASE TABLE');
+    $select->where(
+      'LOWER([table_name]) LIKE :table_name_lower ESCAPE \'' . $escape . '\'',
+      [':table_name_lower' => strtolower($escapedPrefix . $table_expression)],
+    );
+    $select->addExpression('SUBSTRING(table_name,' . (strlen($prefix) + 1) . ')', 'unprefixed_table_name');
+    return $select->execute()->fetchAllKeyed(1, 1);
   }
 
   /**
@@ -422,6 +467,19 @@ class Schema extends DatabaseSchema {
   /**
    * {@inheritdoc}
    */
+  public function fieldExists($table, $column): bool {
+    $table_info = $this->getPrefixInfo($table);
+    $select = $this->connection->select('information_schema.columns', 'c')
+      ->condition('table_schema', $table_info['database'])
+      ->condition('table_name', $table_info['table'])
+      ->condition('column_name', $column);
+    $select->addExpression('1');
+    return (bool) $select->execute()->fetchField();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function addField($table, $field, $spec, $keys_new = []) {
     if (!$this->tableExists($table)) {
       throw new SchemaTableDoesNotExistException("Cannot add field '$table.$field': table doesn't exist.");
@@ -530,8 +588,10 @@ class Schema extends DatabaseSchema {
     // Details at
     // https://dev.mysql.com/doc/refman/8.4/en/information-schema-statistics-table.html
     // select() does not prefix a table name that contains a dot.
+    $table_info = $this->getPrefixInfo($table);
     $query = $this->connection->select('information_schema.statistics', 's')
-      ->condition($this->buildTableNameCondition($table))
+      ->condition('table_schema', $table_info['database'])
+      ->condition('table_name', $table_info['table'])
       ->condition('index_name', $name)
       ->range(0, 1);
     $query->addExpression('1');
@@ -720,22 +780,26 @@ class Schema extends DatabaseSchema {
    *   The table or column comment. FALSE if the table or column does not exist.
    */
   public function getComment($table, $column = NULL) {
-    $condition = $this->buildTableNameCondition($table);
+    $table_info = $this->getPrefixInfo($table);
     if (isset($column)) {
       if (!$this->tableExists($table)) {
         // If the table is a view it will be present in
         // information_schema.columns so we need to check if the table exists.
         return FALSE;
       }
-      $condition->condition('column_name', $column);
-      $condition->compile($this->connection, $this);
-      // Don't use {} around information_schema.columns table.
-      return $this->connection->query("SELECT column_comment AS column_comment FROM information_schema.columns WHERE " . (string) $condition, $condition->arguments())->fetchField();
+      $select = $this->connection->select('information_schema.columns', 'c')
+        ->fields('c', ['column_comment'])
+        ->condition('table_schema', $table_info['database'])
+        ->condition('table_name', $table_info['table'])
+        ->condition('column_name', $column);
+      return $select->execute()->fetchField();
     }
-    $condition->condition('table_type', 'BASE TABLE');
-    $condition->compile($this->connection, $this);
-    // Don't use {} around information_schema.tables table.
-    return $this->connection->query("SELECT table_comment AS table_comment FROM information_schema.tables WHERE " . (string) $condition, $condition->arguments())->fetchField();
+    $select = $this->connection->select('information_schema.tables', 't')
+      ->fields('t', ['table_comment'])
+      ->condition('table_schema', $table_info['database'])
+      ->condition('table_name', $table_info['table'])
+      ->condition('table_type', 'BASE TABLE');
+    return $select->execute()->fetchField();
   }
 
 }
