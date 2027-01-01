@@ -108,3 +108,17 @@ function system_update_12002(): void {
     $entityDefinitionUpdateManager->installEntityType($designTokenEntityType);
   }
 }
+
+/**
+ * Equivalent update to 11600.
+ */
+function system_update_12100(): TranslatableMarkup|null {
+  // This is a no-op that exists to prevent an upgrade from 11.6+ to 12.0. That
+  // path is actually a downgrade.
+  $equivalent_update = \Drupal::service('update.update_hook_registry')
+    ->getEquivalentUpdate();
+  if ($equivalent_update instanceof EquivalentUpdate) {
+    return $equivalent_update->toSkipMessage();
+  }
+  return NULL;
+}
