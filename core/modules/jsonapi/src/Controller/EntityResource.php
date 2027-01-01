@@ -1175,10 +1175,7 @@ class EntityResource {
    *   Whether the entity already has been created.
    */
   protected function entityExists(EntityInterface $entity) {
-    $entity_storage = $this->entityTypeManager->getStorage($entity->getEntityTypeId());
-    return !empty($entity_storage->loadByProperties([
-      'uuid' => $entity->uuid(),
-    ]));
+    return $this->entityRepository->loadEntityByUuid($entity->getEntityTypeId(), $entity->uuid()) !== NULL;
   }
 
   /**
