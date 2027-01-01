@@ -22642,12 +22642,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$message of method Drupal\\\\Tests\\\\WebAssert\\:\\:linkExists\\(\\) expects string, Drupal\\\\Component\\\\Render\\\\FormattableMarkup given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/help/tests/src/Kernel/HelpTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,

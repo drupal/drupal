@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\KernelTests\Core\Session;
 
-use Drupal\Component\Render\FormattableMarkup;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Security\Attribute\TrustedCallback;
 use Drupal\Core\Session\AccessPolicyProcessor;
@@ -86,7 +85,7 @@ class AccessPolicyProcessorInFibersTest extends KernelTestBase {
   #[TrustedCallback]
   public static function lazyBuilderCheckCurrentUserCallback(): array {
     return [
-      '#markup' => new FormattableMarkup('The current user id is @id.', ['@id' => \Drupal::currentUser()->id()]),
+      '#plain_text' => 'The current user id is ' . \Drupal::currentUser()->id() . '.',
     ];
   }
 
@@ -100,7 +99,7 @@ class AccessPolicyProcessorInFibersTest extends KernelTestBase {
       'roles' => ['test_role' => 'test_role'],
     ]);
     return [
-      '#markup' => new FormattableMarkup('User @id can administer modules.', ['@id' => $user3->id()]),
+      '#plain_text' => "User {$user3->id()} can administer modules.",
       '#access' => $user3->hasPermission('administer modules'),
     ];
   }

@@ -2,8 +2,6 @@
 
 namespace Drupal\Core\Test;
 
-use Drupal\Component\Render\FormattableMarkup;
-
 /**
  * Provides methods for testing emails sent during test runs.
  */
@@ -97,10 +95,7 @@ trait AssertMailTrait {
       }
     }
     if (!$message) {
-      $message = new FormattableMarkup('Expected text found in @field of email message: "@expected".', [
-        '@field' => $field_name,
-        '@expected' => $string,
-      ]);
+      $message = "Expected text found in $field_name of email message: \"$string\".";
     }
     $this->assertTrue($string_found, $message);
   }
@@ -124,10 +119,7 @@ trait AssertMailTrait {
     $mail = end($mails);
     $regex_found = preg_match("/$regex/", $mail[$field_name]);
     if (!$message) {
-      $message = new FormattableMarkup('Expected text found in @field of email message: "@expected".', [
-        '@field' => $field_name,
-        '@expected' => $regex,
-      ]);
+      $message = "Expected text found in $field_name of email message: \"$regex\".";
     }
     $this->assertTrue((bool) $regex_found, $message);
   }
