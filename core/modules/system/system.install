@@ -217,3 +217,12 @@ function system_update_11501(): void {
     $entityDefinitionUpdateManager->installEntityType($designTokenEntityType);
   }
 }
+
+/**
+ * Equivalent update to 12100.
+ */
+#[MarkFutureUpdateEquivalent(12100, '12.1.0')]
+function system_update_11600(): void {
+  // This is a no-op that exists to prevent an upgrade from 11.6+ to 12.0. That
+  // path is actually a downgrade.
+}
