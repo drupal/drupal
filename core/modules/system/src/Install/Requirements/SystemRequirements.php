@@ -19,7 +19,6 @@ use Drupal\Core\StreamWrapper\PublicStream;
 use Drupal\Core\Url;
 use Drupal\Core\Utility\Error;
 use Drupal\Core\Utility\PhpRequirements;
-use Drupal\system\RemovedCoreExtensionList;
 use Psr\Http\Client\ClientExceptionInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -28,25 +27,49 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class SystemRequirements implements InstallRequirementsInterface {
 
+  // cspell:ignore quickedit
+
   /**
    * An array of machine names of modules that were removed from Drupal core.
-   *
-   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. Use
-   *   \Drupal\system\RemovedCoreExtensionList::MODULES instead.
-   *
-   * @see https://www.drupal.org/node/3601118
    */
-  public const DRUPAL_CORE_REMOVED_MODULE_LIST = RemovedCoreExtensionList::MODULES;
+  public const DRUPAL_CORE_REMOVED_MODULE_LIST = [
+    'action' => 'Action UI',
+    'ban' => 'Ban',
+    'book' => 'Book',
+    'aggregator' => 'Aggregator',
+    'ckeditor' => 'CKEditor',
+    'color' => 'Color',
+    'contact' => 'Contact',
+    'field_layout' => 'Field Layout',
+    'forum' => 'Forum',
+    'hal' => 'HAL',
+    'history' => 'History',
+    'migrate_drupal_ui' => 'Migrate Drupal UI',
+    'migrate_drupal' => 'Migrate Drupal',
+    'quickedit' => 'Quick Edit',
+    'rdf' => 'RDF',
+    'settings_tray' => 'Settings Tray',
+    'shortcut' => 'Shortcut',
+    'search' => 'Search',
+    'statistics' => 'Statistics',
+    'telephone' => 'Telephone',
+    'toolbar' => 'Toolbar',
+    'tour' => 'Tour',
+    'tracker' => 'Tracker',
+  ];
 
   /**
    * An array of machine names of themes that were removed from Drupal core.
-   *
-   * @deprecated in drupal:12.1.0 and is removed from drupal:13.0.0. Use
-   *   \Drupal\system\RemovedCoreExtensionList::THEMES instead.
-   *
-   * @see https://www.drupal.org/node/3601118
    */
-  public const DRUPAL_CORE_REMOVED_THEME_LIST = RemovedCoreExtensionList::THEMES;
+  public const DRUPAL_CORE_REMOVED_THEME_LIST = [
+    'bartik' => 'Bartik',
+    'claro' => 'Claro',
+    'classy' => 'Classy',
+    'seven' => 'Seven',
+    'stable' => 'Stable',
+    'stable9' => 'Stable 9',
+    'olivero' => 'Olivero',
+  ];
 
   /**
    * {@inheritdoc}
