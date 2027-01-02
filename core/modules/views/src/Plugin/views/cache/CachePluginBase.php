@@ -325,7 +325,7 @@ abstract class CachePluginBase extends PluginBase {
     $tags = !empty($row->_entity) ? $row->_entity->getCacheTags() : [];
 
     if (!empty($row->_relationship_entities)) {
-      foreach ($row->_relationship_entities as $entity) {
+      foreach (array_filter($row->_relationship_entities) as $entity) {
         $tags = Cache::mergeTags($tags, $entity->getCacheTags());
       }
     }

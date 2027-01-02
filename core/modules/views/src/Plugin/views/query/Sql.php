@@ -6,6 +6,7 @@ use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Database\Database;
 use Drupal\Core\Database\Statement\FetchAs;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
@@ -1653,6 +1654,9 @@ class Sql extends QueryPluginBase {
       }
     }
 
+    // Rows whose base entity failed to load, keyed by result index.
+    $missing = [];
+
     // Load all entities and assign them to the correct result row.
     foreach ($entity_ids_by_type as $entity_type => $ids) {
       $entity_storage = $this->entityTypeManager->getStorage($entity_type);
@@ -1660,6 +1664,11 @@ class Sql extends QueryPluginBase {
 
       $entities = $entity_storage->loadMultiple(array_unique($flat_ids));
       $results = $this->assignEntitiesToResult($ids, $entities, $results);
+      foreach ($ids as $index => $relationships) {
+        if (isset($relationships['none']) && !isset($entities[$relationships['none']])) {
+          $missing[$index] = [$entity_type, 'entity', $relationships['none']];
+        }
+      }
     }
 
     // Now load all revisions.
@@ -1677,6 +1686,21 @@ class Sql extends QueryPluginBase {
       }
 
       $results = $this->assignEntitiesToResult($revision_ids, $entities, $results);
+      foreach ($revision_ids as $index => $relationships) {
+        if (isset($relationships['none']) && !isset($entities[$relationships['none']])) {
+          $missing[$index] = [$entity_type, 'revision', $relationships['none']];
+        }
+      }
+    }
+
+    // If a base entity failed to load then this is either a race condition
+    // where the entity was deleted since the query was executed or the
+    // database is inconsistent. Drop those rows and trigger a warning. The
+    // rows are dropped after all entities are assigned, so that no assignment
+    // targets a dropped row.
+    foreach ($missing as $index => [$entity_type, $kind, $id]) {
+      trigger_error("Failed to load {$entity_type} {$kind} {$id} for view {$this->view->id()}. If this warning persists then it indicates that the database has inconsistent entity data.", E_USER_WARNING);
+      unset($results[$index]);
     }
   }
 
@@ -1754,11 +1778,13 @@ class Sql extends QueryPluginBase {
   protected function getAllEntities() {
     $entities = [];
     foreach ($this->view->result as $row) {
-      if ($row->_entity) {
+      if ($row->_entity instanceof EntityInterface) {
         $entities[] = $row->_entity;
       }
       foreach ($row->_relationship_entities as $entity) {
-        $entities[] = $entity;
+        if ($entity instanceof EntityInterface) {
+          $entities[] = $entity;
+        }
       }
     }
 
