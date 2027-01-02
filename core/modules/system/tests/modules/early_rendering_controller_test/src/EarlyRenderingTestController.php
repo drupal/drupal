@@ -33,7 +33,7 @@ class EarlyRenderingTestController extends ControllerBase {
   ) {
   }
 
-  protected function earlyRenderContent() {
+  protected function earlyRenderContent(): array {
     return [
       '#markup' => 'Hello world!',
       '#cache' => [
@@ -44,7 +44,7 @@ class EarlyRenderingTestController extends ControllerBase {
     ];
   }
 
-  public function renderArray() {
+  public function renderArray(): array {
     return [
       '#pre_render' => [
         function () {
@@ -55,7 +55,7 @@ class EarlyRenderingTestController extends ControllerBase {
     ];
   }
 
-  public function renderArrayEarly() {
+  public function renderArrayEarly(): array {
     $render_array = $this->earlyRenderContent();
     return [
       '#markup' => $this->renderer->render($render_array),

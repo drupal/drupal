@@ -24,7 +24,7 @@ class RenderArrayNonHtmlSubscriberTestController extends ControllerBase {
    * @return array
    *   The value of render array.
    */
-  public function renderArray() {
+  public function renderArray(): array {
     return [
       '#type' => 'html_tag',
       '#tag' => 'p',

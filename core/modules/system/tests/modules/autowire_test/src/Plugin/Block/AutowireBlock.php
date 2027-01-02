@@ -36,7 +36,7 @@ class AutowireBlock extends BlockBase implements ContainerFactoryPluginInterface
   /**
    * {@inheritdoc}
    */
-  public function build() {
+  public function build(): array {
     return [];
   }
 

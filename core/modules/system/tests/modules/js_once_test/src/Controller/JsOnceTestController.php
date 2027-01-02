@@ -17,7 +17,7 @@ class JsOnceTestController extends ControllerBase {
    * @return array
    *   The render array.
    */
-  public function onceTest() {
+  public function onceTest(): array {
     $output = [
       '#attached' => ['library' => ['core/once']],
     ];

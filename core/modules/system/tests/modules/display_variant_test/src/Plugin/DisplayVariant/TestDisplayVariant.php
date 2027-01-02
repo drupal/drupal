@@ -87,7 +87,7 @@ class TestDisplayVariant extends VariantBase implements PageVariantInterface, Co
   /**
    * {@inheritdoc}
    */
-  public function build() {
+  public function build(): array {
     $config = $this->getConfiguration();
     if (empty($config['required_configuration'])) {
       throw new \Exception('Required configuration is missing!');

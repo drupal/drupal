@@ -12,7 +12,7 @@ use Drupal\Core\Form\FormState;
  */
 class TestMultipleFormController extends ControllerBase {
 
-  public function testMultipleForms() {
+  public function testMultipleForms(): array {
     $form_state = new FormState();
     $build = [
       'form1' => $this->formBuilder()->buildForm('\Drupal\block_test\Form\TestForm', $form_state),

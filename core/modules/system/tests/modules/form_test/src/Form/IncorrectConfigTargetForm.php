@@ -15,7 +15,7 @@ class IncorrectConfigTargetForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  protected function getEditableConfigNames() {
+  protected function getEditableConfigNames(): array {
     return ['form_test.object'];
   }
 

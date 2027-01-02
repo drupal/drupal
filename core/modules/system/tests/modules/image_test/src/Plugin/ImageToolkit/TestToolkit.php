@@ -223,7 +223,7 @@ class TestToolkit extends ImageToolkitBase {
   /**
    * {@inheritdoc}
    */
-  public static function getSupportedExtensions() {
+  public static function getSupportedExtensions(): array {
     $extensions = [];
     foreach (static::supportedTypes() as $image_type) {
       $extensions[] = mb_strtolower(image_type_to_extension($image_type, FALSE));
@@ -238,7 +238,7 @@ class TestToolkit extends ImageToolkitBase {
    *   An array of available image types. An image type is represented by a PHP
    *   IMAGETYPE_* constant (e.g. IMAGETYPE_JPEG, IMAGETYPE_PNG, etc.).
    */
-  protected static function supportedTypes() {
+  protected static function supportedTypes(): array {
     $types = [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_GIF];
     if (\Drupal::keyValue('image_test')->get('avif_enabled', FALSE)) {
       $types[] = IMAGETYPE_AVIF;

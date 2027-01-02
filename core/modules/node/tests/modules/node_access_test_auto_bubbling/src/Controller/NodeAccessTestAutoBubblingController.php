@@ -20,7 +20,7 @@ class NodeAccessTestAutoBubblingController extends ControllerBase implements Con
    * @return array
    *   A render array.
    */
-  public function latest() {
+  public function latest(): array {
     $nids = $this->entityTypeManager()->getStorage('node')->getQuery()
       ->accessCheck(TRUE)
       ->condition('status', NodeInterface::PUBLISHED)
@@ -39,7 +39,7 @@ class NodeAccessTestAutoBubblingController extends ControllerBase implements Con
    * @return array
    *   A render array.
    */
-  public function nodeAccessCacheability(NodeInterface $node) {
+  public function nodeAccessCacheability(NodeInterface $node): array {
     $build = [];
     $cacheability = new CacheableMetadata();
     $access = $node->access('view', return_as_object: TRUE);

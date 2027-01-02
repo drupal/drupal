@@ -29,7 +29,7 @@ class TestController {
    * @return array
    *   A render array with only '#markup'.
    */
-  public function html() {
+  public function html(): array {
     return [
       '#markup' => 'here',
     ];
@@ -66,7 +66,7 @@ class TestController {
    * @return array
    *   The render array
    */
-  public function variable($plugin_id) {
+  public function variable($plugin_id): array {
     return [
       '#markup' => $plugin_id,
     ];

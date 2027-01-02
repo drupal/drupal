@@ -21,7 +21,7 @@ class BasicAuthTestController extends ControllerBase {
   /**
    * @see \Drupal\basic_auth\Tests\Authentication\BasicAuthTest::testControllerNotCalledBeforeAuth()
    */
-  public function modifyState() {
+  public function modifyState(): array {
     $this->state()->set('basic_auth_test.state.controller_executed', TRUE);
     return ['#markup' => 'Done'];
   }
@@ -29,7 +29,7 @@ class BasicAuthTestController extends ControllerBase {
   /**
    * @see \Drupal\basic_auth\Tests\Authentication\BasicAuthTest::testControllerNotCalledBeforeAuth()
    */
-  public function readState() {
+  public function readState(): array {
     // Mark this page as being uncacheable.
     $this->pageCacheKillSwitch->trigger();
 

@@ -56,7 +56,7 @@ class TestFieldWidgetMultiple extends WidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
     $summary[] = $this->t('@setting: @value', [
       '@setting' => 'test_widget_setting_multiple',

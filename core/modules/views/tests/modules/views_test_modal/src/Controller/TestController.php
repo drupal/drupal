@@ -16,7 +16,7 @@ class TestController extends ControllerBase {
   /**
    * Renders a link to open the /admin/content view in a modal dialog.
    */
-  public function modal() {
+  public function modal(): array {
     $build = [];
 
     $build['open_admin_content'] = [

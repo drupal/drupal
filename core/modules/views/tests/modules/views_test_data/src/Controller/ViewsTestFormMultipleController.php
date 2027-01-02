@@ -14,7 +14,7 @@ class ViewsTestFormMultipleController extends ControllerBase {
   /**
    * Returns a test page having test_form_multiple view embedded twice.
    */
-  public function testPage() {
+  public function testPage(): array {
     $build = [
       'view_arg1' => [
         '#prefix' => '<div class="view-test-form-multiple-1">',

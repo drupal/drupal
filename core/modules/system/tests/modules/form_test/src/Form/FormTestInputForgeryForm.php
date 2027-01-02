@@ -74,7 +74,7 @@ class FormTestInputForgeryForm extends FormBase implements TrustedCallbackInterf
   /**
    * {@inheritdoc}
    */
-  public static function trustedCallbacks() {
+  public static function trustedCallbacks(): array {
     return ['postRender'];
   }
 

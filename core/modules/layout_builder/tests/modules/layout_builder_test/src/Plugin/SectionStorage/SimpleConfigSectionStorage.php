@@ -137,7 +137,7 @@ class SimpleConfigSectionStorage extends PluginBase implements SectionStorageInt
   /**
    * {@inheritdoc}
    */
-  public function buildLocalTasks($base_plugin_definition) {
+  public function buildLocalTasks($base_plugin_definition): array {
     $type = $this->getStorageType();
     $local_tasks = [];
     $local_tasks["layout_builder.$type.view"] = $base_plugin_definition + [

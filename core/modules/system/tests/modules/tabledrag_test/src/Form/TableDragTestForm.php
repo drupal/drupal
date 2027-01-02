@@ -57,7 +57,7 @@ class TableDragTestForm extends FormBase {
    * @return array
    *   The renderable array of the draggable table used for testing.
    */
-  protected function buildTestTable(array $rows = [], $table_id = 'tabledrag-test-table', $group_prefix = 'tabledrag-test', $indentation = TRUE) {
+  protected function buildTestTable(array $rows = [], $table_id = 'tabledrag-test-table', $group_prefix = 'tabledrag-test', $indentation = TRUE): array {
     $tabledrag = [
       [
         'action' => 'order',
@@ -200,7 +200,7 @@ class TableDragTestForm extends FormBase {
    * @return array
    *   The renderable array of form actions.
    */
-  protected function buildFormActions() {
+  protected function buildFormActions(): array {
     return [
       '#type' => 'actions',
       'save' => [

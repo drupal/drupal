@@ -19,7 +19,7 @@ class LonelyMonkeyController extends ControllerBase implements ContainerInjectio
   ) {
   }
 
-  public function testBrokenClass() {
+  public function testBrokenClass(): array {
     return [
       '#markup' => $this->t('This should be broken.'),
     ];

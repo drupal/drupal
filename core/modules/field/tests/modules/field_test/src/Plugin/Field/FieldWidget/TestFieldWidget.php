@@ -55,7 +55,7 @@ class TestFieldWidget extends WidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
     $summary[] = $this->t('@setting: @value', [
       '@setting' => 'test_widget_setting',
@@ -67,7 +67,7 @@ class TestFieldWidget extends WidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
     $element += [
       '#type' => 'textfield',
       '#default_value' => $items[$delta]->value ?? '',

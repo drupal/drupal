@@ -23,7 +23,7 @@ class CommonTestController {
    * Using #type 'link' causes these links to be rendered with the link
    * generator.
    */
-  public function typeLinkActiveClass() {
+  public function typeLinkActiveClass(): array {
     return [
       'no_query' => [
         '#type' => 'link',

@@ -27,7 +27,7 @@ class TestController extends ControllerBase {
    * @return array
    *   Empty page with jQuery.
    */
-  public function testMethod() {
+  public function testMethod(): array {
     return [
       '#markup' => '',
       '#attached' => [

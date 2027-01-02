@@ -14,7 +14,7 @@ class EntityTestViewBuilderOverriddenView extends EntityTestViewBuilder {
   /**
    * {@inheritdoc}
    */
-  public function view(EntityInterface $entity, $view_mode = 'full', $langcode = NULL) {
+  public function view(EntityInterface $entity, $view_mode = 'full', $langcode = NULL): array {
     $build = [];
     $build[$entity->id()]['#plain_text'] = $entity->label();
     return $build;
@@ -23,7 +23,7 @@ class EntityTestViewBuilderOverriddenView extends EntityTestViewBuilder {
   /**
    * {@inheritdoc}
    */
-  public function viewMultiple(array $entities = [], $view_mode = 'full', $langcode = NULL) {
+  public function viewMultiple(array $entities = [], $view_mode = 'full', $langcode = NULL): array {
     $build = [];
     foreach ($entities as $key => $entity) {
       $build[$key] = $this->view($entity, $view_mode, $langcode);

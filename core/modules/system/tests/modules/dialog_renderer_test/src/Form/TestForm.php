@@ -22,7 +22,7 @@ class TestForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     return [
       'actions' => [
         '#type' => 'actions',

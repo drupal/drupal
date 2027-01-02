@@ -14,7 +14,7 @@ class CronQueueTestDeriver extends DeriverBase {
   /**
    * {@inheritdoc}
    */
-  public function getDerivativeDefinitions($base_plugin_definition) {
+  public function getDerivativeDefinitions($base_plugin_definition): array {
     $example_data = [
       'foo' => 'Foo',
       'bar' => 'Bar',

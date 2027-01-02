@@ -28,7 +28,7 @@ class LayoutTestDependenciesPlugin extends LayoutDefault implements DependentPlu
   /**
    * {@inheritdoc}
    */
-  public function calculateDependencies() {
+  public function calculateDependencies(): array {
     $dependencies = [];
     $dependencies['config'][] = 'system.menu.my-other-menu';
     return $dependencies;

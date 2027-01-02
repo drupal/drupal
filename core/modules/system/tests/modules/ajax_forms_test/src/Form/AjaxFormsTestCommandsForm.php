@@ -25,7 +25,7 @@ class AjaxFormsTestCommandsForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $form = [];
 
     // Shows the 'after' command with a callback generating commands.

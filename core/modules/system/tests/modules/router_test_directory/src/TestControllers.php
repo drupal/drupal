@@ -27,19 +27,19 @@ class TestControllers {
     return new Response(self::LONG_TEXT);
   }
 
-  public function test2() {
+  public function test2(): array {
     return ['#markup' => "test2"];
   }
 
-  public function test3($value) {
+  public function test3($value): array {
     return ['#markup' => $value];
   }
 
-  public function test4($value) {
+  public function test4($value): array {
     return ['#markup' => $value];
   }
 
-  public function test5() {
+  public function test5(): array {
     return ['#markup' => "test5"];
   }
 
@@ -79,7 +79,7 @@ class TestControllers {
     $this->throwException('<script>alert(\'xss\')</script>');
   }
 
-  public function test18() {
+  public function test18(): array {
     return [
       '#cache' => [
         'contexts' => ['url'],
@@ -105,7 +105,7 @@ class TestControllers {
     throw new \Exception('Escaped content: <p> <br> <h3>');
   }
 
-  public function test25() {
+  public function test25(): array {
     return [
       '#cache' => [
         'url',
@@ -114,7 +114,7 @@ class TestControllers {
     ];
   }
 
-  public function testRouteName(Request $request) {
+  public function testRouteName(Request $request): array {
     return [
       '#markup' => $request->attributes->get(RouteObjectInterface::ROUTE_NAME),
     ];

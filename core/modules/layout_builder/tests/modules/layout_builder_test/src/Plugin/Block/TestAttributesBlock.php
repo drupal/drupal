@@ -29,7 +29,7 @@ class TestAttributesBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
-  public function build() {
+  public function build(): array {
     $build = [
       '#attributes' => [
         'class' => ['attribute-test-class'],

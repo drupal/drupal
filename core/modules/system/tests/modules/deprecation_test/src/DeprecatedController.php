@@ -15,7 +15,7 @@ class DeprecatedController {
    * @return array
    *   Render array.
    */
-  public function deprecatedMethod() {
+  public function deprecatedMethod(): array {
     return [
       // Call a deprecated method to test that the deprecation is logged.
       // @phpstan-ignore staticMethod.deprecated

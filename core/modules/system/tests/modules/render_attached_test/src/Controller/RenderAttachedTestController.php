@@ -15,7 +15,7 @@ class RenderAttachedTestController {
    * @return array
    *   A render array using features of the 'http_header' directive.
    */
-  public function teapotHeaderStatus() {
+  public function teapotHeaderStatus(): array {
     $render = [];
     $render['#attached']['http_header'][] = ['Status', 418];
     return $render;
@@ -27,7 +27,7 @@ class RenderAttachedTestController {
    * @return array
    *   A render array using the 'http_head' directive.
    */
-  public function header() {
+  public function header(): array {
     $render = [];
     $render['#attached']['http_header'][] = ['X-Test-Teapot-Replace', 'This value gets replaced'];
     $render['#attached']['http_header'][] = ['X-Test-Teapot-Replace', 'Teapot replaced', TRUE];
@@ -43,7 +43,7 @@ class RenderAttachedTestController {
    * @return array
    *   A render array using the 'html_head' directive.
    */
-  public function head() {
+  public function head(): array {
     $head = [
       [
         '#tag' => 'meta',
@@ -65,7 +65,7 @@ class RenderAttachedTestController {
    * @return array
    *   A render array using the 'feed' directive.
    */
-  public function feed() {
+  public function feed(): array {
     $render = [];
     $render['#attached']['feed'][] = ['test://url', 'Your RSS feed.'];
     return $render;
@@ -77,7 +77,7 @@ class RenderAttachedTestController {
    * @return array
    *   A render array using the 'html_head_link' directive.
    */
-  public function htmlHeaderLink() {
+  public function htmlHeaderLink(): array {
     $render = [];
     $render['#attached']['html_head_link'][] = [['href' => '/foo?bar=<baz>&baz=false', 'rel' => 'alternate'], TRUE];
     $render['#attached']['html_head_link'][] = [['href' => '/not-added-to-http-headers', 'rel' => 'alternate'], FALSE];

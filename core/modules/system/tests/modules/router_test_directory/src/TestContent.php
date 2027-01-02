@@ -25,22 +25,22 @@ class TestContent extends ControllerBase {
   /**
    * Provides example content for testing route enhancers.
    */
-  public function test1() {
+  public function test1(): array {
     return ['#markup' => 'abcde'];
   }
 
   /**
    * Provides example content for route specific authentication.
    *
-   * @return string
-   *   The user name of the current logged in user.
+   * @return array
+   *   A markup array with the user name of the current logged in user.
    */
-  public function test11() {
+  public function test11(): array {
     $account = $this->currentUser();
     return ['#markup' => $account->getAccountName()];
   }
 
-  public function testAccount(UserInterface $user) {
+  public function testAccount(UserInterface $user): array {
     $current_user_name = $this->currentUser()->getAccountName();
     $this->currentUser()->setAccount($user);
     return ['#markup' => $current_user_name . ':' . $user->getAccountName()];

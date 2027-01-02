@@ -41,14 +41,14 @@ class ComputedString extends TypedData implements CacheableDependencyInterface {
   /**
    * {@inheritdoc}
    */
-  public function getCacheTags() {
+  public function getCacheTags(): array {
     return ['you_are_it', 'no_tag_backs'];
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getCacheContexts() {
+  public function getCacheContexts(): array {
     return ['request_format'];
   }
 

@@ -80,8 +80,8 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
   /**
    * Tests main content fallback.
    *
-   * @return string
-   *   The text to display.
+   * @return array
+   *   The markup with the text to display.
    */
   #[Route(
     path: '/system-test/main-content-handling',
@@ -106,15 +106,15 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
     title: new TranslatableMarkup('Admin-only 4xx response'),
     requirements: ['_role' => 'administrator'],
   )]
-  public function mainContentFallback() {
+  public function mainContentFallback(): array {
     return ['#markup' => $this->t('Content to test main content fallback')];
   }
 
   /**
    * Tests setting messages and removing one before it is displayed.
    *
-   * @return string
-   *   Empty string, we just test the setting of messages.
+   * @return array
+   *   Empty array, we just test the setting of messages.
    */
   #[Route(
     path: '/system-test/messenger-service',
@@ -122,7 +122,7 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
     title: new TranslatableMarkup('Set messages with Messenger service'),
     requirements: ['_access' => 'TRUE'],
   )]
-  public function messengerServiceTest() {
+  public function messengerServiceTest(): array {
     // Set two messages.
     $this->messenger->addStatus('First message (removed).');
     $this->messenger->addStatus($this->t('Second message with <em>markup!</em> (not removed).'));
@@ -421,7 +421,7 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
     name: 'system_test.shutdown_functions',
     requirements: ['_access' => 'TRUE'],
   )]
-  public function shutdownFunctions($arg1, $arg2) {
+  public function shutdownFunctions($arg1, $arg2): array {
     drupal_register_shutdown_function(self::class . '::firstShutdown', $arg1, $arg2);
     // If using PHP-FPM then fastcgi_finish_request() will have been fired
     // preventing further output to the browser which means that the escaping of
@@ -467,7 +467,7 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
     name: 'system_test.echo_utf8',
     requirements: ['_access' => 'TRUE'],
   )]
-  public function simpleEcho($text) {
+  public function simpleEcho($text): array {
     return [
       '#plain_text' => $text,
     ];
@@ -484,7 +484,7 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
     name: 'system_test.permission_dependent_content',
     requirements: ['_access' => 'TRUE'],
   )]
-  public function permissionDependentContent() {
+  public function permissionDependentContent(): array {
     $build = [];
 
     // The content depends on the access result.
@@ -589,7 +589,7 @@ class SystemTestController extends ControllerBase implements TrustedCallbackInte
   /**
    * {@inheritdoc}
    */
-  public static function trustedCallbacks() {
+  public static function trustedCallbacks(): array {
     return ['preRenderCacheTags'];
   }
 

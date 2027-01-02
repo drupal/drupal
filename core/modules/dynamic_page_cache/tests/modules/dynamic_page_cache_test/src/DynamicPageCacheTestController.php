@@ -59,7 +59,7 @@ class DynamicPageCacheTestController {
    * @return array
    *   A render array.
    */
-  public function html() {
+  public function html(): array {
     return [
       'content' => [
         '#markup' => 'Hello world.',

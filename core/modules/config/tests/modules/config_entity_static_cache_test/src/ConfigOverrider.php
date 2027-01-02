@@ -16,7 +16,7 @@ class ConfigOverrider implements ConfigFactoryOverrideInterface {
   /**
    * {@inheritdoc}
    */
-  public function loadOverrides($names) {
+  public function loadOverrides($names): array {
     return [
       'config_test.dynamic.test_1' => [
         'label' => 'Overridden label',

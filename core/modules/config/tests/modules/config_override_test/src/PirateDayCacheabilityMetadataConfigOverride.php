@@ -17,7 +17,7 @@ class PirateDayCacheabilityMetadataConfigOverride implements ConfigFactoryOverri
   /**
    * {@inheritdoc}
    */
-  public function loadOverrides($names) {
+  public function loadOverrides($names): array {
     $overrides = [];
 
     // Override the theme and the 'call_to_action' block on Pirate Day.

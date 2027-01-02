@@ -47,10 +47,10 @@ class LanguageTestController implements ContainerInjectionInterface {
    * @param \Drupal\language\ConfigurableLanguageInterface $configurable_language
    *   The ConfigurableLanguage object from the route.
    *
-   * @return string
+   * @return array
    *   Testing feedback based on (translated) entity title.
    */
-  public function testEntity(ConfigurableLanguageInterface $configurable_language) {
+  public function testEntity(ConfigurableLanguageInterface $configurable_language): array {
     return ['#markup' => $this->t('Loaded %label.', ['%label' => $configurable_language->label()])];
   }
 
@@ -60,7 +60,7 @@ class LanguageTestController implements ContainerInjectionInterface {
    * Using #type 'link' causes these links to be rendered with the link
    * generator.
    */
-  public function typeLinkActiveClass() {
+  public function typeLinkActiveClass(): array {
     // We assume that 'en' and 'fr' have been configured.
     $languages = $this->languageManager->getLanguages();
     return [

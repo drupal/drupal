@@ -34,10 +34,10 @@ class MenuTestController extends ControllerBase {
   /**
    * Some known placeholder content which can be used for testing.
    *
-   * @return string
-   *   A string that can be used for comparison.
+   * @return array
+   *   An array with the markup string that can be used for comparison.
    */
-  public function menuTestCallback() {
+  public function menuTestCallback(): array {
     return ['#markup' => 'This is the menuTestCallback content.'];
   }
 
@@ -65,12 +65,11 @@ class MenuTestController extends ControllerBase {
    *   TRUE when the requested page is intended to inherit
    *   the theme of its parent.
    *
-   * @return string
-   *   A string describing the requested custom theme and actual
-   *   theme being used
-   *   for the current page request.
+   * @return array
+   *   A markup array with a string describing the requested custom theme and
+   *   actual theme being used for the current page request.
    */
-  public function themePage($inherited) {
+  public function themePage($inherited): array {
     $theme_key = $this->themeManager->getActiveTheme()->getName();
     // Now we check what the theme negotiator service returns.
     $active_theme = $this->themeNegotiator

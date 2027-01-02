@@ -27,7 +27,7 @@ class ViewsTestRenderCacheController extends ControllerBase {
    * @return array
    *   A renderable array.
    */
-  public function double(string $view_id, string $display_id, string $args_1, string $args_2) {
+  public function double(string $view_id, string $display_id, string $args_1, string $args_2): array {
     $build = [];
     $view = Views::getView($view_id);
     $build[] = $view->buildRenderable($display_id, explode(",", $args_1));

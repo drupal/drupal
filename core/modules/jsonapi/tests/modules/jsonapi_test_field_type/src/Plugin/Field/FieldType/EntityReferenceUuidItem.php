@@ -74,7 +74,7 @@ class EntityReferenceUuidItem extends EntityReferenceItem {
   /**
    * {@inheritdoc}
    */
-  public static function schema(FieldStorageDefinitionInterface $field_definition) {
+  public static function schema(FieldStorageDefinitionInterface $field_definition): array {
     $columns = [
       'target_uuid' => [
         'description' => 'The UUID of the target entity.',

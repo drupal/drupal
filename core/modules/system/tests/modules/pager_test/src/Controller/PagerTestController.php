@@ -37,7 +37,7 @@ class PagerTestController extends ControllerBase implements TrustedCallbackInter
    * @return array
    *   A render array.
    */
-  protected function buildTestTable($element, $limit) {
+  protected function buildTestTable($element, $limit): array {
     $header = [
       ['data' => 'wid'],
       ['data' => 'type'],
@@ -147,7 +147,7 @@ class PagerTestController extends ControllerBase implements TrustedCallbackInter
   /**
    * {@inheritdoc}
    */
-  public static function trustedCallbacks() {
+  public static function trustedCallbacks(): array {
     return ['showPagerCacheContext'];
   }
 

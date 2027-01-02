@@ -25,7 +25,7 @@ class AjaxTestController {
    * @return array
    *   Renderable array of AJAX dialog contents.
    */
-  public static function dialogContents() {
+  public static function dialogContents(): array {
     // This is a regular render array; the keys do not have special meaning.
     $content = [
       '#title' => '<em>AJAX Dialog & contents</em>',
@@ -56,7 +56,7 @@ class AjaxTestController {
    * @return array
    *   Renderable array of AJAX response contents.
    */
-  public function renderTypes($type) {
+  public function renderTypes($type): array {
     return [
       '#title' => '<em>AJAX Dialog & contents</em>',
       'content' => [
@@ -178,7 +178,7 @@ class AjaxTestController {
    * Verifies that the response incorporates JavaScript settings generated
    * during the page request by adding a dummy setting.
    */
-  public function render() {
+  public function render(): array {
     return [
       '#attached' => [
         'library' => [
@@ -194,7 +194,7 @@ class AjaxTestController {
   /**
    * Returns the used theme.
    */
-  public function theme() {
+  public function theme(): array {
     return [
       '#markup' => 'Current theme: ' . \Drupal::theme()->getActiveTheme()->getName(),
     ];
@@ -358,7 +358,7 @@ class AjaxTestController {
    * @return array
    *   Render types.
    */
-  protected function getRenderTypes() {
+  protected function getRenderTypes(): array {
     $render_single_root = [
       'pre-wrapped-div' => '<div class="pre-wrapped">pre-wrapped<script> var test;</script></div>',
       'pre-wrapped-span' => '<span class="pre-wrapped">pre-wrapped<script> var test;</script></span>',
@@ -396,7 +396,7 @@ class AjaxTestController {
    * @return array
    *   The render array.
    */
-  public function globalEvents() {
+  public function globalEvents(): array {
     return [
       '#attached' => [
         'library' => [
@@ -439,7 +439,7 @@ class AjaxTestController {
    * @return array
    *   The Ajax link.
    */
-  public function exceptionLink() {
+  public function exceptionLink(): array {
     return [
       '#type' => 'link',
       '#url' => Url::fromRoute('ajax_test.throw_exception'),

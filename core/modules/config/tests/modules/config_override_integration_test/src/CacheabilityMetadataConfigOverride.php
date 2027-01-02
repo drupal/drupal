@@ -16,7 +16,7 @@ class CacheabilityMetadataConfigOverride implements ConfigFactoryOverrideInterfa
   /**
    * {@inheritdoc}
    */
-  public function loadOverrides($names) {
+  public function loadOverrides($names): array {
     $overrides = [];
 
     // Override the test block depending on the state set in the test.

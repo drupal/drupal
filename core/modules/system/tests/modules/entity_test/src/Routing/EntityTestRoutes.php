@@ -19,7 +19,7 @@ class EntityTestRoutes {
    * @return \Symfony\Component\Routing\Route[]
    *   An array of route objects.
    */
-  public function routes() {
+  public function routes(): array {
     $types = EntityTestHelper::getEntityTypes(EntityTestTypesFilter::Routing);
 
     $routes = [];

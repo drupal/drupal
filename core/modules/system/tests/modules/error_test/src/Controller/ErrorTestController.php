@@ -56,7 +56,7 @@ class ErrorTestController extends ControllerBase {
   /**
    * Generate fatal errors to test the error handler.
    */
-  public function generateFatalErrors() : array {
+  public function generateFatalErrors(): array {
     $function = function (array $test) {
     };
     // Use an incorrect parameter type, string, for testing a fatal error.

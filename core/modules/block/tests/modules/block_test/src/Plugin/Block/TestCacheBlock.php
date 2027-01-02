@@ -20,7 +20,7 @@ class TestCacheBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
-  public function build() {
+  public function build(): array {
     $content = \Drupal::keyValue('block_test')->get('content');
 
     $build = [];

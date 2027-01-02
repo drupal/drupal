@@ -20,7 +20,7 @@ class HelpTopicsTestController extends ControllerBase {
    * @return array
    *   Render array for the dummy page.
    */
-  public function testPage(int $int_param) {
+  public function testPage(int $int_param): array {
     $build = [
       '#markup' => 'You have reached the help topics test routing page.',
     ];

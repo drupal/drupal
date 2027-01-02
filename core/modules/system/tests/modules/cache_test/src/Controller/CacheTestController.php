@@ -14,7 +14,7 @@ class CacheTestController {
   /**
    * Early renders a URL to test bubbleable metadata bubbling.
    */
-  public function urlBubbling() {
+  public function urlBubbling(): array {
     $url = Url::fromRoute('<current>')->setAbsolute();
     return [
       '#markup' => 'This URL is early-rendered: ' . $url->toString() . '. Yet, its bubbleable metadata should be bubbled.',
@@ -32,7 +32,7 @@ class CacheTestController {
    * @return array
    *   Renderable array.
    */
-  public function bundleTags($entity_type_id, $bundle) {
+  public function bundleTags($entity_type_id, $bundle): array {
     $storage = \Drupal::entityTypeManager()->getStorage($entity_type_id);
     $entity_ids = $storage->getQuery()->accessCheck(TRUE)->condition('type', $bundle)->execute();
     $page = [];
