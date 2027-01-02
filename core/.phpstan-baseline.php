@@ -17074,16 +17074,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/src/EventSubscriber/DefaultExceptionSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\jsonapi\\\\EventSubscriber\\\\JsonApiRequestValidator\\:\\:onRequest\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method Drupal\\\\jsonapi\\\\EventSubscriber\\\\JsonApiQueryParamValidator\\:\\:onRequest\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/EventSubscriber/JsonApiRequestValidator.php',
+	'path' => __DIR__ . '/modules/jsonapi/src/EventSubscriber/JsonApiQueryParamValidator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\jsonapi\\\\EventSubscriber\\\\JsonApiRequestValidator\\:\\:onResponse\\(\\) has no return type specified\\.$#',
+	'message' => '#^Method Drupal\\\\jsonapi\\\\EventSubscriber\\\\JsonApiQueryParamValidator\\:\\:onResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/EventSubscriber/JsonApiRequestValidator.php',
+	'path' => __DIR__ . '/modules/jsonapi/src/EventSubscriber/JsonApiQueryParamValidator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\jsonapi\\\\EventSubscriber\\\\JsonapiMaintenanceModeSubscriber\\:\\:onMaintenanceModeRequest\\(\\) has no return type specified\\.$#',
