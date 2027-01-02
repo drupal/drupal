@@ -67,7 +67,6 @@ class EntityRevisionsTest extends EntityKernelTestBase {
 
     // In entity_test_entity_update() the loaded Revision ID was stored in
     // state. This should be the same as we had before calling $loaded->save().
-    /** @var \Drupal\Core\Entity\ContentEntityInterface $loaded_original */
     $loadedRevisionId = \Drupal::state()->get('entity_test.loadedRevisionId');
     $this->assertEquals($entity->getRevisionId(), $loadedRevisionId);
     $this->assertNotEquals($loaded->getRevisionId(), $loadedRevisionId);

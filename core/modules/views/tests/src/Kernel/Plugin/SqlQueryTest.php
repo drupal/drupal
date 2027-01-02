@@ -51,7 +51,7 @@ class SqlQueryTest extends ViewsKernelTestBase {
 
     $view->initQuery();
     $view->execute();
-    /** @var \Drupal\Core\Database\Query\Select $query */
+    /** @var \Drupal\Core\Database\Query\Select $main_query */
     $main_query = $view->build_info['query'];
     /** @var \Drupal\Core\Database\Query\Select $count_query */
     $count_query = $view->build_info['count_query'];

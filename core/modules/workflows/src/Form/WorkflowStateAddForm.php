@@ -124,7 +124,7 @@ class WorkflowStateAddForm extends EntityForm {
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
     parent::validateForm($form, $form_state);
-    /** @var \Drupal\workflows\WorkflowTypeInterface $workflow_type */
+    /** @var \Drupal\workflows\WorkflowInterface $workflow */
     $workflow = $this->entity;
     $workflow_type = $workflow->getTypePlugin();
 

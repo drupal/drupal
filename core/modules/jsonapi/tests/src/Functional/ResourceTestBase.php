@@ -597,14 +597,14 @@ abstract class ResourceTestBase extends BrowserTestBase {
       if ($access_result->isAllowed()) {
         $cacheability->addCacheableDependency($entity);
         if ($entity instanceof FieldableEntityInterface) {
+          /** @var \Drupal\Core\Field\FieldItemListInterface $field_item_list */
           foreach ($entity as $field_name => $field_item_list) {
-            /** @var \Drupal\Core\Field\FieldItemListInterface $field_item_list */
             if (is_null($sparse_fieldset) || in_array($field_name, $sparse_fieldset)) {
               $field_access = static::entityFieldAccess($entity, $field_name, 'view', $account);
               $cacheability->addCacheableDependency($field_access);
               if ($field_access->isAllowed()) {
+                /** @var \Drupal\Core\Field\FieldItemInterface $field_item */
                 foreach ($field_item_list as $field_item) {
-                  /** @var \Drupal\Core\Field\FieldItemInterface $field_item */
                   foreach (TypedDataInternalPropertiesHelper::getNonInternalProperties($field_item) as $property) {
                     $cacheability->addCacheableDependency(CacheableMetadata::createFromObject($property));
                   }

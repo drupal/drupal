@@ -89,9 +89,9 @@ class LinkCollectionNormalizer extends NormalizerBase {
   public function normalize($object, $format = NULL, array $context = []): array|string|int|float|bool|\ArrayObject|NULL {
     assert($object instanceof LinkCollection);
     $normalized = [];
-    /** @var \Drupal\jsonapi\JsonApiResource\Link $link */
     foreach ($object as $key => $links) {
       $is_multiple = count($links) > 1;
+      /** @var \Drupal\jsonapi\JsonApiResource\Link $link */
       foreach ($links as $link) {
         $link_key = $is_multiple ? sprintf('%s--%s', $key, $this->hashByHref($link)) : $key;
         $attributes = $link->getTargetAttributes();

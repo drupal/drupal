@@ -71,7 +71,7 @@ class EntityTestBundleClassHooks {
     // Have multiple entity types share the same class as Entity Test.
     // This allows us to test that AmbiguousBundleClassException does not
     // get thrown when sharing classes.
-    /** @var \Drupal\Core\Entity\ContentEntityType $original_type */
+    /** @var \Drupal\Core\Entity\ContentEntityType $cloned_type */
     $cloned_type = clone $entity_types['entity_test'];
     $cloned_type->set('bundle_of', 'entity_test');
     $entity_types['shared_type'] = $cloned_type;

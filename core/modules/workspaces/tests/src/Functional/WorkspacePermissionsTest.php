@@ -46,8 +46,10 @@ class WorkspacePermissionsTest extends BrowserTestBase {
     // we don't have edit permissions.
     /** @var \Drupal\Core\Entity\EntityTypeManagerInterface $etm */
     $etm = \Drupal::service('entity_type.manager');
-    /** @var \Drupal\workspaces\WorkspaceInterface $bears */
+
     $entity_list = $etm->getStorage('workspace')->loadByProperties(['label' => 'Bears']);
+
+    /** @var \Drupal\workspaces\WorkspaceInterface $bears */
     $bears = current($entity_list);
 
     $this->drupalGet("/admin/config/workflow/workspaces/manage/{$bears->id()}/edit");

@@ -42,9 +42,9 @@ class ModuleAdminLinksHelper {
    */
   public function getModuleAdminLinks(string $module): array {
     // Cache the menu tree as it is expensive to load.
-    /** @var \Drupal\Core\Menu\MenuLinkTreeElement[]|false $menuTree */
     $cacheItem = $this->memoryCache->get(self::ADMIN_LINKS_MENU_TREE);
     if ($cacheItem) {
+      /** @var \Drupal\Core\Menu\MenuLinkTreeElement[] $menuTree */
       $menuTree = $cacheItem->data;
     }
     else {

@@ -165,7 +165,6 @@ final class ResourceVersionRouteEnhancer implements EnhancerInterface {
     /** @var \Drupal\Core\Entity\EntityInterface $entity */
     $entity = $defaults['entity'];
 
-    /** @var \Drupal\jsonapi\Revisions\VersionNegotiatorInterface $negotiator */
     $resolved_revision = $this->versionNegotiator->getRevision($entity, $resource_version_identifier);
     // Ensure none of the original entity cacheability is lost, especially the
     // query argument's cache context.

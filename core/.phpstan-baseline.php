@@ -3218,18 +3218,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Config/Entity/ConfigEntityUpdater.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entity of method Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityUpdater\\:\\:doOne\\(\\) expects Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityInterface, Drupal\\\\Core\\\\Entity\\\\EntityInterface given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/Entity/ConfigEntityUpdater.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$entity in PHPDoc tag @var does not match assigned variable \\$entities\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Config/Entity/ConfigEntityUpdater.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Config\\\\Entity\\\\DraggableListBuilder\\:\\:submitForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -15490,12 +15478,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/comment/src/Hook/CommentHooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$view_display in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$field, \\$component$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/src/Hook/CommentHooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\comment\\\\Plugin\\\\EntityReferenceSelection\\\\CommentSelection\\:\\:entityQueryAlter\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -17416,12 +17398,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationStateTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$role in PHPDoc tag @var does not match assigned variable \\$role_id\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Functional/ModerationStateTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\workflows\\\\WorkflowTypeInterface\\:\\:addEntityTypeAndBundle\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -17512,12 +17488,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateStorageSchemaTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$info\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:\\$langcode\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -17584,20 +17554,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Drupal\\\\Tests\\\\content_moderation\\\\Kernel\\\\ContentModerationStateTest\\:\\:createEntity\\(\\) should return Drupal\\\\Core\\\\Entity\\\\ContentEntityInterface but returns Drupal\\\\Core\\\\Entity\\\\EntityInterface\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$revision_id of method Drupal\\\\Tests\\\\content_moderation\\\\Kernel\\\\ContentModerationStateTest\\:\\:reloadEntity\\(\\) expects bool\\|int, string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$entity in PHPDoc tag @var does not match assigned variable \\$entity_storage\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/content_moderation/tests/src/Kernel/ContentModerationStateTest.php',
 ];
@@ -19436,12 +19394,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/field/tests/modules/field_test/src/Form/NestedEntityTestForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$entity_types in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$entity_type, \\$translatable$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/field/tests/modules/field_test/src/Hook/FieldTestEntityHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\field_test\\\\Plugin\\\\Field\\\\FieldFormatter\\\\TestFieldApplicableFormatter\\:\\:viewElements\\(\\) should return array\\<int, array\\<int\\|string, mixed\\>\\> but returns array\\<string, string\\>\\.$#',
@@ -23422,12 +23374,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/src/Controller/EntityResource.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$field_list in PHPDoc tag @var does not match assigned variable \\$resource_relationship\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/Controller/EntityResource.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$include_parameter in empty\\(\\) always exists and is not falsy\\.$#',
 	'identifier' => 'empty.variable',
 	'count' => 1,
@@ -23686,12 +23632,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/src/JsonApiResource/ResourceObject.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$entity in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$input, \\$field_name, \\$field_value$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/JsonApiResource/ResourceObject.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\jsonapi\\\\JsonApiResource\\\\ResourceObjectData\\:\\:getOmissions\\(\\) should return static\\(Drupal\\\\jsonapi\\\\JsonApiResource\\\\ResourceObjectData\\) but returns Drupal\\\\jsonapi\\\\JsonApiResource\\\\OmittedData\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -23878,12 +23818,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/jsonapi/src/Normalizer/LinkCollectionNormalizer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$link in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$object, \\$key, \\$links$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/Normalizer/LinkCollectionNormalizer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Symfony\\\\Component\\\\Serializer\\\\SerializerInterface\\:\\:normalize\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 2,
@@ -24014,12 +23948,6 @@ $ignoreErrors[] = [
 	'identifier' => 'varTag.nativeType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/jsonapi/src/ResourceType/ResourceTypeRepository.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$negotiator in PHPDoc tag @var does not match assigned variable \\$resolved_revision\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/src/Revisions/ResourceVersionRouteEnhancer.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\jsonapi\\\\Revisions\\\\VersionById\\:\\:getRevisionId\\(\\) should return int but returns string\\.$#',
@@ -24638,12 +24566,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$created_entity might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/ResourceTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$field_item in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$property$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/jsonapi/tests/src/Functional/ResourceTestBase.php',
 ];
@@ -25926,12 +25848,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/layout_builder/src/EventSubscriber/SetInlineBlockDependency.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\:\\:\\$section\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/Field/LayoutSectionItemList.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\layout_builder\\\\Field\\\\LayoutSectionItemList\\:\\:preSave\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -25940,12 +25856,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc type array\\<Drupal\\\\layout_builder\\\\Plugin\\\\Field\\\\FieldType\\\\LayoutSectionItem\\> of property Drupal\\\\layout_builder\\\\Field\\\\LayoutSectionItemList\\:\\:\\$list is not covariant with PHPDoc type array\\<int, Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\> of overridden property Drupal\\\\Core\\\\Field\\\\FieldItemList\\<Drupal\\\\Core\\\\Field\\\\FieldItemInterface\\>\\:\\:\\$list\\.$#',
 	'identifier' => 'property.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/Field/LayoutSectionItemList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$item in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$sections, \\$section$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/layout_builder/src/Field/LayoutSectionItemList.php',
 ];
@@ -31824,12 +31734,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/navigation/src/Hook/NavigationHooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$link in PHPDoc tag @var does not match assigned variable \\$first_link\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/navigation/src/Menu/NavigationMenuLinkTree.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Direct injection of entity storage via \\$menuStorage is not recommended\\. Inject Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface and call getStorage\\(\\) at the call\\-site instead\\.$#',
 	'identifier' => 'drupal.entityStorageDirectInjection',
 	'count' => 1,
@@ -35214,12 +35118,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/serialization/src/Normalizer/ContentEntityNormalizer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$entity in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$name, \\$field_items$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/serialization/src/Normalizer/ContentEntityNormalizer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Type mixed in generic type ArrayObject\\<mixed, mixed\\> in PHPDoc tag @return is not subtype of template type TKey of \\(int\\|string\\) of class ArrayObject\\.$#',
 	'identifier' => 'generics.notSubtype',
 	'count' => 1,
@@ -36240,12 +36138,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/src/MenuAccessControlHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$menuTree in PHPDoc tag @var does not match assigned variable \\$cacheItem\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/src/ModuleAdminLinksHelper.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\system\\\\PathBasedBreadcrumbBuilder\\:\\:getRequestForPath\\(\\) should return Symfony\\\\Component\\\\HttpFoundation\\\\Request but returns null\\.$#',
 	'identifier' => 'return.type',
 	'count' => 4,
@@ -37026,12 +36918,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/system/tests/modules/entity_test/src/Hook/EntityTestHooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$entity_types in PHPDoc tag @var does not match any variable in the foreach loop\\: \\$entity_type$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/modules/entity_test/src/Hook/EntityTestHooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\entity_test\\\\Plugin\\\\Field\\\\ComputedReferenceTestFieldItemList\\:\\:computeValue\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -37366,12 +37252,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/modules/entity_test/update/entity_definition_updates_8002.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$original_type in PHPDoc tag @var does not match assigned variable \\$cloned_type\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/modules/entity_test_bundle_class/src/Hook/EntityTestBundleClassHooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\entity_test_operation\\\\Hook\\\\EntityTestOperationHooks\\:\\:entityOperation\\(\\) implements hook_entity_operation but is missing the CacheableMetadata parameter added in Drupal 11\\.3\\. Update the signature to include \\\\Drupal\\\\Core\\\\Cache\\\\CacheableMetadata \\$cacheability as the second parameter\\.$#',
@@ -42628,18 +42508,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/src/EventSubscriber/RouteSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\:\\:getTableMapping\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/src/EventSubscriber/ViewsEntitySchemaSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\:\\:setEntityType\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/src/EventSubscriber/ViewsEntitySchemaSubscriber.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\views\\\\EventSubscriber\\\\ViewsEntitySchemaSubscriber\\:\\:baseTableRename\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -42708,12 +42576,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\views\\\\EventSubscriber\\\\ViewsEntitySchemaSubscriber\\:\\:revisionRemoval\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/src/EventSubscriber/ViewsEntitySchemaSubscriber.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$storage in PHPDoc tag @var does not match assigned variable \\$entity_type_id\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/views/src/EventSubscriber/ViewsEntitySchemaSubscriber.php',
 ];
@@ -50422,12 +50284,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Entity/ViewValidationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$view in PHPDoc tag @var does not match assigned variable \\$entity_storage\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/views/tests/src/Kernel/EventSubscriber/ViewsEntitySchemaSubscriberIntegrationTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\views\\\\Kernel\\\\Handler\\\\AreaEmptyTest\\:\\:viewsData\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -50916,12 +50772,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\views\\\\Kernel\\\\Plugin\\\\SqlQueryTest\\:\\:viewsData\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Plugin/SqlQueryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$query in PHPDoc tag @var does not match assigned variable \\$main_query\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/views/tests/src/Kernel/Plugin/SqlQueryTest.php',
 ];
@@ -52504,12 +52354,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowEditForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTypePlugin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateAddForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\workflows\\\\Form\\\\WorkflowStateAddForm\\:\\:copyFormValuesToEntity\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -52534,22 +52378,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateAddForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$workflow_type in PHPDoc tag @var does not match assigned variable \\$workflow\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateAddForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\workflows\\\\Form\\\\WorkflowStateDeleteForm\\:\\:submitForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateDeleteForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getTypePlugin\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateEditForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\workflows\\\\Form\\\\WorkflowStateEditForm\\:\\:copyFormValuesToEntity\\(\\) has no return type specified\\.$#',
@@ -52572,12 +52404,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\workflows\\\\Form\\\\WorkflowStateEditForm\\:\\:validateForm\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateEditForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$workflow_type in PHPDoc tag @var does not match assigned variable \\$workflow\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workflows/src/Form/WorkflowStateEditForm.php',
 ];
@@ -53448,12 +53274,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\workspaces\\\\Functional\\\\WorkspacePermissionsTest\\:\\:switchToWorkspace\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/WorkspacePermissionsTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$bears in PHPDoc tag @var does not match assigned variable \\$entity_list\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/workspaces/tests/src/Functional/WorkspacePermissionsTest.php',
 ];
@@ -56058,12 +55878,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionTranslationTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$loaded_original in PHPDoc tag @var does not match assigned variable \\$loadedRevisionId\\.$#',
-	'identifier' => 'varTag.differentVariable',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityRevisionsTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityStorageInterface\\:\\:getTableMapping\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -58196,12 +58010,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @var with type Drupal\\\\node\\\\NodeInterface\\|Prophecy\\\\Prophecy\\\\ObjectProphecy is not subtype of native type Prophecy\\\\Prophecy\\\\ObjectProphecy\\.$#',
 	'identifier' => 'varTag.nativeType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityAccessCheckTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$route_match in PHPDoc tag @var does not match assigned variable \\$node\\.$#',
-	'identifier' => 'varTag.differentVariable',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityAccessCheckTest.php',
 ];

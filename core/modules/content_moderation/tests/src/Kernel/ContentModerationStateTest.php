@@ -794,8 +794,8 @@ class ContentModerationStateTest extends KernelTestBase {
       $workflow->save();
     }
 
-    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity_storage = $this->entityTypeManager->getStorage($entity_type_id);
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity = $entity_storage->create([
       $entity_type->getKey('label') => 'Test title',
       $entity_type->getKey('bundle') => $bundle_id,
@@ -803,7 +803,8 @@ class ContentModerationStateTest extends KernelTestBase {
     ]);
     // Make sure we add values for all of the required fields.
     if ($entity_type_id == 'block_content') {
-      $entity->info = $this->randomString();
+      /** @var \Drupal\block_content\BlockContentInterface $entity */
+      $entity->setInfo($this->randomString());
     }
 
     $entity->save();

@@ -124,8 +124,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->renameBaseTable();
     $this->applyEntityUpdates('entity_test_update');
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test');
 
     // Ensure the base table got renamed, so also the views fields.
@@ -159,8 +159,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->renameDataTable();
     $this->applyEntityUpdates('entity_test_update');
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_data');
 
     // Ensure the data table got renamed, so also the views fields.
@@ -182,8 +182,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
   public function testRevisionBaseTableRename(): void {
     $this->updateEntityTypeToRevisionable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_revision');
     $this->assertEquals('entity_test_update_revision', $view->get('base_table'));
     $display = $view->getDisplay('default');
@@ -193,8 +193,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->renameRevisionBaseTable();
     $this->applyEntityUpdates('entity_test_update');
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_revision');
 
     // Ensure the base table got renamed, so also the views fields.
@@ -215,8 +215,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
   public function testRevisionDataTableRename(): void {
     $this->updateEntityTypeToRevisionableAndTranslatable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_revision');
     $this->assertEquals('entity_test_update_revision', $view->get('base_table'));
     $display = $view->getDisplay('default');
@@ -226,8 +226,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->renameRevisionDataTable();
     $this->applyEntityUpdates('entity_test_update');
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_revision');
 
     // Ensure the base table got renamed, so also the views fields.
@@ -249,8 +249,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
   public function testDataTableAddition(): void {
     $this->updateEntityTypeToTranslatable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test');
 
     // Ensure the data table got renamed, so also the views fields.
@@ -271,8 +271,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
   public function testRevisionEnabling(): void {
     $this->updateEntityTypeToRevisionable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test');
 
     // Ensure that nothing happens.
@@ -292,8 +292,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->updateEntityTypeToRevisionable(TRUE);
     $this->updateEntityTypeToNotRevisionable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test_revision');
 
     $this->assertFalse($view->status());
@@ -465,8 +465,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     \Drupal::state()->set('entity_test_update.throw_view_exception', 'test_view_entity_test');
     $this->applyEntityUpdates('entity_test_update');
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load('test_view_entity_test');
 
     // Check that the table names were not updated automatically for the
@@ -504,8 +504,8 @@ class ViewsEntitySchemaSubscriberIntegrationTest extends ViewsKernelTestBase {
     $this->state->set('views_test_config.broken_view', $view_id);
     $this->updateEntityTypeToTranslatable(TRUE);
 
-    /** @var \Drupal\views\Entity\View $view */
     $entity_storage = $this->entityTypeManager->getStorage('view');
+    /** @var \Drupal\views\Entity\View $view */
     $view = $entity_storage->load($view_id);
 
     // The broken handler should have been removed.

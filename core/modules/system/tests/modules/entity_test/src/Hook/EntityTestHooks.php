@@ -47,7 +47,6 @@ class EntityTestHooks {
   #[Hook('entity_type_alter')]
   public function entityTypeAlter(array &$entity_types) : void {
     $state = \Drupal::state();
-    /** @var \Drupal\Core\Entity\EntityTypeInterface[] $entity_types */
     foreach (EntityTestHelper::getEntityTypes() as $entity_type) {
       // Optionally specify a translation handler for testing translations.
       if ($state->get('entity_test.translation')) {

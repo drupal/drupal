@@ -17,7 +17,6 @@ class FieldTestEntityHooks {
    */
   #[Hook('entity_type_alter')]
   public function entityTypeAlter(array &$entity_types) : void {
-    /** @var \Drupal\Core\Entity\EntityTypeInterface[] $entity_types */
     foreach (FieldTestHelper::entityInfoTranslatable() as $entity_type => $translatable) {
       $entity_types[$entity_type]->set('translatable', $translatable);
     }

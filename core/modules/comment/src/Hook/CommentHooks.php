@@ -444,9 +444,9 @@ class CommentHooks {
     }
     // Disable the comment field formatter when the used view display is
     // disabled.
+    /** @var \Drupal\Core\Entity\Display\EntityViewDisplayInterface $view_display */
     foreach ($storage->loadMultiple() as $view_display) {
       $changed = FALSE;
-      /** @var \Drupal\Core\Entity\Display\EntityViewDisplayInterface $view_display */
       foreach ($view_display->getComponents() as $field => $component) {
         if (isset($component['type']) && $component['type'] === 'comment_default') {
           if ($component['settings']['view_mode'] === $display->getMode()) {

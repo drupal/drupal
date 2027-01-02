@@ -48,7 +48,6 @@ class EntityAccessCheckTest extends UnitTestCase {
     /** @var \Drupal\Core\Session\AccountInterface $account */
     $account = $this->prophesize(AccountInterface::class)->reveal();
 
-    /** @var \Drupal\node\NodeInterface|\Prophecy\Prophecy\ObjectProphecy $route_match */
     $node = $this->prophesize(NodeInterface::class);
     $node->access('update', $account, TRUE)->willReturn(AccessResult::allowed());
     $node = $node->reveal();

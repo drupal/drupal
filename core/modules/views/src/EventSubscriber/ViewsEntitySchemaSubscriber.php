@@ -332,8 +332,8 @@ class ViewsEntitySchemaSubscriber implements EntityTypeListenerInterface, EventS
    *   The base table.
    */
   protected function dataTableAddition($all_views, EntityTypeInterface $entity_type, $new_data_table, $base_table) {
-    /** @var \Drupal\Core\Entity\Sql\SqlContentEntityStorage $storage */
     $entity_type_id = $entity_type->id();
+    /** @var \Drupal\Core\Entity\Sql\SqlContentEntityStorage $storage */
     $storage = $this->entityTypeManager->getStorage($entity_type_id);
     $storage->setEntityType($entity_type);
     $table_mapping = $storage->getTableMapping();
