@@ -20,9 +20,6 @@ class MemoryBackendTest extends GenericCacheBackendUnitTestBase {
 
   /**
    * Creates a new instance of MemoryBackend.
-   *
-   * @return \Drupal\Core\Cache\CacheBackendInterface
-   *   A new MemoryBackend object.
    */
   protected function createCacheBackend($bin): MemoryBackend {
     $backend = new MemoryBackend(\Drupal::service(TimeInterface::class));

@@ -101,7 +101,7 @@ class MenuUiUtility {
    * @param \Drupal\node\NodeInterface $node
    *   The node entity.
    *
-   * @return array|bool
+   * @return array|false
    *   An array that contains default values for the menu link form. FALSE as
    *   a fallback.
    */

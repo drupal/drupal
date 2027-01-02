@@ -36,9 +36,6 @@ class ConfigEntityTypeTest extends UnitTestCase {
    *
    * @param array $definition
    *   An array of values to use for the ConfigEntityType.
-   *
-   * @return \Drupal\Core\Config\Entity\ConfigEntityTypeInterface
-   *   The ConfigEntityType object.
    */
   protected function setUpConfigEntityType(array $definition): ConfigEntityType {
     if (!isset($definition['id'])) {

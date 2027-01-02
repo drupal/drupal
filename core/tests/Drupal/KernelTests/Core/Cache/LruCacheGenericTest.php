@@ -25,9 +25,6 @@ class LruCacheGenericTest extends GenericCacheBackendUnitTestBase {
 
   /**
    * Creates a new instance of LruMemoryCache.
-   *
-   * @return \Drupal\Core\Cache\CacheBackendInterface
-   *   A new MemoryBackend object.
    */
   protected function createCacheBackend($bin): LruMemoryCache {
     $backend = new LruMemoryCache(\Drupal::service(TimeInterface::class), 300);

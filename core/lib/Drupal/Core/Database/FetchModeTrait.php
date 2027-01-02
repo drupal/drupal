@@ -28,7 +28,7 @@ trait FetchModeTrait {
    * @param array $rowAssoc
    *   A row of data in associative format.
    *
-   * @return object
+   * @return \stdClass
    *   The row in object format.
    */
   protected function assocToObj(array $rowAssoc): \stdClass {

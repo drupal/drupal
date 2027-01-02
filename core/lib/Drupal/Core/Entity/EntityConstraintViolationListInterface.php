@@ -56,7 +56,7 @@ interface EntityConstraintViolationListInterface extends ConstraintViolationList
    * @param string|string[] $codes
    *   The codes to find.
    *
-   * @return \Drupal\Core\Entity\EntityConstraintViolationListInterface
+   * @return static
    *   A list of violations of the given fields.
    */
   public function findByCodes(string|array $codes): static;

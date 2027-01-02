@@ -25,9 +25,6 @@ class UserSessionTest extends UnitTestCase {
    *   The rids of the user.
    * @param bool $authenticated
    *   TRUE if it is an authenticated user.
-   *
-   * @return \Drupal\Core\Session\AccountInterface
-   *   The created user session.
    */
   protected function createUserSession(array $rids = [], $authenticated = FALSE): UserSession {
     array_unshift($rids, $authenticated ? RoleInterface::AUTHENTICATED_ID : RoleInterface::ANONYMOUS_ID);

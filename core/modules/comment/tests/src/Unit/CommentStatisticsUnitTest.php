@@ -107,7 +107,7 @@ class CommentStatisticsUnitTest extends UnitTestCase {
   /**
    * Return value callback for fetchObject() function on mocked object.
    *
-   * @return bool|string
+   * @return false|string
    *   'Something' on first, 'something-else' on second and FALSE for the
    *   other calls to function.
    */

@@ -45,9 +45,6 @@ class ComponentValidatorTest extends UnitTestCase {
 
   /**
    * Data provider with valid component definitions.
-   *
-   * @return array
-   *   The data.
    */
   public static function dataProviderValidateDefinitionValid(): \Generator {
     $data = array_map(

@@ -177,7 +177,7 @@ class BackendCompilerPassTest extends UnitTestCase {
    * This mock won't declare a driver nor databaseType to ensure no invalid
    * aliases are set.
    *
-   * @return \Symfony\Component\DependencyInjection\ContainerBuilder
+   * @return \Symfony\Component\DependencyInjection\ContainerBuilder&\PHPUnit\Framework\MockObject\MockObject
    *   The container with a mock database service in it.
    */
   protected function getMockDriverContainerWithNullDriverBackend(): ContainerBuilder&MockObject {
@@ -211,7 +211,7 @@ class BackendCompilerPassTest extends UnitTestCase {
    * This mock container has a default_backend parameter and a dot-prefixed
    * service to verify the right aliases are set.
    *
-   * @return \Symfony\Component\DependencyInjection\ContainerBuilder
+   * @return \Symfony\Component\DependencyInjection\ContainerBuilder&\PHPUnit\Framework\MockObject\MockObject
    *   The container with a mock database service in it.
    */
   protected function getMockDriverContainerWithDefaultBackendParameterArgumentAndDotPrefixedService(): ContainerBuilder&MockObject {

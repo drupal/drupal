@@ -173,8 +173,8 @@ class Renderer implements RendererInterface {
    * @param array $placeholder_element
    *   The placeholder element render array.
    *
-   * @return \Drupal\Component\Render\MarkupInterface|string
-   *   The rendered HTML.
+   * @return array
+   *   The render array with the replaced placeholder.
    */
   protected function doReplacePlaceholder(string $placeholder, string|MarkupInterface $markup, array $elements, array $placeholder_element): array {
     // Replace the placeholder with its rendered markup, and merge its

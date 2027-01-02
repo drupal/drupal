@@ -323,7 +323,7 @@ class AliasManagerTest extends UnitTestCase {
   /**
    * Sets up the current language.
    *
-   * @return \Drupal\Core\Language\LanguageInterface
+   * @return \Drupal\Core\Language\Language
    *   The current language object.
    */
   protected function setUpCurrentLanguage(): Language {

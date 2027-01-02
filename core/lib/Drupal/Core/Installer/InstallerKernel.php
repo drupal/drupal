@@ -225,7 +225,7 @@ class InstallerKernel extends DrupalKernel {
   /**
    * Gets the profile to be installed.
    *
-   * @return string|null|\Drupal\Core\Extension\Extension
+   * @return false|null|\Drupal\Core\Extension\Extension
    *   Returns NULL if no profile was selected or FALSE if the site has no
    *   profile, or the profile extension object with the profile info added.
    *

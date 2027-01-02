@@ -4028,24 +4028,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Database/Statement/PdoResult.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Database/Statement/PrefetchedResult.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Database/Statement/ResultBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Database/Statement/StatementBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Database\\\\Connection\\:\\:prepare\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -4158,12 +4140,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/DefaultContent/Command/ContentExportCommand.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type array\\<null\\>\\|string\\|Stringable is not subtype of native type array\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/DefaultContent/PreImportEvent.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Storing entity storage as a class property is not recommended\\. Call Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getStorage\\(\\) at the call\\-site instead\\.$#',
@@ -5388,12 +5364,6 @@ $ignoreErrors[] = [
 	'identifier' => 'missingType.return',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Entity/EntityConstraintViolationList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Entity\\\\EntityConstraintViolationListInterface is not subtype of native type static\\(Drupal\\\\Core\\\\Entity\\\\EntityConstraintViolationListInterface\\)\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Entity/EntityConstraintViolationListInterface.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Entity\\\\EntityDefinitionUpdateManager\\:\\:clearCachedDefinitions\\(\\) has no return type specified\\.$#',
@@ -9878,12 +9848,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Installer/InstallerKernel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Extension\\\\Extension\\|string\\|null is not subtype of native type Drupal\\\\Core\\\\Extension\\\\Extension\\|false\\|null\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Installer/InstallerKernel.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Core\\\\DrupalKernel\\:\\:\\$configStorage \\(Drupal\\\\Core\\\\Config\\\\StorageInterface\\) does not accept null\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -11780,12 +11744,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Render/Renderer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Component\\\\Render\\\\MarkupInterface\\|string is incompatible with native type array\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Render/Renderer.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static property Drupal\\\\Core\\\\Render\\\\Renderer\\:\\:\\$contextCollection \\(array\\<Drupal\\\\Core\\\\Render\\\\RenderContext\\>\\) does not accept SplObjectStorage\\<object, mixed\\>\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -11842,12 +11800,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method RecursiveIterator\\:\\:getSubPath\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Routing/AttributeRouteDiscovery.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type iterable\\<int, Symfony\\\\Component\\\\Routing\\\\Attribute\\\\Route\\> is not subtype of native type Generator\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/lib/Drupal/Core/Routing/AttributeRouteDiscovery.php',
 ];
@@ -15778,12 +15730,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/comment/tests/src/Functional/CommentLinksTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type int is incompatible with native type string\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/tests/src/Functional/CommentNonNodeTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$uri on object\\|false\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 1,
@@ -15986,12 +15932,6 @@ $ignoreErrors[] = [
 	'identifier' => 'drupal.entityStoragePropertyAssignment',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/comment/tests/src/Kernel/Views/CommentViewsKernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type bool\\|string is not subtype of native type string\\|false\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/comment/tests/src/Unit/CommentStatisticsUnitTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entities of method Drupal\\\\comment\\\\CommentStatisticsInterface\\:\\:read\\(\\) expects array\\<Drupal\\\\Core\\\\Entity\\\\EntityInterface\\>, array\\<int, string\\> given\\.$#',
@@ -25896,12 +25836,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/layout_builder/src/Form/ConfigureSectionForm.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Layout\\\\LayoutInterface\\|Drupal\\\\Core\\\\Plugin\\\\PluginFormInterface is not subtype of native type Drupal\\\\Core\\\\Layout\\\\LayoutInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/layout_builder/src/Form/ConfigureSectionForm.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\layout_builder\\\\Form\\\\DefaultsEntityForm\\:\\:redirectOnSubmit\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -30072,12 +30006,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/menu_ui/src/MenuListBuilder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type array\\|bool is not subtype of native type array\\|false\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/menu_ui/src/MenuUiUtility.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$entity in PHPDoc tag @var does not exist\\.$#',
 	'identifier' => 'varTag.variableNotFound',
 	'count' => 1,
@@ -31698,12 +31626,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/mysqli/src/Driver/Database/mysqli/Install/Tasks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/mysqli/src/Driver/Database/mysqli/Result.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Database\\\\Connection\\:\\:isMariaDb\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -33306,12 +33228,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/modules/package_manager_test_validation/src/EventSubscriber/TestSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Build/TemplateProjectTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Build\\\\TemplateProjectTestBase\\:\\:assertNoFailureMarker\\(\\) through static\\:\\:\\.$#',
 	'identifier' => 'staticClassAccess.privateMethod',
 	'count' => 1,
@@ -33848,12 +33764,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\path_alias\\\\AliasPrefixListInterface\\:\\:method\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/path_alias/tests/src/Unit/AliasManagerTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Language\\\\LanguageInterface is not subtype of native type Drupal\\\\Core\\\\Language\\\\Language\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/path_alias/tests/src/Unit/AliasManagerTest.php',
 ];
@@ -40220,12 +40130,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^PHPDoc tag @param for parameter \\$invalid_value with type mixed is not subtype of native type stdClass\\|string\\.$#',
 	'identifier' => 'parameter.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/update/tests/src/Unit/ProjectReleaseTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type mixed is not subtype of native type array\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/update/tests/src/Unit/ProjectReleaseTest.php',
 ];
@@ -49990,12 +49894,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/views/tests/src/Functional/Handler/FieldWebTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type array is incompatible with native type SimpleXMLElement\\|null\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/views/tests/src/Functional/Handler/FieldWebTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\TraversableTypedDataInterface\\:\\:get\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -54756,30 +54654,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/GenericCacheBackendUnitTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Cache\\\\CacheBackendInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\MemoryCache\\\\LruMemoryCache\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/LruCacheGenericTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Cache\\\\CacheBackendInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\MemoryBackend\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/MemoryBackendTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Cache\\\\CacheBackendInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\MemoryCache\\\\MemoryCache\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/MemoryCacheGenericTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Cache\\\\CacheBackendInterface is not subtype of native type Drupal\\\\Core\\\\Cache\\\\PhpBackend\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Cache/PhpBackendTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityInterface\\:\\:getArrayProperty\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -55974,12 +55848,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityTypeConstraintsTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Entity\\\\EntityTypeInterface is not subtype of native type Drupal\\\\Core\\\\Entity\\\\EntityType\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/Core/Entity/EntityTypeTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\TypedData\\\\DataDefinitionInterface\\:\\:getItemDefinition\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -56952,18 +56820,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type SimpleXMLElement\\|false is not subtype of native type SimpleXMLElement\\|null\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/KernelTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\KernelTests\\\\KernelTestBase\\:\\:\\$htmlOutputTestId \\(int\\) does not accept string\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 2,
@@ -56984,12 +56840,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to protected method routeProviderRouteCompare\\(\\) of class Drupal\\\\Core\\\\Routing\\\\RouteProvider\\.$#',
 	'identifier' => 'method.protected',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/KernelTests/RouteProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Routing\\\\PreloadableRouteProviderInterface\\|Symfony\\\\Component\\\\EventDispatcher\\\\EventSubscriberInterface is not subtype of native type Drupal\\\\Core\\\\Routing\\\\RouteProvider\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/KernelTests/RouteProvider.php',
 ];
@@ -57128,12 +56978,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\TestSite\\\\Commands\\\\TestSiteInstallCommand\\:\\:writeSettings\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php',
 ];
@@ -57290,12 +57134,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\BrowserTestBase\\:\\:writeSettings\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/BrowserTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/BrowserTestBase.php',
 ];
@@ -57744,12 +57582,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Config/Entity/ConfigEntityStorageTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityTypeInterface is not subtype of native type Drupal\\\\Core\\\\Config\\\\Entity\\\\ConfigEntityType\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Config/Entity/ConfigEntityTypeTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:expects\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -57874,12 +57706,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Datetime/DrupalDateTimeTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Symfony\\\\Component\\\\DependencyInjection\\\\ContainerBuilder is not subtype of native type PHPUnit\\\\Framework\\\\MockObject\\\\MockObject&Symfony\\\\Component\\\\DependencyInjection\\\\ContainerBuilder\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/DependencyInjection/Compiler/BackendCompilerPassTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\Core\\\\DependencyInjection\\\\Container\\:\\:getAlias\\(\\)\\.$#',
@@ -58116,12 +57942,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityFieldManagerTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Prophecy\\\\Prophecy\\\\ProphecyInterface\\<Drupal\\\\Core\\\\Field\\\\FieldStorageDefinitionInterface\\> is not subtype of native type Drupal\\\\Core\\\\Field\\\\FieldStorageDefinitionInterface\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityFieldManagerTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entity_type_id of method Drupal\\\\Core\\\\Entity\\\\EntityTypeManagerInterface\\:\\:getDefinition\\(\\) expects string, Prophecy\\\\Argument\\\\Token\\\\TypeToken given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -58318,12 +58138,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityTypeRepositoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Entity\\\\EntityTypeInterface is not subtype of native type Drupal\\\\Core\\\\Entity\\\\EntityType\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Entity/EntityTypeTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method willReturn\\(\\) on array\\.$#',
@@ -59352,12 +59166,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Routing/UrlGeneratorTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Session\\\\AccessPolicyProcessorInterface is not subtype of native type Drupal\\\\Core\\\\Session\\\\AccessPolicyProcessor\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Session/AccessPolicyProcessorTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Drupal\\\\Tests\\\\Core\\\\Session\\\\PermissionsHashGeneratorTest\\:\\:\\$account1 \\(Drupal\\\\Core\\\\Session\\\\AccountInterface\\) does not accept Prophecy\\\\Prophecy\\\\ObjectProphecy\\<Drupal\\\\Core\\\\Session\\\\AccountInterface\\>\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
@@ -59380,12 +59188,6 @@ $ignoreErrors[] = [
 	'identifier' => 'arguments.count',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Session/UserRolesAccessPolicyTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type Drupal\\\\Core\\\\Session\\\\AccountInterface is not subtype of native type Drupal\\\\Core\\\\Session\\\\UserSession\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Session/UserSessionTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method PHPUnit\\\\Framework\\\\MockObject\\\\Stub&SessionHandlerInterface\\:\\:expects\\(\\)\\.$#',
@@ -59526,12 +59328,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Test/AssertContentTraitTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type SimpleXMLElement\\|false is not subtype of native type SimpleXMLElement\\|null\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Test/AssertContentTraitTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$test_class of method Drupal\\\\Core\\\\Test\\\\PhpUnitTestRunner\\:\\:processPhpUnitOnSingleTestClassOutcome\\(\\) expects class\\-string, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -59542,12 +59338,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Test/WebAssertTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type iterable is not subtype of native type Iterator\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Test/XdebugRequestTraitTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method shouldNotBeCalled\\(\\) on bool\\.$#',
@@ -59566,12 +59356,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Theme/AjaxBasePageNegotiatorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type array is incompatible with native type Generator\\.$#',
-	'identifier' => 'return.phpDocType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Theme/Component/ComponentValidatorTest.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$constraint of method JsonSchema\\\\Constraints\\\\BaseConstraint\\:\\:addError\\(\\) expects JsonSchema\\\\ConstraintError, string given\\.$#',
@@ -59778,12 +59562,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\UnitTestCase\\:\\:getClassResolverStub\\(\\) should return Drupal\\\\Core\\\\DependencyInjection\\\\ClassResolverInterface&PHPUnit\\\\Framework\\\\MockObject\\\\MockObject but returns Drupal\\\\Core\\\\DependencyInjection\\\\ClassResolverInterface&PHPUnit\\\\Framework\\\\MockObject\\\\Stub\\.$#',
 	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/UnitTestCase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^PHPDoc tag @return with type object is not subtype of native type stdClass\\.$#',
-	'identifier' => 'return.phpDocType',
 	'count' => 1,
 	'path' => __DIR__ . '/tests/Drupal/Tests/UnitTestCase.php',
 ];

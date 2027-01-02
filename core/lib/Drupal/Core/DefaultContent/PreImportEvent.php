@@ -60,7 +60,7 @@ final class PreImportEvent extends Event {
   /**
    * Returns the list of entity UUIDs that should not be imported.
    *
-   * @return string|\Stringable|null[]
+   * @return array<string, string|\Stringable|null>
    *   An array whose keys are the UUIDs of the entities that should not be
    *   imported, and the values are either a short explanation of why that
    *   entity was skipped, or NULL if no explanation was given.

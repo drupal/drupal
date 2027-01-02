@@ -199,7 +199,7 @@ class FieldWebTest extends ViewTestBase {
    * @param string $content
    *   The html to parse.
    *
-   * @return array
+   * @return \SimpleXMLElement|null
    *   An array containing simplexml objects.
    */
   protected function parseContent($content): ?\SimpleXMLElement {

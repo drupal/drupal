@@ -37,8 +37,8 @@ class XdebugRequestTraitTest extends UnitTestCase {
   /**
    * Provides data to test extracting Xdebug cookies from a request.
    *
-   * @return iterable
-   *   Test scenarios.
+   * @return \Iterator
+   *   The test scenarios.
    */
   public static function extractCookiesDataProvider(): \Iterator {
     yield 'no XDEBUG_CONFIG' => [[], []];

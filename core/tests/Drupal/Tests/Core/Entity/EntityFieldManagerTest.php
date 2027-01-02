@@ -599,9 +599,6 @@ class EntityFieldManagerTest extends UnitTestCase {
    * @param array $entity_keys
    *   (optional) An array of entity keys for the mocked entity type. Defaults
    *   to an empty array.
-   *
-   * @return \Prophecy\Prophecy\ProphecyInterface<\Drupal\Core\Field\FieldStorageDefinitionInterface>
-   *   A field definition object.
    */
   protected function setUpEntityWithFieldDefinition($custom_invoke_all = FALSE, $field_definition_id = 'id', $entity_keys = []): FieldStorageDefinitionInterface {
     $field_type_manager = $this->prophesize(FieldTypePluginManagerInterface::class);

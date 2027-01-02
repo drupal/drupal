@@ -22,9 +22,6 @@ trait LanguageTestTrait {
    * @param string $langcode
    *   The language code to use to create the object.
    *
-   * @return \Drupal\language\ConfigurableLanguageInterface
-   *   The created language.
-   *
    * @see \Drupal\Core\Language\LanguageManager::getStandardLanguageList()
    */
   public static function createLanguageFromLangcode(string $langcode): ConfigurableLanguageInterface {

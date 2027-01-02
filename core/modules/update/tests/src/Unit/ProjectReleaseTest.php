@@ -61,9 +61,6 @@ class ProjectReleaseTest extends UnitTestCase {
 
   /**
    * Data provider for testCreateFromArray().
-   *
-   * @return mixed
-   *   Test cases for testCreateFromArray().
    */
   public static function providerCreateFromArray(): array {
     return [

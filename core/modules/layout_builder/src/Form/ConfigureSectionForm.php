@@ -235,9 +235,6 @@ class ConfigureSectionForm extends FormBase implements WorkspaceDynamicSafeFormI
 
   /**
    * Retrieves the layout being modified by the form.
-   *
-   * @return \Drupal\Core\Layout\LayoutInterface|\Drupal\Core\Plugin\PluginFormInterface
-   *   The layout for the current form.
    */
   public function getCurrentLayout(): LayoutInterface {
     return $this->layout;

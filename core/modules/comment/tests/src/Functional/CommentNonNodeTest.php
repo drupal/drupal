@@ -261,7 +261,7 @@ class CommentNonNodeTest extends BrowserTestBase {
    * @param string $subject
    *   Comment subject to find.
    *
-   * @return int
+   * @return string
    *   Comment ID.
    */
   public function getUnapprovedComment(string $subject): string {

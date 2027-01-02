@@ -24,9 +24,6 @@ class EntityTypeTest extends KernelTestBase {
    *
    * @param array $definition
    *   An array of values to use for the EntityType.
-   *
-   * @return \Drupal\Core\Entity\EntityTypeInterface
-   *   The EntityType object.
    */
   protected function setUpEntityType($definition): EntityType {
     $definition += [

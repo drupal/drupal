@@ -363,7 +363,7 @@ class AttributeRouteDiscovery extends StaticRouteDiscoveryBase {
    * @param \ReflectionClass|\ReflectionMethod $reflection
    *   The reflected class or method.
    *
-   * @return iterable<int, RouteAttribute>
+   * @return \Generator<int, \Symfony\Component\Routing\Attribute\Route>
    *   The attributes.
    */
   private function getAttributes(\ReflectionClass|\ReflectionMethod $reflection): \Generator {
