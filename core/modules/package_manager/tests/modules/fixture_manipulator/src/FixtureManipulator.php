@@ -577,7 +577,7 @@ class FixtureManipulator {
     $project_root_dir = $this->dir;
     $this->dir = $repo_path;
     // Create a composer.json file using `composer init`.
-    $this->runComposerCommand(['init', ...static::getComposerInitOptionsForPackage($package)]);
+    $this->runComposerCommand(['init', ...self::getComposerInitOptionsForPackage($package)]);
     // Set the `extra` property in the generated composer.json file using
     // `composer config`, because `composer init` does not support it.
     foreach ($package['extra'] ?? [] as $extra_property => $extra_value) {

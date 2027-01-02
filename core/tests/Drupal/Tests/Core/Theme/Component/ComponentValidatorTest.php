@@ -58,7 +58,7 @@ class ComponentValidatorTest extends UnitTestCase {
     // Variant names may contain dashes because they are used as string values
     // (e.g. CSS modifiers) and are never converted to Twig variable or block
     // names, unlike props and slots.
-    $cta_with_dashed_variant = static::loadComponentDefinitionFromFs('my-cta');
+    $cta_with_dashed_variant = self::loadComponentDefinitionFromFs('my-cta');
     $cta_with_dashed_variant['variants'] = [
       'my-variant' => [
         'title' => 'My variant',
@@ -86,7 +86,7 @@ class ComponentValidatorTest extends UnitTestCase {
    *   Returns the generator with the invalid definitions.
    */
   public static function dataProviderValidateDefinitionInvalid(): \Generator {
-    $valid_cta = static::loadComponentDefinitionFromFs('my-cta');
+    $valid_cta = self::loadComponentDefinitionFromFs('my-cta');
 
     $cta_with_missing_required = $valid_cta;
     unset($cta_with_missing_required['path']);
@@ -267,13 +267,13 @@ class ComponentValidatorTest extends UnitTestCase {
           'attributes' => new Attribute(['key' => 'value']),
         ],
         'my-cta',
-        static::loadComponentDefinitionFromFs('my-cta'),
+        self::loadComponentDefinitionFromFs('my-cta'),
       ],
-      [[], 'my-banner', static::loadComponentDefinitionFromFs('my-banner')],
+      [[], 'my-banner', self::loadComponentDefinitionFromFs('my-banner')],
       [
         ['nonProp' => new \stdClass()],
         'my-banner',
-        static::loadComponentDefinitionFromFs('my-banner'),
+        self::loadComponentDefinitionFromFs('my-banner'),
       ],
     ];
   }
@@ -290,7 +290,7 @@ class ComponentValidatorTest extends UnitTestCase {
     $component = new Component(
       ['app_root' => '/fake/path/root'],
       'sdc_test:my-cta',
-      static::loadComponentDefinitionFromFs('my-cta'),
+      self::loadComponentDefinitionFromFs('my-cta'),
     );
     $component_validator = new ComponentValidator();
     // A validator with a constraint factory that uses a custom constraint for
@@ -349,7 +349,7 @@ class ComponentValidatorTest extends UnitTestCase {
           'attributes' => new Attribute(['key' => 'value']),
         ],
         'my-cta',
-        static::loadComponentDefinitionFromFs('my-cta'),
+        self::loadComponentDefinitionFromFs('my-cta'),
         '[sdc_test:my-cta/text] The property text is required.',
       ],
       'attributes with invalid object class' => [
@@ -360,13 +360,13 @@ class ComponentValidatorTest extends UnitTestCase {
           'attributes' => new \stdClass(),
         ],
         'my-cta',
-        static::loadComponentDefinitionFromFs('my-cta'),
+        self::loadComponentDefinitionFromFs('my-cta'),
         'Data provided to prop "attributes" for component "sdc_test:my-cta" is not a valid instance of "Drupal\Core\Template\Attribute"',
       ],
       'ctaTarget violates the allowed properties in the enum' => [
         ['ctaTarget' => 'foo'],
         'my-banner',
-        static::loadComponentDefinitionFromFs('my-banner'),
+        self::loadComponentDefinitionFromFs('my-banner'),
         '[sdc_test:my-banner/ctaTarget] Does not have a value in the enumeration ["","_blank"]. The provided value is: "foo".',
       ],
     ];

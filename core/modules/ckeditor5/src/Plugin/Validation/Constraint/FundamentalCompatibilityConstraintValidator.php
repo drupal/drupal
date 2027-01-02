@@ -95,7 +95,7 @@ class FundamentalCompatibilityConstraintValidator extends ConstraintValidator im
    *   The constraint to validate.
    */
   private function checkNoMarkupFilters(FilterFormatInterface $text_format, FundamentalCompatibilityConstraint $constraint): void {
-    $markup_filters = static::getFiltersInFormatOfType(
+    $markup_filters = self::getFiltersInFormatOfType(
       $text_format,
       FilterInterface::TYPE_MARKUP_LANGUAGE
     );
@@ -126,7 +126,7 @@ class FundamentalCompatibilityConstraintValidator extends ConstraintValidator im
 
     $fundamental = new HTMLRestrictions($this->pluginManager->getProvidedElements(self::FUNDAMENTAL_CKEDITOR5_PLUGINS));
     if (!$fundamental->diff($html_restrictions)->allowsNothing()) {
-      $offending_filter = static::findHtmlRestrictorFilterNotAllowingTags($text_format, $fundamental);
+      $offending_filter = self::findHtmlRestrictorFilterNotAllowingTags($text_format, $fundamental);
       $this->context->buildViolation($constraint->nonAllowedElementsMessage)
         ->setParameter('%filter_label', (string) $offending_filter->getLabel())
         ->setParameter('%filter_plugin_id', $offending_filter->getPluginId())
@@ -143,7 +143,7 @@ class FundamentalCompatibilityConstraintValidator extends ConstraintValidator im
    *   The constraint to validate.
    */
   private function checkHtmlRestrictionsMatch(EditorInterface $text_editor, FundamentalCompatibilityConstraint $constraint): void {
-    $html_restrictor_filters = static::getFiltersInFormatOfType(
+    $html_restrictor_filters = self::getFiltersInFormatOfType(
       $text_editor->getFilterFormat(),
       FilterInterface::TYPE_HTML_RESTRICTOR
     );
@@ -288,7 +288,7 @@ class FundamentalCompatibilityConstraintValidator extends ConstraintValidator im
    */
   private static function findHtmlRestrictorFilterNotAllowingTags(FilterFormatInterface $text_format, HTMLRestrictions $required): FilterInterface {
     // Get HTML restrictor filters that actually restrict HTML.
-    $filters = static::getFiltersInFormatOfType(
+    $filters = self::getFiltersInFormatOfType(
       $text_format,
       FilterInterface::TYPE_HTML_RESTRICTOR,
       function (FilterInterface $filter) {

@@ -35,7 +35,7 @@ trait FixtureUtilityTrait {
       'delete' => FALSE,
     ]);
     static::renameInfoYmlFiles($destination_path);
-    static::renameGitDirectories($destination_path);
+    self::renameGitDirectories($destination_path);
   }
 
   /**

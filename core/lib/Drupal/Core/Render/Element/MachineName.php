@@ -228,7 +228,7 @@ class MachineName extends Textfield {
 
     $element['#attached']['drupalSettings']['machineName']['#' . $source['#id']] = array_intersect_key($element['#machine_name'], array_flip($options));
     $element['#attached']['drupalSettings']['langcode'] = $language->getId();
-    $element['#attached']['drupalSettings']['transliteration_language_overrides'] = static::getTransliterationLanguageOverrides($language);
+    $element['#attached']['drupalSettings']['transliteration_language_overrides'] = self::getTransliterationLanguageOverrides($language);
 
     return $element;
   }

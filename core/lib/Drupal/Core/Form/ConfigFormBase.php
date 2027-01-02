@@ -209,7 +209,7 @@ abstract class ConfigFormBase extends FormBase {
     $map = $form_state->get(static::CONFIG_KEY_TO_FORM_ELEMENT_MAP) ?? [];
     foreach (array_keys($map) as $config_name) {
       $config = $this->configFactory()->getEditable($config_name);
-      static::copyFormValuesToConfig($config, $form_state, $form);
+      self::copyFormValuesToConfig($config, $form_state, $form);
       $typed_config = $this->typedConfigManager()->createFromNameAndData($config_name, $config->getRawData());
 
       $violations = $typed_config->validate();
@@ -312,7 +312,7 @@ abstract class ConfigFormBase extends FormBase {
     $map = $form_state->get(static::CONFIG_KEY_TO_FORM_ELEMENT_MAP) ?? [];
     foreach (array_keys($map) as $config_name) {
       $config = $this->configFactory()->getEditable($config_name);
-      static::copyFormValuesToConfig($config, $form_state, $form);
+      self::copyFormValuesToConfig($config, $form_state, $form);
       $config->save();
     }
     $this->messenger()->addStatus($this->t('The configuration options have been saved.'));

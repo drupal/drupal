@@ -139,7 +139,7 @@ class FieldItemNormalizer extends NormalizerBase implements DenormalizerInterfac
       $invalid_property_names = [];
       foreach ($data as $property_name => $property_value) {
         if (!isset($property_definitions[$property_name])) {
-          $alt = static::getAlternatives($property_name, $writable_properties);
+          $alt = self::getAlternatives($property_name, $writable_properties);
           $invalid_property_names[$property_name] = reset($alt);
         }
       }

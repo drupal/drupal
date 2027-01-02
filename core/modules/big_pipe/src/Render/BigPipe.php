@@ -342,7 +342,7 @@ class BigPipe {
   protected function sendNoJsPlaceholders($html, $no_js_placeholders, AttachedAssetsInterface $cumulative_assets) {
     // Split the HTML on every no-JS placeholder string.
     $placeholder_strings = array_keys($no_js_placeholders);
-    $fragments = static::splitHtmlOnPlaceholders($html, $placeholder_strings);
+    $fragments = self::splitHtmlOnPlaceholders($html, $placeholder_strings);
 
     // Determine how many occurrences there are of each no-JS placeholder.
     $placeholder_occurrences = array_count_values(array_intersect($fragments, $placeholder_strings));

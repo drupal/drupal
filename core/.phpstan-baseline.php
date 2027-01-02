@@ -9272,12 +9272,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Form/ConfigFormBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Core\\\\Form\\\\ConfigFormBase\\:\\:copyFormValuesToConfig\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 2,
-	'path' => __DIR__ . '/lib/Drupal/Core/Form/ConfigFormBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Form\\\\EnforcedResponse\\:\\:createFromException\\(\\) should return static\\(Drupal\\\\Core\\\\Form\\\\EnforcedResponse\\)\\|null but return statement is missing\\.$#',
 	'identifier' => 'return.missing',
 	'count' => 1,
@@ -11546,12 +11540,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/lib/Drupal/Core/Render/Element/MachineName.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Core\\\\Render\\\\Element\\\\MachineName\\:\\:getTransliterationLanguageOverrides\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/lib/Drupal/Core/Render/Element/MachineName.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Core\\\\Render\\\\Element\\\\Number\\:\\:validateNumber\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -13516,12 +13504,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/big_pipe/src/Render/BigPipe.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\big_pipe\\\\Render\\\\BigPipe\\:\\:splitHtmlOnPlaceholders\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/big_pipe/src/Render/BigPipe.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\big_pipe\\\\Render\\\\BigPipeResponse\\:\\:populateBasedOnOriginalHtmlResponse\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
@@ -14713,18 +14695,6 @@ $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\ckeditor5\\\\Plugin\\\\Validation\\\\Constraint\\\\FundamentalCompatibilityConstraintValidator\\:\\:create\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/ckeditor5/src/Plugin/Validation/Constraint/FundamentalCompatibilityConstraintValidator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\ckeditor5\\\\Plugin\\\\Validation\\\\Constraint\\\\FundamentalCompatibilityConstraintValidator\\:\\:findHtmlRestrictorFilterNotAllowingTags\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ckeditor5/src/Plugin/Validation/Constraint/FundamentalCompatibilityConstraintValidator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\ckeditor5\\\\Plugin\\\\Validation\\\\Constraint\\\\FundamentalCompatibilityConstraintValidator\\:\\:getFiltersInFormatOfType\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/ckeditor5/src/Plugin/Validation/Constraint/FundamentalCompatibilityConstraintValidator.php',
 ];
 $ignoreErrors[] = [
@@ -23671,12 +23641,6 @@ $ignoreErrors[] = [
 	'message' => '#^Type mixed in generic type ArrayObject\\<mixed, mixed\\> in PHPDoc tag @return is not subtype of template type TKey of \\(int\\|string\\) of class ArrayObject\\.$#',
 	'identifier' => 'generics.notSubtype',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/jsonapi/src/Normalizer/FieldItemNormalizer.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\jsonapi\\\\Normalizer\\\\FieldItemNormalizer\\:\\:getAlternatives\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/jsonapi/src/Normalizer/FieldItemNormalizer.php',
 ];
 $ignoreErrors[] = [
@@ -33216,50 +33180,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/modules/fixture_manipulator/src/FixtureManipulator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:getComposerInitOptionsForPackage\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/modules/fixture_manipulator/src/FixtureManipulator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\package_manager\\\\Event\\\\SandboxEvent\\:\\:addResult\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/modules/package_manager_test_validation/src/EventSubscriber/TestSubscriber.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Build\\\\TemplateProjectTestBase\\:\\:assertNoFailureMarker\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Build/TemplateProjectTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Build\\\\TemplateProjectTestBase\\:\\:getProjectRoot\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Build/TemplateProjectTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Build\\\\TemplateProjectTestBase\\:\\:renameGitDirectories\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Build/TemplateProjectTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Drupal\\\\package_manager\\\\PathLocator\\:\\:setPaths\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Functional/FailureMarkerRequirementTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Functional\\\\FailureMarkerRequirementTest\\:\\:assertNoFailureMarker\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Functional/FailureMarkerRequirementTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Functional\\\\FailureMarkerRequirementTest\\:\\:getProjectRoot\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Functional/FailureMarkerRequirementTest.php',
 ];
@@ -33342,24 +33270,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PackageManagerKernelTestBase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:assertNoFailureMarker\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PackageManagerKernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:getProjectRoot\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PackageManagerKernelTestBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\PackageManagerKernelTestBase\\:\\:renameGitDirectories\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/PackageManagerKernelTestBase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:commitChanges\\(\\) invoked with 0 parameters, 1 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -33396,26 +33306,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/SandboxManagerBaseTest.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\ServicesTest\\:\\:assertNoFailureMarker\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/ServicesTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\ServicesTest\\:\\:getProjectRoot\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/ServicesTest.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\fixture_manipulator\\\\FixtureManipulator\\:\\:commitChanges\\(\\) invoked with 0 parameters, 1 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/SupportedReleaseValidatorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\package_manager\\\\Kernel\\\\SupportedReleaseValidatorTest\\:\\:renameGitDirectories\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/package_manager/tests/src/Kernel/SupportedReleaseValidatorTest.php',
 ];
@@ -36928,12 +36820,6 @@ $ignoreErrors[] = [
 	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/system/tests/modules/entity_test/src/Plugin/Field/FieldFormatter/EntityTestReferenceCustomCacheTagFormatter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\entity_test\\\\Plugin\\\\Field\\\\FieldType\\\\AutoIncrementingTestItem\\:\\:getIncrementedFieldValue\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/system/tests/modules/entity_test/src/Plugin/Field/FieldType/AutoIncrementingTestItem.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset string on int\\.$#',
@@ -41409,12 +41295,6 @@ $ignoreErrors[] = [
 	'message' => '#^Method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserAdminTest\\:\\:assertMailString\\(\\) has no return type specified\\.$#',
 	'identifier' => 'missingType.return',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\user\\\\Functional\\\\UserAdminTest\\:\\:getLinkSelectorForUser\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 9,
 	'path' => __DIR__ . '/modules/user/tests/src/Functional/UserAdminTest.php',
 ];
 $ignoreErrors[] = [
@@ -59361,12 +59241,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$constraint of method JsonSchema\\\\Constraints\\\\BaseConstraint\\:\\:addError\\(\\) expects JsonSchema\\\\ConstraintError, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Theme/Component/ComponentValidatorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unsafe call to private method Drupal\\\\Tests\\\\Core\\\\Theme\\\\Component\\\\ComponentValidatorTest\\:\\:loadComponentDefinitionFromFs\\(\\) through static\\:\\:\\.$#',
-	'identifier' => 'staticClassAccess.privateMethod',
-	'count' => 9,
 	'path' => __DIR__ . '/tests/Drupal/Tests/Core/Theme/Component/ComponentValidatorTest.php',
 ];
 $ignoreErrors[] = [

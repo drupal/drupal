@@ -24,7 +24,7 @@ class AutoIncrementingTestItem extends IntegerItem {
    */
   public function preSave(): void {
     parent::preSave();
-    $this->value = static::getIncrementedFieldValue();
+    $this->value = self::getIncrementedFieldValue();
   }
 
   /**
