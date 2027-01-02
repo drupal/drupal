@@ -486,7 +486,7 @@ class ContentTranslationFieldSyncRevisionTest extends EntityKernelTestBase {
    * @return \Drupal\Core\Entity\ContentEntityInterface
    *   The saved entity.
    */
-  protected function saveNewEntity() {
+  protected function saveNewEntity(): ContentEntityInterface {
     /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity = EntityTestMulRev::create([
       'uid' => 1,
@@ -516,7 +516,7 @@ class ContentTranslationFieldSyncRevisionTest extends EntityKernelTestBase {
    * @return \Drupal\Core\Entity\ContentEntityInterface
    *   An entity revision object.
    */
-  protected function createRevision(ContentEntityInterface $translation, $default = TRUE) {
+  protected function createRevision(ContentEntityInterface $translation, $default = TRUE): ContentEntityInterface {
     if (!$translation->isNewTranslation()) {
       $langcode = $translation->language()->getId();
       $revision_id = $this->storage->getLatestTranslationAffectedRevisionId($translation->id(), $langcode);

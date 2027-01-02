@@ -50,7 +50,7 @@ trait TaxonomyTestTrait {
    * @return \Drupal\taxonomy\TermInterface
    *   The new taxonomy term object.
    */
-  protected function createTerm(VocabularyInterface $vocabulary, $values = []) {
+  protected function createTerm(VocabularyInterface $vocabulary, $values = []): TermInterface {
     $term = Term::create($values + [
       'name' => $this->randomMachineName(),
       'description' => [

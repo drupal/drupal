@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\content_translation\Functional;
 
+use Drupal\Core\Url;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Entity\Sql\SqlContentEntityStorage;
 use Drupal\field\Entity\FieldConfig;
@@ -254,7 +255,7 @@ abstract class ContentTranslationTestBase extends BrowserTestBase {
    * @return \Drupal\Core\Url
    *   The edit URL.
    */
-  protected function getEditUrl(ContentEntityInterface $entity) {
+  protected function getEditUrl(ContentEntityInterface $entity): Url {
     if ($entity->access('update', $this->loggedInUser)) {
       $url = $entity->toUrl('edit-form');
     }

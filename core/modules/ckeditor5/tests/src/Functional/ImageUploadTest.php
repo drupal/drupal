@@ -186,7 +186,7 @@ class ImageUploadTest extends BrowserTestBase {
    * @return \Drupal\Core\Url
    *   The upload image URL for the basic_html format.
    */
-  protected function getUploadUrl() {
+  protected function getUploadUrl(): Url {
     $token = $this->container->get('csrf_token')->get('ckeditor5/upload-image/basic_html');
     return Url::fromRoute('ckeditor5.upload_image', ['editor' => 'basic_html'], ['query' => ['token' => $token]]);
   }

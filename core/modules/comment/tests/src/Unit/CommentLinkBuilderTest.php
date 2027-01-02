@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\comment\Unit;
 
+use PHPUnit\Framework\MockObject\Stub;
 use Drupal\comment\CommentingStatus;
 use Drupal\comment\CommentLinkBuilder;
 use Drupal\comment\CommentManagerInterface;
@@ -249,7 +250,7 @@ class CommentLinkBuilderTest extends UnitTestCase {
    * @return \Drupal\node\NodeInterface|\PHPUnit\Framework\MockObject\Stub
    *   Stub node for testing.
    */
-  protected function getMockNode($has_field, $comment_status, $form_location, $comment_count) {
+  protected function getMockNode($has_field, $comment_status, $form_location, $comment_count): NodeInterface|Stub {
     $node = $this->createStub(NodeInterface::class);
     $node
       ->method('hasField')

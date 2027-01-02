@@ -118,7 +118,7 @@ class TermParentsTest extends BrowserTestBase {
    * @return \Drupal\taxonomy\TermInterface
    *   The newly created taxonomy term.
    */
-  protected function submitAddTermForm($name) {
+  protected function submitAddTermForm($name): TermInterface {
     $this->getSession()->getPage()->fillField('Name', $name);
 
     $this->submitForm([], 'Save');
@@ -324,7 +324,7 @@ class TermParentsTest extends BrowserTestBase {
    * @return \Drupal\taxonomy\TermInterface
    *   The created term.
    */
-  protected function createTerm($name, array $parent_ids = []) {
+  protected function createTerm($name, array $parent_ids = []): TermInterface {
     /** @var \Drupal\taxonomy\TermInterface $term */
     $term = $this->termStorage->create([
       'name' => $name,

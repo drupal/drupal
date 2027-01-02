@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\node\Functional\Views;
 
 use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\node\NodeInterface;
 use Drupal\views\Views;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -292,10 +293,10 @@ class BulkFormTest extends NodeTestBase {
    * @param int $id
    *   The node identifier.
    *
-   * @return \Drupal\node\NodeInterface
+   * @return \Drupal\node\NodeInterface|null
    *   The loaded node.
    */
-  protected function loadNode($id) {
+  protected function loadNode($id): ?NodeInterface {
     /** @var \Drupal\node\NodeStorage $storage */
     $storage = $this->container->get('entity_type.manager')->getStorage('node');
     return $storage->load($id);

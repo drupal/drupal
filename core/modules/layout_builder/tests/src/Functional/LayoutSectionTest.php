@@ -8,6 +8,7 @@ use Drupal\layout_builder\Entity\LayoutBuilderEntityViewDisplay;
 use Drupal\layout_builder\Plugin\SectionStorage\OverridesSectionStorage;
 use Drupal\layout_builder\Section;
 use Drupal\layout_builder\SectionComponent;
+use Drupal\node\NodeInterface;
 use Drupal\Tests\BrowserTestBase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -332,7 +333,7 @@ class LayoutSectionTest extends BrowserTestBase {
    * @return \Drupal\node\NodeInterface
    *   The node object.
    */
-  protected function createSectionNode(array $section_values) {
+  protected function createSectionNode(array $section_values): NodeInterface {
     return $this->createNode([
       'type' => 'bundle_with_section_field',
       'title' => 'The node title',

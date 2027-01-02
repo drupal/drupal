@@ -1374,7 +1374,7 @@ abstract class EntityResourceTestBase extends ResourceTestBase {
    * @return \Drupal\Core\Url
    *   The URL to GET/PATCH/DELETE.
    */
-  protected function getEntityResourceUrl() {
+  protected function getEntityResourceUrl(): Url {
     $has_canonical_url = $this->entity->hasLinkTemplate('canonical');
     // Note that the 'canonical' link relation type must be specified explicitly
     // in the call to ::toUrl(). 'canonical' is the default for
@@ -1389,7 +1389,7 @@ abstract class EntityResourceTestBase extends ResourceTestBase {
    * @return \Drupal\Core\Url
    *   The URL to POST to.
    */
-  protected function getEntityResourcePostUrl() {
+  protected function getEntityResourcePostUrl(): Url {
     $has_create_url = $this->entity->hasLinkTemplate('create');
     return $has_create_url ? Url::fromUri('internal:' . $this->entity->getEntityType()->getLinkTemplate('create')) : Url::fromUri('base:entity/' . static::$entityTypeId);
   }

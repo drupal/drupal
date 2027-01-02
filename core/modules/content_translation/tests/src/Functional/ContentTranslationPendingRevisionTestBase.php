@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\content_translation\Functional;
 
+use Drupal\Core\Url;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Tests\content_moderation\Traits\ContentModerationTestTrait;
 use Drupal\Tests\node\Traits\ContentTypeCreationTrait;
@@ -158,7 +159,7 @@ abstract class ContentTranslationPendingRevisionTestBase extends ContentTranslat
    * @return \Drupal\Core\Url
    *   The edit URL.
    */
-  protected function getEditUrl(ContentEntityInterface $entity) {
+  protected function getEditUrl(ContentEntityInterface $entity): Url {
     if ($entity->access('update', $this->loggedInUser)) {
       $url = $entity->toUrl('edit-form');
     }
@@ -178,7 +179,7 @@ abstract class ContentTranslationPendingRevisionTestBase extends ContentTranslat
    * @return \Drupal\Core\Url
    *   The delete translation URL.
    */
-  protected function getDeleteUrl(ContentEntityInterface $entity) {
+  protected function getDeleteUrl(ContentEntityInterface $entity): Url {
     if ($entity->access('delete', $this->loggedInUser)) {
       $url = $entity->toUrl('delete-form');
     }

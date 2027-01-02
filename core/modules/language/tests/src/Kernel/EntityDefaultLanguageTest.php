@@ -8,6 +8,7 @@ use Drupal\Core\Language\LanguageInterface;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ContentLanguageSettings;
 use Drupal\TestTools\Attribute\ShareEnvironment;
+use Drupal\node\NodeInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -135,7 +136,7 @@ class EntityDefaultLanguageTest extends KernelTestBase {
    * @return \Drupal\node\NodeInterface
    *   The node created.
    */
-  protected function createNode($type, $langcode = NULL) {
+  protected function createNode($type, $langcode = NULL): NodeInterface {
     $values = [
       'type' => $type,
       'title' => $this->randomString(),

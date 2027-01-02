@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\workspaces\Functional;
 
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\node\NodeInterface;
 use Drupal\Tests\block\Traits\BlockCreationTrait;
 use Drupal\workspaces\Entity\Handler\IgnoredWorkspaceHandler;
 use Drupal\workspaces\Entity\Workspace;
@@ -99,7 +100,7 @@ trait WorkspaceTestUtilities {
    * @return \Drupal\workspaces\WorkspaceInterface
    *   The workspace that was just created.
    */
-  protected function createWorkspaceThroughUi(?string $label = NULL, ?string $id = NULL, string $parent = '_none') {
+  protected function createWorkspaceThroughUi(?string $label = NULL, ?string $id = NULL, string $parent = '_none'): WorkspaceInterface {
     $id ??= $this->randomMachineName();
     $label ??= $this->randomString();
 
@@ -182,7 +183,7 @@ trait WorkspaceTestUtilities {
    *
    * @throws \Behat\Mink\Exception\ElementNotFoundException
    */
-  protected function createNodeThroughUi($label, string $bundle, $publish = TRUE) {
+  protected function createNodeThroughUi($label, string $bundle, $publish = TRUE): NodeInterface {
     $this->drupalGet('/node/add/' . $bundle);
 
     /** @var \Behat\Mink\Session $session */
