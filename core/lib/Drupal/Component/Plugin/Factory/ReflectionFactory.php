@@ -55,10 +55,10 @@ class ReflectionFactory extends DefaultFactory {
     foreach ($reflector->getMethod('__construct')->getParameters() as $param) {
       $param_name = $param->getName();
 
-      if ($param_name == 'plugin_id') {
+      if ($param_name == 'plugin_id' || $param_name == 'pluginId') {
         $arguments[] = $plugin_id;
       }
-      elseif ($param_name == 'plugin_definition') {
+      elseif ($param_name == 'plugin_definition' || $param_name == 'pluginDefinition') {
         $arguments[] = $plugin_definition;
       }
       elseif ($param_name == 'configuration') {

@@ -42,7 +42,7 @@ class IconTest extends UnitTestCase {
    * Test the Icon::getInfo method.
    */
   public function testGetInfo(): void {
-    $icon = new Icon([], 'test', 'test');
+    $icon = new Icon([], 'test', []);
     $info = $icon->getInfo();
 
     $this->assertArrayHasKey('#pre_render', $info);

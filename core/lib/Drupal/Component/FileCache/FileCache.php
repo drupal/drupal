@@ -8,13 +8,6 @@ namespace Drupal\Component\FileCache;
 class FileCache implements FileCacheInterface {
 
   /**
-   * Prefix that is used for cache entries.
-   *
-   * @var string
-   */
-  protected $prefix;
-
-  /**
    * Static cache that contains already loaded cache entries.
    *
    * @var array
@@ -42,17 +35,15 @@ class FileCache implements FileCacheInterface {
    *   (optional) The configuration for the backend class.
    */
   public function __construct(
-    $prefix,
+    protected $prefix,
     protected $collection,
     $cache_backend_class = NULL,
     array $cache_backend_configuration = [],
   ) {
 
-    if (empty($prefix)) {
+    if (empty($this->prefix)) {
       throw new \InvalidArgumentException('Required prefix configuration is missing');
     }
-
-    $this->prefix = $prefix;
 
     if (isset($cache_backend_class)) {
       $this->cache = new $cache_backend_class($cache_backend_configuration);

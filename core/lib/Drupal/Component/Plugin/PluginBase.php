@@ -2,6 +2,8 @@
 
 namespace Drupal\Component\Plugin;
 
+use Drupal\Component\Plugin\Definition\PluginDefinitionInterface;
+
 /**
  * Base class for plugins wishing to support metadata inspection.
  */
@@ -13,34 +15,6 @@ abstract class PluginBase implements PluginInspectionInterface, DerivativeInspec
   const DERIVATIVE_SEPARATOR = ':';
 
   /**
-   * The plugin ID.
-   *
-   * @var string
-   */
-  protected $pluginId;
-
-  /**
-   * The plugin implementation definition.
-   *
-   * @var \Drupal\Component\Plugin\Definition\PluginDefinitionInterface|array
-   */
-  protected $pluginDefinition;
-
-  /**
-   * Configuration information passed into the plugin.
-   *
-   * When using an interface like
-   * \Drupal\Component\Plugin\ConfigurableInterface, this is where the
-   * configuration should be stored.
-   *
-   * Plugin configuration is optional, so plugin implementations must provide
-   * their own setters and getters.
-   *
-   * @var array
-   */
-  protected $configuration;
-
-  /**
    * Constructs a \Drupal\Component\Plugin\PluginBase object.
    *
    * @param array $configuration
@@ -48,17 +22,28 @@ abstract class PluginBase implements PluginInspectionInterface, DerivativeInspec
    *   If the plugin is being created by calling
    *   \Drupal\Component\Plugin\Factory\FactoryInterface::createInstance(),
    *   this is the configuration array passed to that method.
-   * @param string $plugin_id
+   *
+   *   When using an interface like
+   *   \Drupal\Component\Plugin\ConfigurableInterface, this is where the
+   *   configuration should be stored.
+   *
+   *   Plugin configuration is optional, so plugin implementations must provide
+   *   their own setters and getters.
+   * @param string $pluginId
    *   The plugin ID for the plugin instance.
-   * @param mixed $plugin_definition
+   * @param \Drupal\Component\Plugin\Definition\PluginDefinitionInterface|array $pluginDefinition
    *   The plugin implementation definition.
    *
    * @see https://www.drupal.org/docs/8/api/plugin-api/plugin-definitions
    */
-  public function __construct(array $configuration, $plugin_id, $plugin_definition) {
-    $this->configuration = $configuration;
-    $this->pluginId = $plugin_id;
-    $this->pluginDefinition = $plugin_definition;
+  public function __construct(
+    protected /* array */ $configuration,
+    protected /* string */ $pluginId,
+    protected /* PluginDefinitionInterface|array */ $pluginDefinition,
+  ) {
+    assert(is_array($configuration));
+    assert(is_string($pluginId));
+    assert(is_array($pluginDefinition) || $pluginDefinition instanceof PluginDefinitionInterface);
   }
 
   /**

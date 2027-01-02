@@ -8,13 +8,6 @@ namespace Drupal\Component\Plugin\Discovery;
 class StaticDiscoveryDecorator extends StaticDiscovery {
 
   /**
-   * A callback or closure used for registering additional definitions.
-   *
-   * @var callable
-   */
-  protected $registerDefinitions;
-
-  /**
    * Constructs StaticDiscoveryDecorator object.
    *
    * @param \Drupal\Component\Plugin\Discovery\DiscoveryInterface $decorated
@@ -25,9 +18,8 @@ class StaticDiscoveryDecorator extends StaticDiscovery {
    */
   public function __construct(
     protected DiscoveryInterface $decorated,
-    $registerDefinitions = NULL,
+    protected $registerDefinitions = NULL,
   ) {
-    $this->registerDefinitions = $registerDefinitions;
   }
 
   /**

@@ -22,7 +22,7 @@ class HtmlTagTest extends RendererTestBase {
    * Tests get info.
    */
   public function testGetInfo(): void {
-    $htmlTag = new HtmlTag([], 'test', 'test');
+    $htmlTag = new HtmlTag([], 'test', []);
     $info = $htmlTag->getInfo();
     $this->assertArrayHasKey('#pre_render', $info);
     $this->assertArrayHasKey('#attributes', $info);

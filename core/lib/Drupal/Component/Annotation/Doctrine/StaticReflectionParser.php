@@ -72,20 +72,6 @@ class StaticReflectionParser
     protected $shortClassName;
 
     /**
-     * Whether the caller only wants class annotations.
-     *
-     * @var bool
-     */
-    protected $classAnnotationOptimize;
-
-    /**
-     * A ClassFinder object which finds the class.
-     *
-     * @var \Drupal\Component\ClassFinder\ClassFinderInterface
-     */
-    protected $finder;
-
-    /**
      * Whether the parser has run.
      *
      * @var bool
@@ -156,7 +142,11 @@ class StaticReflectionParser
      *   Only retrieve the class docComment.
      *   Presumes there is only one statement per line.
      */
-    public function __construct($className, $finder, $classAnnotationOptimize = false)
+    public function __construct(
+        $className,
+        protected $finder,
+        protected $classAnnotationOptimize = false,
+    )
     {
         $this->className = ltrim($className, '\\');
         $lastNsPos       = strrpos($this->className, '\\');
@@ -167,9 +157,6 @@ class StaticReflectionParser
         } else {
             $this->shortClassName = $this->className;
         }
-
-        $this->finder                  = $finder;
-        $this->classAnnotationOptimize = $classAnnotationOptimize;
     }
 
     protected function parse(): void
