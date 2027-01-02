@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\system\Functional\UpdateSystem;
 
 use Drupal\Component\Serialization\Yaml;
-use Drupal\system\Install\Requirements\SystemRequirements;
+use Drupal\system\RemovedCoreExtensionList;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -57,10 +57,10 @@ class UpdateScriptMissingExtensionTest extends UpdateScriptTestBase {
       $error_url = 'https://www.drupal.org/node/3223395#s-recommendations-for-deprecated-modules';
       $extension_base_info += ['package' => 'Core'];
       if ($type === 'module') {
-        $removed_core_list = SystemRequirements::DRUPAL_CORE_REMOVED_MODULE_LIST;
+        $removed_core_list = RemovedCoreExtensionList::MODULES;
       }
       else {
-        $removed_core_list = SystemRequirements::DRUPAL_CORE_REMOVED_THEME_LIST;
+        $removed_core_list = RemovedCoreExtensionList::THEMES;
       }
 
       foreach ($extensions as $extension) {
