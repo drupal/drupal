@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\node\Traits;
 
+use Drupal\Core\Entity\EntityInterface;
+
 /**
  * Provides a method to enable the promoted_content view.
  *
@@ -25,7 +27,7 @@ trait PromotedContentViewTestTrait {
    * @return \Drupal\views\Entity\View
    *   The enabled view entity.
    */
-  protected function enablePromotedContentView(bool $rebuildRouter = TRUE) {
+  protected function enablePromotedContentView(bool $rebuildRouter = TRUE): EntityInterface {
     $view = \Drupal::entityTypeManager()->getStorage('view')->load('promoted_content');
     $view->enable()->save();
     if ($rebuildRouter) {

@@ -24,7 +24,7 @@ trait BasicAuthTestTrait {
    * @return string
    *   The retrieved HTML string, also available as $this->getRawContent().
    */
-  protected function basicAuthGet($path, $username, $password, array $options = []) {
+  protected function basicAuthGet($path, $username, $password, array $options = []): string {
     return $this->drupalGet($path, $options, $this->getBasicAuthHeaders($username, $password));
   }
 

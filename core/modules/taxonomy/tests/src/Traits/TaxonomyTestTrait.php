@@ -25,7 +25,7 @@ trait TaxonomyTestTrait {
    * @return \Drupal\taxonomy\VocabularyInterface
    *   A vocabulary used for testing.
    */
-  protected function createVocabulary(array $values = []) {
+  protected function createVocabulary(array $values = []): VocabularyInterface {
     $values += [
       'name' => $this->randomMachineName(),
       'description' => $this->randomMachineName(),

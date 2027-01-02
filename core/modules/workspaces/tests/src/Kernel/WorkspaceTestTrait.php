@@ -134,7 +134,7 @@ trait WorkspaceTestTrait {
    * @return array
    *   An array of entity IDs, keyed by revision IDs.
    */
-  protected function getUnassociatedRevisions($entity_type_id, $entity_ids = NULL) {
+  protected function getUnassociatedRevisions($entity_type_id, $entity_ids = NULL): array {
     $entity_type = \Drupal::entityTypeManager()->getDefinition($entity_type_id);
 
     $query = \Drupal::entityTypeManager()

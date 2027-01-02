@@ -502,7 +502,7 @@ trait EntityDefinitionTestTrait {
    * @return \Drupal\Core\Field\FieldStorageDefinitionInterface[]
    *   An array of field storage definition objects.
    */
-  protected function getUpdatedFieldStorageDefinitions($revisionable = FALSE, $translatable = FALSE) {
+  protected function getUpdatedFieldStorageDefinitions($revisionable = FALSE, $translatable = FALSE): array {
     /** @var \Drupal\Core\Field\BaseFieldDefinition[] $field_storage_definitions */
     $field_storage_definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('entity_test_update');
 
